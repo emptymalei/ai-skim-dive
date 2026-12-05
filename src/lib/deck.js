@@ -13,7 +13,10 @@ export function startDeck() {
   let cur = -1;
   const hashFor = ids => '#' + (cols[cur] || cols[0]).id + ids.map(id => '/' + encodeURIComponent(id)).join('');
   const dive = startDive({ hashFor, onChange: () => hud() });
-  const depthEls = [$('sb-depth'), $('sb-depth-2')].filter(Boolean);
+  const depthEls = [$('sb-depth-2')].filter(Boolean);
+  const rail = $('sb-rail'), where = $('sb-where'), endTag = $('sb-end');
+  const segs = [...document.querySelectorAll('.hud .prog i')];
+  let lastLabel = '', talkT;
 
   // built-in quiz
   deck.querySelectorAll('.quiz').forEach(q => q.addEventListener('click', e => {
@@ -24,16 +27,33 @@ export function startDeck() {
 
   const isOpen = c => c.scrollTop > 40;
   const hasDetail = c => c.classList.contains('has-detail');
+  const hasNotes = c => !!c.querySelector('.detail a.dive');
   function hud() {
     const c = cols[cur];
     cnt.textContent = (cur + 1) + ' / ' + cols.length;
     prev.disabled = cur === 0;
     const last = cur === cols.length - 1;
     next.disabled = last && !goNext; next.hidden = last && !!goNext; if (goNext) goNext.hidden = !last;
-    more.hidden = !hasDetail(c); more.textContent = isOpen(c) ? '↑ Slide' : '↓ Details';
+    const open = isOpen(c);
+    more.hidden = !hasDetail(c); endTag.hidden = hasDetail(c) || (last && !!goNext);
+    more.classList.toggle('is-open', open);
+    more.querySelector('.lbl').textContent = open ? 'Slide' : 'Details';
+    more.setAttribute('aria-label', open ? 'Back up to the slide' : 'Open the details under this slide');
+    segs.forEach((s, k) => { s.className = k < cur ? 'done' : k === cur ? 'cur' : ''; });
     // depth marker: 1 slide, 2 details, 3 and on deep dives (a note opened from a note is one more)
     const notes = dive.stack.length, level = notes ? 2 + notes : (isOpen(c) ? 2 : 1);
     const label = notes > 1 ? `${LAYERS[2]} · ${notes}` : LAYERS[level - 1];
+    // the rail on the right edge: where the reader is, and which layers this slide has
+    rail.dataset.level = Math.min(level, 3);
+    rail.dataset.has = hasDetail(c) ? (hasNotes(c) ? 3 : 2) : 1;
+    const has = +rail.dataset.has;
+    const said = `${label}.` + (level === 1 ? (has > 1 ? ' Details below.' : ' This slide has no details.') : '');
+    if (where.textContent !== said) where.textContent = said;
+    if (label !== lastLabel) {
+      // say the layer's name for a moment when the reader changes layer
+      if (lastLabel) { rail.classList.add('talk'); clearTimeout(talkT); talkT = setTimeout(() => rail.classList.remove('talk'), 1600); }
+      lastLabel = label;
+    }
     depthEls.forEach(d => { d.dataset.level = Math.min(level, 3); d.querySelector('.dl').textContent = label; d.title = `You are at: ${label}. Layers: slide, details, deep dive.`; });
   }
   function arrive(i) {
@@ -59,6 +79,7 @@ export function startDeck() {
   prev.addEventListener('click', () => go(cur - 1));
   next.addEventListener('click', () => go(cur + 1));
   more.addEventListener('click', toggle);
+  deck.querySelectorAll('[data-dig]').forEach(b => b.addEventListener('click', toggle));
   menu.addEventListener('click', () => openOutline(true));
   outline.addEventListener('click', e => {
     const a = e.target.closest('a[data-go]');
@@ -104,7 +125,8 @@ export function startDeck() {
   window.addEventListener('resize', () => { deck.scrollLeft = cur * deck.clientWidth; });
   function fullscreen() { try { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
   $('sb-fs').addEventListener('click', fullscreen);
-  if (!document.documentElement.requestFullscreen) $('sb-fs').hidden = true;
+  outline.querySelector('[data-fs]').addEventListener('click', () => { openOutline(false); fullscreen(); });
+  if (!document.documentElement.requestFullscreen) { $('sb-fs').hidden = true; outline.querySelector('[data-fs]').hidden = true; }
 
   // start where the address says: #slide-name or #3, then any open notes: #slide-name/note/deeper-note
   function fromHash() {

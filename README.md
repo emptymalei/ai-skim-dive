@@ -1,6 +1,6 @@
 # ai-skim-dive
 
-The website for ai-skim-dive, built with Slidebook: write markdown, get a full-screen slide website. Series > parts > chapters > slides, with a long details section under every slide and interactive pieces written as components. Built on [Astro](https://astro.build) with [Svelte](https://svelte.dev) for the pieces.
+The website for ai-skim-dive, built with Slidebook: write markdown, get a full-screen slide website. Series > parts > chapters > slides, with three layers of depth: the slide (the message), its details (the explanation, one press down), and deep-dive notes (the maths and technical depth, opened as a panel). Interactive pieces are written as components. Built on [Astro](https://astro.build) with [Svelte](https://svelte.dev) for the pieces.
 
 ## Start
 
@@ -35,10 +35,13 @@ content/                                  everything you write
         01-opening.md                     slide 1
         02-hans.md                        slide 2
         05-reading-you.md                 slide 5
+  notes/                                  deep-dive notes, one file per note
+    gradient-descent.md
 public/media/                             pictures
 src/
   pieces/                                 interactive pieces and games (Hans.svelte)
   lib/deck.js                             the slide engine (arrows, details, addresses)
+  lib/dive.js                             the deep-dive panel (notes, their stack, the back gesture)
   lib/slide.js                            lets a piece know when its slide is on screen
   components/  layouts/  pages/           the page templates
   styles/style.css                        the look
@@ -74,6 +77,8 @@ The long version, in ordinary markdown, with [[#results]] linking to another sli
 | `![alt](../../media/x.png)` above the details | picture beside the headline |
 | `::: name ... :::` | an interactive piece (see below) |
 | `[[chapter#slide]]` | link to another slide. Also `[[chapter]]`, `[[#slide]]`, `[[slide]]`, `[[#slide\|own words]]` |
+| `[[note-name]]` | link to a deep-dive note: opens it as a panel over the page |
+| `$x^2$`, `$$ ... $$` | a formula inside a sentence, or on a line of its own |
 
 `_chapter.md` options: `title`, `summary`, `draft: true` (hidden from the built site, shown in preview), `kicker: false` (no automatic label on slide 1).
 Slide file front matter (optional): `id: name` to keep a name when you rename the file, `class: stack` to stack a picture under the words.
@@ -124,13 +129,35 @@ Text between the `:::` lines reaches the piece as the setting `text`. A piece on
 
 To write pieces in React or Vue as well, run `npx astro add react` (or `vue`). Files ending in `.jsx`, `.tsx` or `.vue` in `src/pieces/` are picked up the same way.
 
+## Deep dives: the third layer
+
+The maths and technical depth go in notes, one markdown file per note in `content/notes/` (subfolders are only for your own grouping). A note is written once and any slide can point to it, so the same explanation of gradient descent serves every chapter that needs it.
+
+```markdown
+---
+kind: The maths
+summary: One or two sentences for the note's card.
+short: Gradient descent
+---
+
+# Gradient descent: how training adjusts a model
+
+The long version, with formulas: $\theta \leftarrow \theta - \eta\,\nabla L(\theta)$, and [[backpropagation]] for a deeper note.
+```
+
+`kind` is the label above the title (default "Deep dive"); `short` is the name in the panel's trail (default: the title up to its colon). Link a note from a slide's details with `[[gradient-descent]]` or `[[gradient-descent|own words]]`. On a chapter page the link opens the note as a panel over the page; a link inside a note opens the next note on top, and the trail at the top of the panel leads back up. Escape, the panel's back arrow, or the phone's back gesture closes one layer. The address keeps the stack (`chapter.html#trained/gradient-descent/backpropagation`), so a deep dive can be sent to someone.
+
+Each slide's details end with a "Go deeper" card for every note it links to, and each note lists the slides and notes that use it. Every note also has its own page (`notes/gradient-descent.html`), listed on the Deep dives page linked from the home page. A depth marker in the bottom bar shows the reader's layer: slide, details, or deep dive.
+
+Formulas are LaTeX between dollar signs, typeset by [KaTeX](https://katex.org) when the site is built, so readers' browsers do no maths work. A formula has to start and end right against its dollar signs, so prices like $5 stay text; write `\$` for a literal dollar sign. A formula with a mistake stops the build with the file and the problem.
+
 ## Links between atoms
 
 Each slide file is an atom. `[[chapter-folder#slide-file]]` (names without numbers) links to it and uses its headline as the link text. `[[slide-file]]` alone also works when only one slide has that name, as in Obsidian. Every linked slide gets a "Connected slides" list at the end of its details, so readers can go both ways. The build refuses links to slides that don't exist.
 
 ## What the build checks
 
-Broken links, unknown pieces, unclosed `:::` blocks, two slides or chapters with the same name, slide files holding more than one slide, quizzes with no right answer, headlines over 14 words, and leads over 45 words. Each problem is printed with its file and line. Errors stop `npm run build`, so a host can't publish a broken site.
+Broken links (to slides and notes), formulas with mistakes, unknown pieces, unclosed `:::` blocks, two slides or chapters with the same name, slide files holding more than one slide, quizzes with no right answer, headlines over 14 words, and leads over 45 words. Each problem is printed with its file and line. Errors stop `npm run build`, so a host can't publish a broken site.
 
 ## Reading the site
 

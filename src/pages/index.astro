@@ -22,5 +22,8 @@ const site = loadSite({ dev: import.meta.env.DEV });
         );
       })}
     </ul>
+    {site.notes.length > 0 && (
+      <p class="dives-link"><a href="notes/index.html">Deep dives: the maths and technical notes behind the slides ({site.notes.length}) →</a></p>
+    )}
   </main>
 </Base>

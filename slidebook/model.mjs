@@ -3,10 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { Marked } from 'marked';
+import katex from 'katex';
 import { pieceName } from './integration.mjs';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content');
+const NOTES = path.join(CONTENT, 'notes');
 const PIECES = path.join(ROOT, 'src/pieces');
 let DEV = false;
 let pieceNames = new Set();
@@ -20,8 +22,10 @@ const words = s => stripTags(s).trim().split(/\s+/).filter(Boolean).length;
 const rel = (from, to) => { let r = path.posix.relative(path.posix.dirname(from), to); return r || path.posix.basename(to); };
 
 const problems = [];
-const warn = (where, msg) => problems.push({ level: 'warning', where, msg });
-const fail = (where, msg) => problems.push({ level: 'error', where, msg });
+// a note is rendered once for every page that shows it, so the same problem is only reported once
+const report = (level, where, msg) => { if (!problems.some(p => p.where === where && p.msg === msg)) problems.push({ level, where, msg }); };
+const warn = (where, msg) => report('warning', where, msg);
+const fail = (where, msg) => report('error', where, msg);
 
 // Front matter: a small YAML subset (key: value, one level of nesting, [a, b] lists).
 function frontMatter(src) {
@@ -73,7 +77,7 @@ function readTree() {
     const { data, body } = frontMatter(fs.readFileSync(sitePath, 'utf8'));
     Object.assign(site, data); site.intro = body;
   }
-  const dirs = p => fs.readdirSync(p, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('.') && !d.name.startsWith('_') && d.name !== 'media').map(d => d.name).sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b));
+  const dirs = p => fs.readdirSync(p, { withFileTypes: true }).filter(d => d.isDirectory() && !d.name.startsWith('.') && !d.name.startsWith('_') && d.name !== 'media' && d.name !== 'notes').map(d => d.name).sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b));
   const mds = p => fs.readdirSync(p).filter(f => f.endsWith('.md') && !f.startsWith('_')).sort((a, b) => orderOf(a) - orderOf(b) || a.localeCompare(b));
   const meta = (dir, file) => { const f = path.join(dir, file); return fs.existsSync(f) ? frontMatter(fs.readFileSync(f, 'utf8')) : { data: {}, body: '' }; };
 
@@ -159,9 +163,60 @@ function parseChapter(src, file) {
   return ch;
 }
 
+// Deep-dive notes: content/notes/ holds one file per note (subfolders are only for your own grouping).
+// The file name without its number is the note's name, so [[gradient-descent]] links to gradient-descent.md.
+function readNotes() {
+  const notes = [];
+  if (!fs.existsSync(NOTES)) return notes;
+  const walk = d => fs.readdirSync(d, { withFileTypes: true }).sort((a, b) => orderOf(a.name) - orderOf(b.name) || a.name.localeCompare(b.name))
+    .flatMap(e => e.name.startsWith('.') || e.name.startsWith('_') ? [] : e.isDirectory() ? walk(path.join(d, e.name)) : e.name.endsWith('.md') ? [path.join(d, e.name)] : []);
+  const seen = new Map();
+  for (const file of walk(NOTES)) {
+    const src = fs.readFileSync(file, 'utf8');
+    const { data, body } = frontMatter(src);
+    const off = src.slice(0, src.length - body.length).split(/\r?\n/).length - 1;
+    const where = path.relative(ROOT, file);
+    const lines = body.split(/\r?\n/);
+    const h = lines.findIndex(l => /^#[ \t]+/.test(l));
+    const titleMd = String(data.title || (h >= 0 ? lines[h].replace(/^#[ \t]+/, '').trim() : slugOf(path.basename(file))));
+    if (h >= 0 && !data.title) lines.splice(h, 1);
+    if (/^\s*\?\?\?\s*$/m.test(body)) warn(where, 'notes need no ??? line: a note is all depth, so the whole file is shown and the line is ignored');
+    const note = {
+      id: String(data.id || slugOf(path.basename(file))), file: where, where: `${where}:${off + 1}`, data,
+      titleMd, kind: String(data.kind || 'Deep dive'), summaryMd: data.summary ? String(data.summary) : '',
+      bodyMd: lines.join('\n').replace(/^\s*\?\?\?\s*$/m, ''),
+    };
+    note.url = `notes/${note.id}.html`;
+    if (seen.has(note.id)) { fail(where, `two notes are both named "${note.id}" (also ${seen.get(note.id)})`); continue; }
+    seen.set(note.id, where);
+    notes.push(note);
+  }
+  return notes;
+}
+
 // ---------- rendering markdown ----------
+// Formulas: $inline$ and $$display$$ (on lines of their own), rendered by KaTeX when the site is built.
+let mathWhere = '';
+function tex(src, displayMode) {
+  try { return katex.renderToString(src, { displayMode, throwOnError: true, output: 'htmlAndMathml', strict: 'ignore' }); }
+  catch (e) { fail(mathWhere, `formula ${displayMode ? '$$' : '$'}${src.trim()}${displayMode ? '$$' : '$'} has a mistake: ${String(e.message).replace(/^KaTeX parse error: /, '')}`); return `<code>${esc(src)}</code>`; }
+}
+const mathExtension = {
+  extensions: [{
+    name: 'mathBlock', level: 'block',
+    start: s => s.match(/^\$\$/m)?.index,
+    tokenizer(s) { const m = s.match(/^\$\$([\s\S]+?)\$\$[ \t]*(?:\n+|$)/); if (m) return { type: 'mathBlock', raw: m[0], text: m[1] }; },
+    renderer: t => `<div class="math">${tex(t.text, true)}</div>\n`,
+  }, {
+    name: 'math', level: 'inline',
+    start: s => { const i = s.search(/\$(?!\s)/); return i < 0 ? undefined : i; },
+    // $...$ opens on a non-space and closes on a non-space not followed by a digit, so "$5 and $10" stays text
+    tokenizer(s) { const m = s.match(/^\$\$([^$]+?)\$\$|^\$(?!\s)((?:\\.|[^\\$\n])+?)(?<!\s)\$(?!\d)/); if (m) return { type: 'math', raw: m[0], text: m[1] ?? m[2], display: !!m[1] }; },
+    renderer: t => tex(t.text, t.display),
+  }],
+};
 function makeMarked() {
-  return new Marked({ gfm: true });
+  return new Marked({ gfm: true }).use(mathExtension);
 }
 const md = makeMarked();
 const renderBlock = s => md.parse(s);
@@ -229,20 +284,25 @@ function toParts(html, d) {
   return out;
 }
 
-// [[target]] and [[target|label]] link to another slide or chapter
+// [[target]] and [[target|label]] link to another slide, a chapter, or a deep-dive note.
+// ch is the chapter the text belongs to (null inside a note, where [[#slide]] has no meaning).
 const WIKI = /\[\[([^\]|]+?)(?:\|([^\]]+))?\]\]/g;
 function resolveTarget(raw, ch, index) {
   const t = raw.trim();
+  if (t.startsWith('#') && !ch) return null;
   const [cSlug, sId] = t.startsWith('#') ? [ch.slug, t.slice(1)] : t.split('#');
   const target = index.chapters.get(cSlug);
+  const note = sId === undefined ? index.notes.get(t) : null;
   if (!target) {
     // Obsidian style: a bare slide name, when exactly one slide has it (this chapter wins)
-    if (sId || t.startsWith('#')) return null;
-    const own = ch.slides.find(s => s.id === t); if (own) return { ch, slide: own };
-    const hits = index.order.flatMap(c => c.slides.filter(s => s.id === t).map(slide => ({ ch: c, slide })));
+    if (sId !== undefined) return null;
+    const own = ch?.slides.find(s => s.id === t);
+    const hits = own ? [{ ch, slide: own }] : index.order.flatMap(c => c.slides.filter(s => s.id === t).map(slide => ({ ch: c, slide })));
+    if (note && hits.length) return { clash: `a note and a slide are both called "${t}". Rename one of them so the link knows which you mean` };
+    if (note) return { note };
     return hits.length === 1 ? hits[0] : null;
   }
-  if (!sId) return { ch: target, slide: null };
+  if (sId === undefined) return note ? { clash: `a note and a chapter are both called "${t}". Rename one of them so the link knows which you mean` } : { ch: target, slide: null };
   const slide = target.slides.find(s => s.id === sId);
   return slide ? { ch: target, slide } : null;
 }
@@ -251,20 +311,35 @@ function outsideCode(mdText, fn, codeFn = c => c) {
   return mdText.split(/(^(?:```|~~~)[^\n]*\n[\s\S]*?^(?:```|~~~)[ \t]*$)/m).map((chunk, i) => i % 2 ? codeFn(chunk)
     : chunk.split(/(`+[^`\n]*?`+)/).map((c, j) => j % 2 ? codeFn(c) : fn(c)).join('')).join('');
 }
-function linkWikis(mdText, ch, slide, index) {
+// a link to a note: it points at the note's own page, and on a chapter page it opens the note as a panel instead
+const noteLink = (note, url, label) => `<a class="dive" data-note="${esc(note.id)}" href="${esc(rel(url, note.url))}">${label}</a>`;
+// ctx: { ch, url, where } — the chapter (or null), the address of the page being built, and where to report problems
+function linkWikis(mdText, ctx, index) {
+  const { ch, url, where } = ctx;
   return outsideCode(mdText, t => t.replace(WIKI, (all, target, label) => {
     const r = resolveTarget(target, ch, index);
-    if (!r) { fail(slide.where, `link [[${target}]] points nowhere. Use [[chapter-slug]], [[chapter-slug#slide-id]] or [[#slide-id]]`); return label || target; }
+    if (r?.clash) { fail(where, `link [[${target}]]: ${r.clash}`); return label || target; }
+    if (!r) { fail(where, `link [[${target}]] points nowhere. Use [[chapter-slug]], [[chapter-slug#slide-id]], [[#slide-id]] or [[note-name]]${ch ? '' : ' (a note needs the chapter: [[chapter-slug#slide-id]])'}`); return label || target; }
+    if (r.note) return noteLink(r.note, url, label ? renderInline(label) : renderInline(r.note.titleMd));
     const text = label || (r.slide ? stripTags(renderInline(r.slide.labelMd)) : r.ch.title);
-    const href = (r.ch === ch ? '' : rel(ch.url, r.ch.url)) + (r.slide ? `#${r.slide.id}` : '');
+    const href = (r.ch === ch ? '' : rel(url, r.ch.url)) + (r.slide ? `#${r.slide.id}` : '');
     return `[${text.replace(/([\[\]])/g, '\\$1')}](${href || '#1'})`;
   }));
 }
+// every note a text links to, in order of first mention
+function notesIn(mdText, ch, index) {
+  const out = [];
+  for (const m of outsideCode(mdText, t => t, () => ' ').matchAll(WIKI)) { const r = resolveTarget(m[1], ch, index); if (r?.note && !out.includes(r.note)) out.push(r.note); }
+  return out;
+}
+// a card for the "Go deeper" list
+const card = (note, url) => ({ id: note.id, href: rel(url, note.url), title: renderInline(note.titleMd), kind: note.kind, summary: note.summaryMd ? renderInline(note.summaryMd) : '' });
 
 function renderSlide(slide, ch, index) {
-  const where = slide.where;
+  const where = slide.where; mathWhere = where;
+  const ctx = { ch, url: ch.url, where };
   // face: kicker (text before the # headline), headline, then lead text and visuals
-  const d = extractDirectives(linkWikis(slide.faceMd, ch, slide, index), where);
+  const d = extractDirectives(linkWikis(slide.faceMd, ctx, index), where);
   const lines = d.md.split(/\r?\n/);
   const hIdx = lines.findIndex(l => /^#[ \t]+/.test(l));
   let kicker = '', headline = '', restLines = lines;
@@ -298,17 +373,45 @@ function renderSlide(slide, ch, index) {
 
   // details: everything below ???
   let details = null;
-  const back = (index.backlinks.get(`${ch.slug}#${slide.id}`) || []).map(b => ({ href: (b.ch === ch ? '' : rel(ch.url, b.ch.url)) + '#' + b.slide.id, label: renderInline(b.slide.labelMd || b.ch.title), chapter: b.ch.title }));
-  if (slide.detailsMd.trim() || back.length) {
-    const dd = extractDirectives(linkWikis(slide.detailsMd, ch, slide, index), where);
+  const back = (index.backlinks.get(`${ch.slug}#${slide.id}`) || []).map(b => b.note
+    ? { href: rel(ch.url, b.note.url), label: renderInline(b.note.titleMd), chapter: b.note.kind, note: b.note.id }
+    : { href: (b.ch === ch ? '' : rel(ch.url, b.ch.url)) + '#' + b.slide.id, label: renderInline(b.slide.labelMd || b.ch.title), chapter: b.ch.title });
+  const linked = notesIn(slide.faceMd + '\n' + slide.detailsMd, ch, index);
+  const deeper = linked.map(n => card(n, ch.url));
+  // a note this slide already offers under "Go deeper" needn't be listed again as connected
+  back.splice(0, back.length, ...back.filter(b => !b.note || !linked.some(n => n.id === b.note)));
+  if (slide.detailsMd.trim() || back.length || deeper.length) {
+    const dd = extractDirectives(linkWikis(slide.detailsMd, ctx, index), where);
     const html = renderBlock(dd.md).replace(/<h1([^>]*)>/g, '<h3 class="dt"$1>').replace(/<\/h1>/g, '</h3>').replace(/<h2([^>]*)>/g, '<h4$1>').replace(/<\/h2>/g, '</h4>');
     details = toParts(html, dd);
   }
   return {
     id: slide.id, n: slide.n, classes: slide.attrs.classes, two: visuals.length > 0 && !slide.attrs.classes.includes('stack'),
     kicker: kicker ? renderInline(kicker) : '', headline: headline ? renderInline(headline) : '', tag: slide.n === 1 ? 'h1' : 'h2',
-    label: slide.labelMd ? renderInline(slide.labelMd) : '', body, visuals, details, backlinks: back,
+    label: slide.labelMd ? renderInline(slide.labelMd) : '', body, visuals, details, backlinks: back, deeper,
   };
+}
+
+// A note, rendered for the page at url (its own page, or a chapter page that shows it as a panel).
+function renderNote(note, url, index) {
+  const key = note.id + '|' + url;
+  if (index.noteCache.has(key)) return index.noteCache.get(key);
+  mathWhere = note.where;
+  const d = extractDirectives(linkWikis(note.bodyMd, { ch: null, url, where: note.where }, index), note.where);
+  const html = renderBlock(d.md).replace(/<(\/?)h([1-4])([^>]*)>/g, (_, close, n, a) => `<${close}h${Math.max(3, +n + 1)}${close ? '' : a}>`);
+  if (!note.bodyMd.trim()) warn(note.file, 'this note is empty');
+  const usedIn = (index.usedIn.get(note.id) || []).map(u => u.note
+    ? { href: rel(url, u.note.url), label: renderInline(u.note.titleMd), where: u.note.kind, note: u.note.id }
+    : { href: (url === u.ch.url ? '' : rel(url, u.ch.url)) + '#' + u.slide.id, label: renderInline(u.slide.labelMd || u.ch.title), where: u.ch.title });
+  const out = {
+    id: note.id, url: note.url, title: renderInline(note.titleMd), titleText: stripTags(renderInline(note.titleMd)), kind: note.kind,
+    // the short name for the panel's trail: front matter "short", or the title up to its colon
+    short: String(note.data.short || stripTags(renderInline(note.titleMd)).split(/:\s/)[0]),
+    summary: note.summaryMd ? renderInline(note.summaryMd) : '', body: toParts(html, d),
+    deeper: note.links.map(n => card(n, url)), usedIn,
+  };
+  index.noteCache.set(key, out);
+  return out;
 }
 
 // ---------- the whole site ----------
@@ -319,21 +422,42 @@ export function loadSite({ dev = false } = {}) {
   pieceNames = new Set(fs.existsSync(PIECES) ? fs.readdirSync(PIECES).filter(f => /\.(svelte|jsx|tsx|vue|astro)$/.test(f)).map(pieceName) : []);
   const site = readTree();
   const order = site.series.flatMap(s => s.parts.flatMap(p => p.chapters));
-  const index = { chapters: new Map(), backlinks: new Map(), order };
+  const notes = readNotes();
+  const index = { chapters: new Map(), backlinks: new Map(), order, notes: new Map(notes.map(n => [n.id, n])), usedIn: new Map(), noteCache: new Map() };
   for (const c of order) { if (index.chapters.has(c.slug)) fail(c.file, `two chapters are both called "${c.slug}". Chapter folder names must be unique so links can find them`); index.chapters.set(c.slug, c); }
   for (const c of order) for (const s of c.slides) for (const m of outsideCode(s.faceMd + '\n' + s.detailsMd, t => t, () => ' ').matchAll(WIKI)) {
     const r = resolveTarget(m[1], c, index); if (!r?.slide) continue;
     const key = `${r.ch.slug}#${r.slide.id}`; const list = index.backlinks.get(key) || [];
     if (!list.some(b => b.slide === s) && r.slide !== s) list.push({ ch: c, slide: s }); index.backlinks.set(key, list);
   }
+  // notes: what each links to, and who links to each (slides and other notes)
+  const use = (n, from) => { const l = index.usedIn.get(n.id) || []; if (!l.some(u => u.slide ? u.slide === from.slide : u.note === from.note)) l.push(from); index.usedIn.set(n.id, l); };
+  for (const c of order) for (const s of c.slides) for (const n of notesIn(s.faceMd + '\n' + s.detailsMd, c, index)) use(n, { ch: c, slide: s });
+  for (const n of notes) {
+    n.links = notesIn(n.bodyMd, null, index).filter(x => x !== n);
+    n.links.forEach(x => use(x, { note: n }));
+    for (const m of outsideCode(n.bodyMd, t => t, () => ' ').matchAll(WIKI)) {
+      const r = resolveTarget(m[1], null, index); if (!r?.slide) continue;
+      const key = `${r.ch.slug}#${r.slide.id}`; const list = index.backlinks.get(key) || [];
+      if (!list.some(b => b.note === n)) list.push({ note: n }); index.backlinks.set(key, list);
+    }
+  }
+  // the notes a chapter page carries: the ones its slides link to, the ones that link to its slides, and every note those lead to
+  const notesFor = c => {
+    const seen = new Set(c.slides.flatMap(s => [...notesIn(s.faceMd + '\n' + s.detailsMd, c, index), ...(index.backlinks.get(`${c.slug}#${s.id}`) || []).filter(b => b.note).map(b => b.note)]));
+    for (const n of seen) n.links.forEach(x => seen.add(x));
+    return [...seen];
+  };
   order.forEach((c, i) => {
     c.rendered = c.slides.map(s => renderSlide(s, c, index));
+    c.notes = notesFor(c).map(n => renderNote(n, c.url, index));
     c.next = order[i + 1]?.series === c.series ? order[i + 1] : null;
     c.prev = order[i - 1]?.series === c.series ? order[i - 1] : null;
   });
   for (const s of site.series) { s.introHtml = s.intro.trim() ? renderBlock(s.intro) : ''; for (const p of s.parts) p.introHtml = p.intro.trim() ? renderBlock(p.intro) : ''; }
   site.introHtml = site.intro.trim() ? renderBlock(site.intro) : '';
   site.order = order;
+  site.notes = notes.map(n => renderNote(n, n.url, index));
   const report = problems.map(p => `${p.level === 'error' ? '✗ error  ' : '! warning'} ${p.where}  ${p.msg}`).join('\n');
   if (report && report !== lastReport) console.log('\n' + report + '\n');
   lastReport = report;

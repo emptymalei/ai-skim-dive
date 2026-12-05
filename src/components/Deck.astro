@@ -1,6 +1,8 @@
 ---
 // One chapter as a deck: a sideways row of slides, each with its details underneath, and the bottom bar.
 import Parts from './Parts.astro';
+import Deeper from './Deeper.astro';
+import Depth from './Depth.astro';
 import { rel } from '../../slidebook/model.mjs';
 const { chapter: ch } = Astro.props;
 const to = url => rel(ch.url, url);
@@ -21,10 +23,11 @@ const toSeries = to(ch.series.url);
         <div class="detail">
           <div class="in">
             <Parts parts={s.details} />
+            <Deeper cards={s.deeper} />
             {s.backlinks.length > 0 && (
               <div class="backlinks">
                 <h4>Connected slides</h4>
-                <ul>{s.backlinks.map(b => <li><a href={b.href} set:html={b.label} /> <small>{b.chapter}</small></li>)}</ul>
+                <ul>{s.backlinks.map(b => <li><a href={b.href} class:list={{ dive: b.note }} data-note={b.note} set:html={b.label} /> <small>{b.chapter}</small></li>)}</ul>
               </div>
             )}
             <button class="up" data-up>↑ Back to the slide</button>
@@ -42,6 +45,7 @@ const toSeries = to(ch.series.url);
   <span class="cnt" id="sb-cnt">1 / {ch.rendered.length}</span>
   <button id="sb-next" aria-label="Next slide">→</button>
   {ch.next && <a class="go" id="sb-go" href={to(ch.next.url)} hidden>Next: {ch.next.title} →</a>}
+  <Depth id="sb-depth" />
   <button id="sb-more">↓ Details</button>
   <button id="sb-fs" aria-label="Full screen">⛶</button>
 </nav>
@@ -59,6 +63,38 @@ const toSeries = to(ch.series.url);
     <button class="up" data-close>Close</button>
   </div>
 </div>
+
+{ch.notes.length > 0 && (
+  <div id="sb-dive" hidden>
+    <div class="dv-shade" data-dv-close></div>
+    <div class="dv-panel" role="dialog" aria-modal="true" aria-label="Deep dive">
+      <div class="dv-bar">
+        <button class="dv-back" data-dv-back aria-label="Back one layer">←</button>
+        <ol class="dv-trail" aria-label="Where you are"></ol>
+        <Depth id="sb-depth-2" />
+        <button class="dv-x" data-dv-close aria-label="Close all deep dives">✕</button>
+      </div>
+      <div class="dv-scroll" tabindex="-1">
+        {ch.notes.map(n => (
+          <article class="dv-note prose" data-id={n.id} data-title={n.short} hidden>
+            <p class="kick">{n.kind}</p>
+            <h2 set:html={n.title} />
+            {n.summary && <p class="dv-sum" set:html={n.summary} />}
+            <Parts parts={n.body} />
+            <Deeper cards={n.deeper} />
+            {n.usedIn.length > 0 && (
+              <div class="backlinks">
+                <h4>Used in</h4>
+                <ul>{n.usedIn.map(u => <li><a href={u.href} class:list={{ dive: u.note }} data-note={u.note} set:html={u.label} /> <small>{u.where}</small></li>)}</ul>
+              </div>
+            )}
+            <p class="dv-own"><a href={rel(ch.url, n.url)} target="_blank" rel="noopener">Open this note on its own page ↗</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+)}
 
 <script>
   import { startDeck } from '../lib/deck.js';

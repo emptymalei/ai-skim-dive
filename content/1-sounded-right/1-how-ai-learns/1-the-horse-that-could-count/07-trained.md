@@ -8,7 +8,7 @@ Like Hans, it can pick up what the person asking hopes to hear.
 
 # From a horse to a machine
 
-Most software follows rules that a person wrote down. Today's AI does not. It is trained: shown huge numbers of examples and adjusted, again and again, until its answers come out right. Nobody writes down how it gets those answers.
+Most software follows rules that a person wrote down. Today's AI does not. It is trained: shown huge numbers of examples and [[gradient-descent|adjusted, again and again]], until its answers come out right. Nobody writes down how it gets those answers.
 
 So it can do what Hans did. AI researchers call this the Clever Hans effect. In a well-known 2016 demonstration, researchers deliberately trained a system to tell wolves from huskies using photos in which the wolves stood in snow. It learned to look for snow.
 

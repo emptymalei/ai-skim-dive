@@ -1,0 +1,20 @@
+---
+// "Go deeper": cards for the deep-dive notes a slide or note links to.
+const { cards = [] } = Astro.props;
+---
+{cards.length > 0 && (
+  <div class="deeper">
+    <h4>Go deeper</h4>
+    <ul>
+      {cards.map(c => (
+        <li>
+          <a class="dive dive-card" data-note={c.id} href={c.href}>
+            <span class="dk">{c.kind}</span>
+            <span class="dt2" set:html={c.title} />
+            {c.summary && <span class="ds" set:html={c.summary} />}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

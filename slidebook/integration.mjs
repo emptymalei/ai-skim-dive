@@ -2,7 +2,7 @@
 // 1. Every component in src/pieces/ becomes usable from markdown as "::: name".
 //    Astro needs each interactive component imported by name, so this writes src/generated/Piece.astro for you.
 // 2. Saving a file in content/ reloads the preview.
-// 3. After a build, links to scripts and styles are made relative, so dist/ works in any folder on any host.
+// 3. After a build, links to scripts, styles and fonts are made relative, so dist/ works in any folder on any host.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,11 +49,13 @@ export default function slidebook() {
       'astro:build:done'({ dir }) {
         const out = fileURLToPath(dir);
         const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
-        for (const f of walk(out).filter(f => f.endsWith('.html'))) {
+        for (const f of walk(out).filter(f => /\.(html|css)$/.test(f))) {
           const up = path.relative(path.dirname(f), out).split(path.sep).join('/');
           const prefix = up ? up + '/' : './';
-          const html = fs.readFileSync(f, 'utf8').replace(/\b(href|src|component-url|renderer-url|before-hydration-url)="\/(?!\/)/g, (_, a) => `${a}="${prefix}`);
-          fs.writeFileSync(f, html);
+          // url(/assets/...) in styles: the formula fonts, for one
+          let text = fs.readFileSync(f, 'utf8').replace(/url\((['"]?)\/(?!\/)/g, (_, q) => `url(${q}${prefix}`);
+          if (f.endsWith('.html')) text = text.replace(/\b(href|src|component-url|renderer-url|before-hydration-url)="\/(?!\/)/g, (_, a) => `${a}="${prefix}`);
+          fs.writeFileSync(f, text);
         }
       },
     },

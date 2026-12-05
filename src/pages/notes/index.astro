@@ -1,0 +1,31 @@
+---
+// Every deep-dive note in one list.
+import Base from '../../layouts/Base.astro';
+import { loadSite, rel } from '../../../slidebook/model.mjs';
+const site = loadSite({ dev: import.meta.env.DEV });
+const url = 'notes/index.html';
+---
+<Base title={`Deep dives · ${site.title}`} bodyClass="note-page">
+  <main>
+    <a class="home" href={rel(url, 'index.html')}>← {site.title}</a>
+    <article class="prose">
+      <p class="kick">The third layer</p>
+      <h1>Deep dives</h1>
+      <p class="dv-sum">The maths and the technical depth behind the slides. Every note is optional: the slides alone tell the whole story.</p>
+      <div class="deeper" style="border:0;margin:0;padding:0">
+        <ul>
+          {site.notes.map(n => (
+            <li>
+              <a class="dive dive-card" href={rel(url, n.url)}>
+                <span class="dk">{n.kind}</span>
+                <span class="dt2" set:html={n.title} />
+                {n.summary && <span class="ds" set:html={n.summary} />}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      {site.notes.length === 0 && <p>No notes yet. Add a markdown file to <code>content/notes/</code>.</p>}
+    </article>
+  </main>
+</Base>

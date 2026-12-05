@@ -1,0 +1,8 @@
+---
+// The depth marker: three stacked layers (slide, details, deep dive). deck.js lights the layer the reader is on.
+const { id } = Astro.props;
+---
+<span class="depth" id={id} data-level="1" role="status" aria-live="polite" title="How deep you are: slide, details, deep dive">
+  <span class="layers" aria-hidden="true"><i></i><i></i><i></i></span>
+  <span class="dl">Slide</span>
+</span>

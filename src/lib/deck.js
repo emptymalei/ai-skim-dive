@@ -1,12 +1,19 @@
 // The slide engine: left/right between slides, down opens the details.
 // Each slide (.col) gets a "slide:enter" event when the reader arrives and "slide:leave" when they go.
 // Pieces listen for those through onSlide() in ./slide.js.
+// Deep-dive notes (the third layer) open as a panel over the deck: see ./dive.js.
+import { startDive } from './dive.js';
+
+const LAYERS = ['Slide', 'Details', 'Deep dive'];
 export function startDeck() {
   const $ = id => document.getElementById(id);
   const deck = $('sb-deck');
   const cols = [...deck.querySelectorAll('.col')];
   const cnt = $('sb-cnt'), prev = $('sb-prev'), next = $('sb-next'), more = $('sb-more'), menu = $('sb-menu'), outline = $('sb-outline'), goNext = $('sb-go');
   let cur = -1;
+  const hashFor = ids => '#' + (cols[cur] || cols[0]).id + ids.map(id => '/' + encodeURIComponent(id)).join('');
+  const dive = startDive({ hashFor, onChange: () => hud() });
+  const depthEls = [$('sb-depth'), $('sb-depth-2')].filter(Boolean);
 
   // built-in quiz
   deck.querySelectorAll('.quiz').forEach(q => q.addEventListener('click', e => {
@@ -24,6 +31,10 @@ export function startDeck() {
     const last = cur === cols.length - 1;
     next.disabled = last && !goNext; next.hidden = last && !!goNext; if (goNext) goNext.hidden = !last;
     more.hidden = !hasDetail(c); more.textContent = isOpen(c) ? '↑ Slide' : '↓ Details';
+    // depth marker: 1 slide, 2 details, 3 and on deep dives (a note opened from a note is one more)
+    const notes = dive.stack.length, level = notes ? 2 + notes : (isOpen(c) ? 2 : 1);
+    const label = notes > 1 ? `${LAYERS[2]} · ${notes}` : LAYERS[level - 1];
+    depthEls.forEach(d => { d.dataset.level = Math.min(level, 3); d.querySelector('.dl').textContent = label; d.title = `You are at: ${label}. Layers: slide, details, deep dive.`; });
   }
   function arrive(i) {
     if (i === cur) return;
@@ -31,7 +42,7 @@ export function startDeck() {
     cols.forEach((c, k) => { if (k !== cur) c.scrollTop = 0; c.classList.toggle('here', k === cur); });
     if (was >= 0) cols[was].dispatchEvent(new CustomEvent('slide:leave'));
     cols[cur].dispatchEvent(new CustomEvent('slide:enter'));
-    history.replaceState(null, '', '#' + cols[cur].id);
+    history.replaceState(null, '', hashFor(dive.stack));
     outline.querySelectorAll('li').forEach((li, k) => li.classList.toggle('here', k === cur));
     hud();
   }
@@ -55,15 +66,29 @@ export function startDeck() {
     else if (e.target.closest('[data-close]') || e.target === outline) openOutline(false);
   });
   deck.querySelectorAll('[data-up]').forEach(b => b.addEventListener('click', () => cols[cur].scrollTo({ top: 0, behavior: 'smooth' })));
-  // links to other slides in this chapter
-  deck.addEventListener('click', e => {
-    const a = e.target.closest('a[href^="#"]'); if (!a) return;
-    const k = cols.findIndex(c => '#' + c.id === a.getAttribute('href'));
-    if (k >= 0) { e.preventDefault(); cols[cur].scrollTo({ top: 0 }); go(k); }
+  // links to other slides in this chapter, from a slide, its details, or a note in the panel
+  document.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest('a'); if (!a) return;
+    const inPanel = !!a.closest('#sb-dive');
+    // a deep-dive link opens the note as a panel; with a modifier key it opens the note's own page
+    if (a.dataset.note && dive.open(a.dataset.note, inPanel)) { e.preventDefault(); return; }
+    const href = a.getAttribute('href') || '';
+    if (!href.startsWith('#')) return;
+    const k = cols.findIndex(c => '#' + c.id === href);
+    if (k < 0) return;
+    e.preventDefault();
+    if (inPanel) dive.reset();
+    cols[cur].scrollTo({ top: 0 }); go(k);
   });
   window.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
     if (!outline.hidden) { if (e.key === 'Escape') openOutline(false); return; }
+    if (dive.isOpen()) {
+      // in a note, the arrows scroll it. Escape (or Backspace) goes back up one layer
+      if (e.key === 'Escape' || (e.key === 'Backspace' && !e.target.closest('input,textarea,[contenteditable]'))) { e.preventDefault(); dive.back(); }
+      return;
+    }
     if (e.target.closest && e.target.closest('input,textarea,select,[contenteditable],[data-keys]')) return;
     const c = cols[cur];
     if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); if (cur === cols.length - 1 && goNext) location.href = goNext.href; else go(cur + 1); }
@@ -81,13 +106,22 @@ export function startDeck() {
   $('sb-fs').addEventListener('click', fullscreen);
   if (!document.documentElement.requestFullscreen) $('sb-fs').hidden = true;
 
-  // start where the address says: #slide-name or #3
+  // start where the address says: #slide-name or #3, then any open notes: #slide-name/note/deeper-note
   function fromHash() {
-    const h = decodeURIComponent(location.hash.slice(1));
+    const [h, ...notes] = location.hash.slice(1).split('/').map(decodeURIComponent);
     let k = cols.findIndex(c => c.id === h);
     if (k < 0 && /^\d+$/.test(h)) k = +h - 1;
-    return k >= 0 && k < cols.length ? k : 0;
+    return { k: k >= 0 && k < cols.length ? k : 0, notes: notes.filter(Boolean) };
   }
-  window.addEventListener('hashchange', () => { const k = fromHash(); if (k !== cur) go(k, false); });
-  requestAnimationFrame(() => { go(fromHash(), false); deck.focus({ preventScroll: true }); });
+  function follow() {
+    const { k, notes } = fromHash();
+    if (k !== cur) go(k, false);
+    // a note is opened from the details, so closing it should land the reader there
+    if (notes.length && !isOpen(cols[cur]) && hasDetail(cols[cur])) cols[cur].scrollTop = cols[cur].querySelector('.face').offsetHeight;
+    dive.set(notes);
+    history.replaceState(null, '', hashFor(dive.stack));
+    hud();
+  }
+  window.addEventListener('hashchange', follow);
+  requestAnimationFrame(() => { follow(); if (!dive.isOpen()) deck.focus({ preventScroll: true }); });
 }

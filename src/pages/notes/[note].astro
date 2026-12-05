@@ -1,0 +1,32 @@
+---
+// A deep-dive note on its own page: what a note link opens in a new tab, and what search engines see.
+import Base from '../../layouts/Base.astro';
+import Parts from '../../components/Parts.astro';
+import Deeper from '../../components/Deeper.astro';
+import Depth from '../../components/Depth.astro';
+import { loadSite, rel } from '../../../slidebook/model.mjs';
+export function getStaticPaths() {
+  return loadSite({ dev: import.meta.env.DEV }).notes.map(n => ({ params: { note: n.id } }));
+}
+const site = loadSite({ dev: import.meta.env.DEV });
+const n = site.notes.find(x => x.id === Astro.params.note);
+---
+<Base title={`${n.titleText} · ${site.title}`} bodyClass="note-page">
+  <main>
+    <a class="home" href={rel(n.url, 'notes/index.html')}><Depth id="np-depth" /> All deep dives</a>
+    <article class="prose">
+      <p class="kick">{n.kind}</p>
+      <h1 set:html={n.title} />
+      {n.summary && <p class="dv-sum" set:html={n.summary} />}
+      <Parts parts={n.body} />
+      <Deeper cards={n.deeper} />
+      {n.usedIn.length > 0 && (
+        <div class="backlinks">
+          <h4>Used in</h4>
+          <ul>{n.usedIn.map(u => <li><a href={u.href} set:html={u.label} /> <small>{u.where}</small></li>)}</ul>
+        </div>
+      )}
+    </article>
+  </main>
+</Base>
+<script>document.querySelectorAll('.depth').forEach(d => { d.dataset.level = '3'; d.querySelector('.dl').textContent = 'Deep dive'; });</script>

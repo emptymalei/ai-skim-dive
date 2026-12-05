@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { loadSite, renderInline } from '../../slidebook/model.mjs';
+const site = loadSite({ dev: import.meta.env.DEV });
+---
+<Base title={site.title} bodyClass="toc-page">
+  <main>
+    <h1>{site.title}</h1>
+    {site.introHtml && <div class="intro" set:html={site.introHtml} />}
+    <ul class="series">
+      {site.series.map(s => {
+        const chapters = s.parts.flatMap(p => p.chapters);
+        return (
+          <li>
+            <a class="series-card" href={s.url}>
+              <span class="t">{s.title}</span>
+              {s.data.summary && <span class="s" set:html={renderInline(s.data.summary)} />}
+              <span class="m">{s.parts.length} part{s.parts.length === 1 ? '' : 's'} · {chapters.length} chapter{chapters.length === 1 ? '' : 's'}</span>
+            </a>
+            {chapters[0] && <a class="start" href={chapters[0].url}>Start with chapter 1 →</a>}
+          </li>
+        );
+      })}
+    </ul>
+  </main>
+</Base>

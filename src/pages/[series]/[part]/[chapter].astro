@@ -1,0 +1,14 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Deck from '../../../components/Deck.astro';
+import { loadSite } from '../../../../slidebook/model.mjs';
+export function getStaticPaths() {
+  return loadSite({ dev: import.meta.env.DEV }).order.map(c => ({ params: { series: c.series.slug, part: c.part.slug, chapter: c.slug } }));
+}
+const site = loadSite({ dev: import.meta.env.DEV });
+const { series, part, chapter } = Astro.params;
+const ch = site.order.find(c => c.series.slug === series && c.part.slug === part && c.slug === chapter);
+---
+<Base title={`${ch.title} · ${ch.series.title}`} bodyClass="deck-page" theme={ch.series.data.theme}>
+  <Deck chapter={ch} />
+</Base>

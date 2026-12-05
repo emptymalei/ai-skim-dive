@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadSite, rel, renderInline } from '../../../slidebook/model.mjs';
+export function getStaticPaths() {
+  return loadSite({ dev: import.meta.env.DEV }).series.map(s => ({ params: { series: s.slug } }));
+}
+const site = loadSite({ dev: import.meta.env.DEV });
+const series = site.series.find(s => s.slug === Astro.params.series);
+const to = url => rel(series.url, url);
+---
+<Base title={series.title} bodyClass="toc-page" theme={series.data.theme}>
+  <main>
+    <a class="home" href={to('index.html')}>← {site.title}</a>
+    <h1>{series.title}</h1>
+    {series.introHtml && <div class="intro" set:html={series.introHtml} />}
+    {series.parts.map(p => (
+      <section class="part">
+        <p class="kick">Part {p.number}</p>
+        <h2>{p.title}</h2>
+        {p.introHtml && <div class="intro" set:html={p.introHtml} />}
+        <ol class="chapters">
+          {p.chapters.map(c => (
+            <li>
+              <a class="chap" href={to(c.url)}>
+                <span class="no">{c.number}</span>
+                <span class="t">{c.title}{c.data.draft && <em class="draft"> draft</em>}</span>
+                {c.data.summary && <span class="s" set:html={renderInline(c.data.summary)} />}
+                <span class="m">{c.rendered.length} slides</span>
+              </a>
+              <details class="skim">
+                <summary>Skim the slides</summary>
+                <ol>{c.rendered.filter(s => s.label).map(s => <li><a href={`${to(c.url)}#${s.id}`} set:html={s.label} /></li>)}</ol>
+              </details>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </main>
+</Base>

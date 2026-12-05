@@ -1,0 +1,66 @@
+---
+// One chapter as a deck: a sideways row of slides, each with its details underneath, and the bottom bar.
+import Parts from './Parts.astro';
+import { rel } from '../../slidebook/model.mjs';
+const { chapter: ch } = Astro.props;
+const to = url => rel(ch.url, url);
+const toSeries = to(ch.series.url);
+---
+<div id="sb-deck" tabindex="-1">
+  {ch.rendered.map(s => (
+    <section class:list={['col', { 'has-detail': s.details }]} id={s.id} data-n={s.n}>
+      <div class:list={['face', { two: s.two }, ...s.classes]}>
+        <div class="say-it">
+          {s.kicker && <p class="kick" set:html={s.kicker} />}
+          {s.headline && (s.tag === 'h1' ? <h1 set:html={s.headline} /> : <h2 set:html={s.headline} />)}
+          <Parts parts={s.body} />
+        </div>
+        {s.visuals.length > 0 && <div class="show-it"><Parts parts={s.visuals} /></div>}
+      </div>
+      {s.details && (
+        <div class="detail">
+          <div class="in">
+            <Parts parts={s.details} />
+            {s.backlinks.length > 0 && (
+              <div class="backlinks">
+                <h4>Connected slides</h4>
+                <ul>{s.backlinks.map(b => <li><a href={b.href} set:html={b.label} /> <small>{b.chapter}</small></li>)}</ul>
+              </div>
+            )}
+            <button class="up" data-up>↑ Back to the slide</button>
+          </div>
+        </div>
+      )}
+    </section>
+  ))}
+</div>
+
+<nav class="hud" aria-label="Slides">
+  <a class="crumb" href={toSeries}>{ch.series.title} › Part {ch.part.number} › {ch.title}</a>
+  <button id="sb-menu" aria-label="All slides in this chapter">≡</button>
+  <button id="sb-prev" aria-label="Previous slide">←</button>
+  <span class="cnt" id="sb-cnt">1 / {ch.rendered.length}</span>
+  <button id="sb-next" aria-label="Next slide">→</button>
+  {ch.next && <a class="go" id="sb-go" href={to(ch.next.url)} hidden>Next: {ch.next.title} →</a>}
+  <button id="sb-more">↓ Details</button>
+  <button id="sb-fs" aria-label="Full screen">⛶</button>
+</nav>
+
+<div id="sb-outline" hidden>
+  <div class="ol-in">
+    <p class="kick">{ch.series.title} · Part {ch.part.number} · Chapter {ch.number}</p>
+    <h2>{ch.title}</h2>
+    <ol>{ch.rendered.map(s => <li><a href={`#${s.id}`} data-go={s.n - 1}>{s.label ? <Fragment set:html={s.label} /> : <i>Slide {s.n}</i>}</a></li>)}</ol>
+    <p class="ol-links">
+      {ch.prev && <a href={to(ch.prev.url)}>← {ch.prev.title}</a>}
+      <a href={toSeries}>All chapters</a>
+      {ch.next && <a href={to(ch.next.url)}>{ch.next.title} →</a>}
+    </p>
+    <button class="up" data-close>Close</button>
+  </div>
+</div>
+
+<script>
+  import { startDeck } from '../lib/deck.js';
+  startDeck();
+</script>

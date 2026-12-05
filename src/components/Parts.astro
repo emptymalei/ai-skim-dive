@@ -1,0 +1,6 @@
+---
+// Renders a list of parts: plain HTML from markdown, and interactive pieces from src/pieces/.
+import Piece from '../generated/Piece.astro';
+const { parts = [] } = Astro.props;
+---
+{parts.map(p => p.piece ? <div class={`piece piece-${p.piece}`}><Piece name={p.piece} props={p.props} /></div> : <Fragment set:html={p.html} />)}

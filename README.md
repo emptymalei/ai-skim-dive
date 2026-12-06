@@ -15,7 +15,9 @@ npm run preview    # look at the built site
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages at https://emptymalei.github.io/ai-skim-dive/ (see `.github/workflows/pages.yml`). Pull requests are built too, so a broken link or unknown piece shows up as a failed check before it reaches the site. One-time setup: in the repository's Settings > Pages, set Source to **GitHub Actions**.
+Every push to `main` builds the site and publishes it to GitHub Pages at https://emptymalei.github.io/ai-skim-dive/ (see `.github/workflows/publish.yml`). One-time setup: in the repository's Settings > Pages, set Source to **GitHub Actions**.
+
+Every open pull request also gets its own preview at `https://emptymalei.github.io/ai-skim-dive/pr-preview/pr-<number>/`, posted as a comment on the pull request. It updates on every push and disappears when the pull request is merged or closed. Previews are hidden from search engines. Pull requests are also built as a check (`.github/workflows/pages.yml`), so a broken link or unknown piece shows up as a failed check before it reaches the site.
 
 `dist/` is plain files. Upload it to any static host (Netlify, GitHub Pages, Cloudflare Pages). It works from any folder on the host because all links are relative.
 

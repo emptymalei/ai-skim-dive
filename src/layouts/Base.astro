@@ -1,9 +1,8 @@
 ---
 import 'katex/dist/katex.min.css';
-// Fonts are served with the site (no request to a font service): Sora for messages, Inter for reading
-import '@fontsource-variable/sora/wght.css';
-import '@fontsource-variable/inter/wght.css';
-import '@fontsource-variable/inter/wght-italic.css';
+// The fonts are served with the site (no request to a font service): Inter, with its optical sizes, for everything
+import '@fontsource-variable/inter/opsz.css';
+import '@fontsource-variable/inter/opsz-italic.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/style.css';
 const { title, bodyClass, theme = {} } = Astro.props;
@@ -15,7 +14,7 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
-    <meta name="theme-color" content={bodyClass === 'note-page' ? '#f6f7fb' : '#060914'} />
+    <meta name="theme-color" content="#ffffff" />
     {vars && <style set:html={`:root{${vars}}`} />}
   </head>
   <body class={bodyClass}>

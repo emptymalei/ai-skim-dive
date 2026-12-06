@@ -47,7 +47,7 @@
   <div class="board" bind:clientWidth={width}>
     <span class="sum">{blind ? (state === 'stopped' || state === 'ranOut' ? `${sum} = ${answer}` : '? + ?') : sum}</span>
     <svg aria-hidden="true">
-      <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
+      <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
         {#each marks as m}<line x1={m.x1} y1={m.y1} x2={m.x2} y2={m.y2} />{/each}
       </g>
     </svg>
@@ -77,17 +77,14 @@
 </div>
 
 <style>
-  /* the board is a pane of glass: the sum as a label, the count drawn in light */
-  .board { position: relative; height: min(46vh, 360px); min-height: 190px; border-radius: 28px; color: var(--face-ink); color-scheme: dark;
-    background: color-mix(in srgb, var(--face-ink) 6%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--face-ink) 12%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--face-ink) 18%, transparent); }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent)); }
-  .sum { position: absolute; left: 22px; top: 16px; font: 600 28px/1 var(--head); letter-spacing: -.03em; }
-  .num { position: absolute; right: 22px; bottom: 12px; font: 600 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 22px); margin: 14px 0 10px; }
-  .say b { color: var(--accent); }
+  /* the board is a plain frame: the sum, the tally, the count */
+  .board { position: relative; height: min(46vh, 360px); min-height: 190px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); color: var(--face-ink); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sum { position: absolute; left: 22px; top: 18px; font: 500 24px/1 var(--head); letter-spacing: -.03em; color: var(--muted); }
+  .num { position: absolute; right: 22px; bottom: 12px; font: 500 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; }
+  .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 21px); margin: 16px 0 12px; color: var(--muted); }
+  .say b { color: var(--face-ink); font-weight: 600; }
   :global(.detail) .hans { margin: 8px 0 12px; }
-  :global(.detail) .board { height: 230px; background: #0b1020; }
-  :global(.detail) .say b { color: var(--accent-ink); }
+  :global(.detail) .board { height: 230px; }
   @media (max-width: 760px) { .board { height: 200px; } }
 </style>

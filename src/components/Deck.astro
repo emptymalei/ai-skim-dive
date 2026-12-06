@@ -8,7 +8,7 @@ const { chapter: ch } = Astro.props;
 const to = url => rel(ch.url, url);
 const toSeries = to(ch.series.url);
 ---
-<div id="sb-deck" tabindex="-1">
+<div id="sb-deck" tabindex="-1" data-chapter={ch.title}>
   {ch.rendered.map(s => (
     <section class:list={['col', { 'has-detail': s.details }]} id={s.id} data-n={s.n}>
       <div class:list={['face', { two: s.two }, ...s.classes]}>
@@ -42,7 +42,6 @@ const toSeries = to(ch.series.url);
 
 <nav class="hud" aria-label="Slides">
   <div class="prog" aria-hidden="true">{ch.rendered.map(() => <i></i>)}</div>
-  <a class="crumb" href={toSeries}>{ch.series.title} › Part {ch.part.number} › {ch.title}</a>
   <button id="sb-menu" aria-label="All slides in this chapter">≡</button>
   <button id="sb-prev" aria-label="Previous slide">←</button>
   <span class="cnt" id="sb-cnt">1 / {ch.rendered.length}</span>

@@ -1,11 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
+import TopBar from '../components/TopBar.astro';
 import { loadSite, renderInline } from '../../slidebook/model.mjs';
 const site = loadSite({ dev: import.meta.env.DEV });
 ---
 <Base title={site.title} bodyClass="toc-page">
+  <TopBar url="index.html" kind="home" />
   <main>
     <h1>{site.title}</h1>
+    <a class="resume" id="sb-resume" hidden><span class="rk">Pick up where you left off</span><span class="rt"></span><span class="rs"></span></a>
     {site.introHtml && <div class="intro" set:html={site.introHtml} />}
     <ul class="series">
       {site.series.map(s => {
@@ -27,3 +30,17 @@ const site = loadSite({ dev: import.meta.env.DEV });
     )}
   </main>
 </Base>
+<script>
+  // "Pick up where you left off": the last slide, details or deep dive this reader opened (kept in their browser)
+  import { load } from '../lib/history.js';
+  import { OPEN_DETAILS } from '../lib/topbar.js';
+  const last = load().find(e => e.layer > 0);
+  const card = document.getElementById('sb-resume');
+  if (last && card) {
+    card.href = last.path;
+    card.querySelector('.rt').textContent = last.title;
+    card.querySelector('.rs').textContent = last.sub;
+    card.hidden = false;
+    card.addEventListener('click', () => { if (last.layer === 2) try { sessionStorage.setItem(OPEN_DETAILS, last.path); } catch (e) {} });
+  }
+</script>

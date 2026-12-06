@@ -3,6 +3,7 @@
 // Pieces listen for those through onSlide() in ./slide.js.
 // Deep-dive notes (the third layer) open as a panel over the deck: see ./dive.js.
 import { startDive } from './dive.js';
+import { OPEN_DETAILS } from './topbar.js';
 
 const LAYERS = ['Slide', 'Details', 'Deep dive'];
 export function startDeck() {
@@ -16,7 +17,8 @@ export function startDeck() {
   const depthEls = [$('sb-depth-2')].filter(Boolean);
   const rail = $('sb-rail'), where = $('sb-where'), endTag = $('sb-end');
   const segs = [...document.querySelectorAll('.hud .prog i')];
-  let lastLabel = '', talkT;
+  let lastLabel = '', talkT, lastWhere = '';
+  const slideTitle = c => (c.querySelector('.say-it :is(h1,h2)') || outline.querySelectorAll('li a')[cols.indexOf(c)])?.textContent.trim().replace(/\s+/g, ' ') || '';
 
   // built-in quiz
   deck.querySelectorAll('.quiz').forEach(q => q.addEventListener('click', e => {
@@ -54,6 +56,11 @@ export function startDeck() {
       if (lastLabel) { rail.classList.add('talk'); clearTimeout(talkT); talkT = setTimeout(() => rail.classList.remove('talk'), 1600); }
       lastLabel = label;
     }
+    // tell the top bar where the reader is (it shows it and keeps the reader's history)
+    const w = { id: c.id, n: cur + 1, total: cols.length, layer: Math.min(level, 3), title: slideTitle(c), chapter: deck.dataset.chapter,
+      notes: dive.stack.map(id => ({ id, title: document.querySelector(`.dv-note[data-id="${CSS.escape(id)}"]`)?.dataset.title || id })) };
+    const key = JSON.stringify(w);
+    if (key !== lastWhere) { lastWhere = key; document.dispatchEvent(new CustomEvent('sb:where', { detail: w })); }
     depthEls.forEach(d => { d.dataset.level = Math.min(level, 3); d.querySelector('.dl').textContent = label; d.title = `You are at: ${label}. Layers: slide, details, deep dive.`; });
   }
   function arrive(i) {
@@ -104,6 +111,7 @@ export function startDeck() {
   });
   window.addEventListener('keydown', e => {
     if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (document.documentElement.classList.contains('tb-open')) return;
     if (!outline.hidden) { if (e.key === 'Escape') openOutline(false); return; }
     if (dive.isOpen()) {
       // in a note, the arrows scroll it. Escape (or Backspace) goes back up one layer
@@ -140,6 +148,9 @@ export function startDeck() {
     if (k !== cur) go(k, false);
     // a note is opened from the details, so closing it should land the reader there
     if (notes.length && !isOpen(cols[cur]) && hasDetail(cols[cur])) cols[cur].scrollTop = cols[cur].querySelector('.face').offsetHeight;
+    // a place in the reader's history where they were reading the details opens on the details
+    let want = null; try { want = sessionStorage.getItem(OPEN_DETAILS); sessionStorage.removeItem(OPEN_DETAILS); } catch (e) {}
+    if (want && want.endsWith('#' + cols[cur].id) && hasDetail(cols[cur])) cols[cur].scrollTop = cols[cur].querySelector('.face').offsetHeight;
     dive.set(notes);
     history.replaceState(null, '', hashFor(dive.stack));
     hud();

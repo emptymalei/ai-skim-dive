@@ -1,0 +1,97 @@
+---
+// The top bar, on every page: home, where you are (a map of the whole site), and your reading history.
+// The bar stays slim and quiet over the slides, and slides away while you read down into the details.
+// Behaviour: ../lib/topbar.js. History is kept only in the reader's browser: ../lib/history.js.
+import { loadSite, rel } from '../../slidebook/model.mjs';
+const { url, chapter = null, series = null, kind = 'page' } = Astro.props;
+const site = loadSite({ dev: import.meta.env.DEV });
+const to = u => rel(url, u);
+const root = to('index.html').replace(/index\.html$/, '');
+const hereSeries = chapter ? chapter.series : series;
+const short = s => s.data?.short || s.title;
+---
+<header class="tb" id="sb-top" data-root={root} data-kind={kind} data-url={url}>
+  <a class="tb-home" href={to('index.html')} aria-label={`Home: ${site.title}`} title="Home">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z" /></svg>
+    <span class="tb-site">{site.title}</span>
+  </a>
+  <button class="tb-where" id="sb-where-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sb-map" title="Where am I? (g)">
+    {chapter ? (
+      <>
+        <span class="tb-trail">
+          <span class="tb-s">{short(chapter.series)}</span><span class="tb-sep" aria-hidden="true">›</span>
+          <span class="tb-p">Part {chapter.part.number}</span><span class="tb-sep" aria-hidden="true">›</span>
+        </span>
+        <span class="tb-c">{chapter.title}</span>
+        <span class="tb-pos" id="sb-top-pos"></span>
+      </>
+    ) : series ? (
+      <span class="tb-c">{series.title}</span>
+    ) : kind === 'note' || kind === 'notes' ? (
+      <span class="tb-c">Deep dives</span>
+    ) : (
+      <span class="tb-c">Contents</span>
+    )}
+    <svg class="tb-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" /></svg>
+  </button>
+  <button class="tb-btn" id="sb-hist-btn" aria-haspopup="dialog" aria-expanded="false" aria-controls="sb-hist" aria-label="Your reading history" title="Your reading history (h)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1" /><path d="M3 4v4.5h4.5" /><path d="M12 7.5V12l3 2" /></svg>
+  </button>
+</header>
+
+<div class="tb-sheet" id="sb-map" role="dialog" aria-label="Where you are" hidden>
+  <div class="tb-sheet-in">
+    <div class="tb-head">
+      <h2>Where you are</h2>
+      <button class="tb-x" data-tb-close aria-label="Close">✕</button>
+    </div>
+    {chapter && (
+      <p class="tb-now">
+        <span class="tb-now-t">{chapter.title}</span>
+        <span class="tb-now-m" id="sb-map-pos">Slide 1 of {chapter.rendered.length}</span>
+      </p>
+    )}
+    <ol class="tb-tree">
+      {site.series.map(s => (
+        <li class:list={['tb-series', { here: hereSeries === s }]}>
+          <a class="tb-sname" href={to(s.url)} aria-current={kind === 'series' && hereSeries === s ? 'page' : undefined}>{s.title}</a>
+          {hereSeries === s ? s.parts.map(p => (
+            <div class="tb-part">
+              <p class="tb-pname">Part {p.number} · {p.title}</p>
+              <ol>
+                {p.chapters.map(c => (
+                  <li class:list={{ here: chapter === c }} data-ch={c.url}>
+                    <a href={to(c.url)} aria-current={chapter === c ? 'page' : undefined}>
+                      <span class="tb-no">{c.number}</span>
+                      <span class="tb-ct">{c.title}</span>
+                      <span class="tb-seen" title="You have opened this chapter" aria-hidden="true"></span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )) : (
+            <span class="tb-sm">{s.parts.flatMap(p => p.chapters).length} chapters</span>
+          )}
+        </li>
+      ))}
+    </ol>
+    {site.notes.length > 0 && <p class="tb-more"><a href={to('notes/index.html')} aria-current={kind === 'notes' ? 'page' : undefined}>All deep dives ({site.notes.length})</a></p>}
+  </div>
+</div>
+
+<div class="tb-sheet tb-right" id="sb-hist" role="dialog" aria-label="Your reading history" hidden>
+  <div class="tb-sheet-in">
+    <div class="tb-head">
+      <h2>Your history</h2>
+      <button class="tb-x" data-tb-close aria-label="Close">✕</button>
+    </div>
+    <div class="tb-hlist" id="sb-hlist"></div>
+    <p class="tb-foot"><span>Kept only in this browser.</span> <button class="tb-clear" id="sb-hclear" hidden>Clear history</button></p>
+  </div>
+</div>
+
+<script>
+  import { startTopBar } from '../lib/topbar.js';
+  startTopBar();
+</script>

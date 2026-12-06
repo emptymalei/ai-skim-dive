@@ -1,13 +1,14 @@
 ---
 // Every deep-dive note in one list.
 import Base from '../../layouts/Base.astro';
+import TopBar from '../../components/TopBar.astro';
 import { loadSite, rel } from '../../../slidebook/model.mjs';
 const site = loadSite({ dev: import.meta.env.DEV });
 const url = 'notes/index.html';
 ---
 <Base title={`Deep dives · ${site.title}`} bodyClass="note-page">
+  <TopBar url={url} kind="notes" />
   <main>
-    <a class="home" href={rel(url, 'index.html')}>← {site.title}</a>
     <article class="prose">
       <p class="kick">The third layer</p>
       <h1>Deep dives</h1>

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import TopBar from '../../components/TopBar.astro';
 import { loadSite, rel, renderInline } from '../../../slidebook/model.mjs';
 export function getStaticPaths() {
   return loadSite({ dev: import.meta.env.DEV }).series.map(s => ({ params: { series: s.slug } }));
@@ -9,8 +10,8 @@ const series = site.series.find(s => s.slug === Astro.params.series);
 const to = url => rel(series.url, url);
 ---
 <Base title={series.title} bodyClass="toc-page" theme={series.data.theme}>
+  <TopBar url={series.url} series={series} kind="series" />
   <main>
-    <a class="home" href={to('index.html')}>← {site.title}</a>
     <h1>{series.title}</h1>
     {series.introHtml && <div class="intro" set:html={series.introHtml} />}
     {series.parts.map(p => (

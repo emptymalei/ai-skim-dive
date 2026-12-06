@@ -18,10 +18,12 @@ const toSeries = to(ch.series.url);
           <Parts parts={s.body} />
         </div>
         {s.visuals.length > 0 && <div class="show-it"><Parts parts={s.visuals} /></div>}
+        {s.details && <button class="dig" data-dig tabindex="-1" aria-hidden="true"><span>Details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></button>}
       </div>
       {s.details && (
         <div class="detail">
           <div class="in">
+            <p class="layer-tag" aria-hidden="true"><span class="lt-bars"><i></i><i></i><i></i></span>Details</p>
             <Parts parts={s.details} />
             <Deeper cards={s.deeper} />
             {s.backlinks.length > 0 && (
@@ -39,16 +41,24 @@ const toSeries = to(ch.series.url);
 </div>
 
 <nav class="hud" aria-label="Slides">
+  <div class="prog" aria-hidden="true">{ch.rendered.map(() => <i></i>)}</div>
   <a class="crumb" href={toSeries}>{ch.series.title} › Part {ch.part.number} › {ch.title}</a>
   <button id="sb-menu" aria-label="All slides in this chapter">≡</button>
   <button id="sb-prev" aria-label="Previous slide">←</button>
   <span class="cnt" id="sb-cnt">1 / {ch.rendered.length}</span>
   <button id="sb-next" aria-label="Next slide">→</button>
   {ch.next && <a class="go" id="sb-go" href={to(ch.next.url)} hidden>Next: {ch.next.title} →</a>}
-  <Depth id="sb-depth" />
-  <button id="sb-more">↓ Details</button>
+  <span class="end" id="sb-end" hidden>Slide only</span>
+  <button id="sb-more"><span class="arr" aria-hidden="true">↓</span> <span class="lbl">Details</span></button>
   <button id="sb-fs" aria-label="Full screen">⛶</button>
 </nav>
+
+<div class="rail" id="sb-rail" data-level="1" aria-hidden="true">
+  <span data-l="1"><b>Slide</b><i></i></span>
+  <span data-l="2"><b>Details</b><i></i></span>
+  <span data-l="3"><b>Deep dive</b><i></i></span>
+</div>
+<p class="sr-only" id="sb-where" role="status" aria-live="polite"></p>
 
 <div id="sb-outline" hidden>
   <div class="ol-in">
@@ -60,7 +70,7 @@ const toSeries = to(ch.series.url);
       <a href={toSeries}>All chapters</a>
       {ch.next && <a href={to(ch.next.url)}>{ch.next.title} →</a>}
     </p>
-    <button class="up" data-close>Close</button>
+    <p class="ol-tools"><button class="up" data-close>Close</button> <button class="up" data-fs>⛶ Full screen</button></p>
   </div>
 </div>
 

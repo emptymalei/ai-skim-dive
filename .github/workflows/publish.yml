@@ -8,7 +8,8 @@
 # appears when it is opened or updated, and disappears when it is merged or closed.
 # Each pull request gets a comment with its link, kept up to date.
 #
-# pull_request_target runs this file as it is on main, so the github-pages
+# Pull request events start this workflow on main through pages.yml (a
+# workflow_dispatch), so it always runs as it is on main and the github-pages
 # environment accepts the deploy. Only pull requests from branches in this
 # repository are built (people who can push here); pull requests from forks are skipped.
 name: Publish
@@ -16,8 +17,6 @@ name: Publish
 on:
   push:
     branches: [main]
-  pull_request_target:
-    types: [opened, reopened, synchronize, closed]
   workflow_dispatch:
 
 permissions:

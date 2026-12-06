@@ -1,10 +1,12 @@
 # Builds every pull request, so a broken link or unknown piece shows up
 # as a failed check before it reaches the site.
-# Publishing (the live site and the PR previews) is in publish.yml.
+# It also asks publish.yml to refresh the PR previews whenever a pull request
+# is opened, updated, merged or closed. Publishing itself is in publish.yml.
 name: Build check
 
 on:
   pull_request:
+    types: [opened, reopened, synchronize, closed]
 
 permissions:
   contents: read
@@ -15,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -24,3 +27,19 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+
+  # GitHub blocks pull_request_target in public repositories by default
+  # (since 2026-12-02), so previews are refreshed by starting publish.yml
+  # on main instead. A run started this way with the workflow token is allowed.
+  # Pull requests from forks get a read-only token and are skipped.
+  refresh-previews:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Start the publish workflow on main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: gh api -X POST "repos/$REPO/actions/workflows/publish.yml/dispatches" -f ref=main

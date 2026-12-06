@@ -5,11 +5,13 @@
   //   A caption, as plain text, goes here. It is optional.
   //   :::
   // Settings: src (an .mp4 or .webm in public/media/; a .gif, .webp or .svg animation also works), poster (a still shown
-  // before it loads), loop (true unless loop=false), controls (true to show the browser's own controls), alt (for screen readers).
+  // before it loads), loop (true unless loop=false), controls (true to show the browser's own controls), alt (for screen readers),
+  // dark (what to do in dark mode: dim, the default, softens it a little; invert turns a chart drawn on white into one
+  // drawn on black, keeping its colours; none leaves it as it is).
   // Paths are written like picture paths: from the page's address, so a slide starts them with ../../media/.
   import { onSlide } from '../lib/slide.js';
 
-  let { src, poster = null, loop = true, controls = false, alt = '', text = '' } = $props();
+  let { src, poster = null, loop = true, controls = false, alt = '', text = '', dark = 'dim' } = $props();
   const still = /\.(gif|webp|svg|png|apng)$/i.test(src || '');
   const looping = loop !== false && loop !== 'false';
   const showControls = controls === true || controls === 'true';
@@ -25,7 +27,7 @@
   function toggle() { if (!video || showControls) return; video.paused ? video.play().catch(() => {}) : video.pause(); }
 </script>
 
-<figure class="vid" bind:this={box}>
+<figure class="vid" data-dark={dark} bind:this={box}>
   {#if still}
     <img {src} alt={alt} />
   {:else}
@@ -45,6 +47,9 @@
   .vid { position: relative; margin: 0; width: 100%; }
   video, img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); }
   video { cursor: pointer; }
+  /* dark mode: soften the picture, or turn a white chart black (the hue turn keeps its colours) */
+  :global(:root[data-theme=dark]) .vid[data-dark=dim] :is(video, img) { filter: brightness(.86); }
+  :global(:root[data-theme=dark]) .vid[data-dark=invert] :is(video, img) { filter: invert(.92) hue-rotate(180deg); border-color: var(--line); }
   .pp { position: absolute; right: 10px; top: 10px; width: 36px; height: 36px; border: 1px solid var(--line); border-radius: 50%; background: color-mix(in srgb, var(--sheet) 88%, transparent); color: var(--ink); display: grid; place-items: center; padding: 0; cursor: pointer; }
   .pp svg { width: 16px; height: 16px; fill: currentColor; }
   figcaption { margin-top: 10px; font-size: 13px; line-height: 1.45; color: var(--muted); }

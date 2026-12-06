@@ -78,7 +78,7 @@
   .legend li { display: grid; grid-template-columns: 14px auto 1fr auto; align-items: baseline; gap: 2px 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
   .legend i { width: 14px; height: 2px; background: currentColor; align-self: center; }
   .legend .adam { color: var(--accent); }
-  .legend .gd { color: #8a8a8a; }
+  .legend .gd { color: var(--grey); }
   .name { color: var(--ink); font-weight: 560; }
   .set { color: var(--muted); font: 12px/1.3 var(--mono); }
   .state { color: var(--ink); font: 500 12px/1.3 var(--mono); text-align: right; font-variant-numeric: tabular-nums; }

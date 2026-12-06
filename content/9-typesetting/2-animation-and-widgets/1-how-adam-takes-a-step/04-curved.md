@@ -4,7 +4,7 @@ A video file
 
 Rosenbrock's function, 800 steps. This animation is a video, made outside the site.
 
-::: video src="../../media/adam-banana.mp4" poster="../../media/adam-banana.jpg" alt="Adam and gradient descent on Rosenbrock's function. Both follow the curved valley; Adam reaches the minimum at (1, 1), gradient descent is still on the way after 800 steps."
+::: video src="../../media/adam-banana.mp4" poster="../../media/adam-banana.jpg" dark="invert" alt="Adam and gradient descent on Rosenbrock's function. Both follow the curved valley; Adam reaches the minimum at (1, 1), gradient descent is still on the way after 800 steps."
 :::
 
 ???
@@ -29,7 +29,7 @@ Its minimum, $f = 0$, sits at $(1, 1)$ at the end of a long, curved, nearly flat
 :::
 ```
 
-Put the file in `public/media/`. The path starts with `../../media/`, like a picture's. The video plays muted when the reader arrives on the slide, loops, and pauses when they leave. A tap pauses it. Text between the two `:::` lines becomes a caption.
+Put the file in `public/media/`. The path starts with `../../media/`, like a picture's. The video plays muted when the reader arrives on the slide, loops, and pauses when they leave. A tap pauses it. Text between the two `:::` lines becomes a caption. In dark mode a video is dimmed a little; `dark="invert"` turns a chart drawn on white into one drawn on black instead, as here, and `dark="none"` leaves it alone.
 
 Any tool that writes an `.mp4` works: Manim, After Effects, Keynote, a screen recording. This one was drawn with Python and matplotlib by `scripts/render-adam-video.py`. Keep files small, a few MB at most: this one is 80 KB. A `.gif` or animated `.svg` works with the same block.
 

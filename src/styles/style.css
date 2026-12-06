@@ -6,7 +6,7 @@
   --face-deep:#ffffff; /* bars and sheets */
   --face-ink:#0a0a0a;  /* slide text */
   --muted:#737373;     /* quiet slide text */
-  --accent:#2440f0;    /* the one colour: the current thing, links, main buttons */
+  --accent:#4a66ad;    /* the one colour: the current thing, links, main buttons */
   --brand:var(--accent); /* the same colour, kept under a second name for slides that turn it into their background */
   --tint:color-mix(in srgb,var(--accent) 7%,transparent); /* a wash of it, for hovers and the current row */
   --accent-2:#a3a3a3;  /* second number */

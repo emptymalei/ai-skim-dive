@@ -1,0 +1,150 @@
+# Publishes the site to GitHub Pages, with a live preview of every open pull request.
+#
+#   main             -> https://emptymalei.github.io/ai-skim-dive/
+#   pull request #N  -> https://emptymalei.github.io/ai-skim-dive/pr-preview/pr-N/
+#
+# GitHub Pages holds one site per repository, so each run builds main plus every
+# open pull request into that one site and publishes it. A pull request's preview
+# appears when it is opened or updated, and disappears when it is merged or closed.
+# Each pull request gets a comment with its link, kept up to date.
+#
+# pull_request_target runs this file as it is on main, so the github-pages
+# environment accepts the deploy. Only pull requests from branches in this
+# repository are built (people who can push here); pull requests from forks are skipped.
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  pull_request_target:
+    types: [opened, reopened, synchronize, closed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      previews: ${{ steps.previews.outputs.previews }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Build main
+        run: |
+          npm ci
+          npm run build
+          mkdir -p "$RUNNER_TEMP/site"
+          cp -R dist/. "$RUNNER_TEMP/site/"
+
+      - name: Build a preview of each open pull request
+        id: previews
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -u
+          results="$RUNNER_TEMP/previews.tsv"
+          : > "$results"
+          gh api "repos/$REPO/pulls?state=open&per_page=100" \
+            --jq ".[] | select(.head.repo.full_name == \"$REPO\") | [.number, .head.sha] | @tsv" > "$RUNNER_TEMP/open.tsv"
+
+          while IFS=$'\t' read -r num sha; do
+            [ -z "$num" ] && continue
+            echo "::group::Pull request #$num ($sha)"
+            dir="$RUNNER_TEMP/pr-$num"
+            out="$RUNNER_TEMP/site/pr-preview/pr-$num"
+            mkdir -p "$out"
+            if git fetch --no-tags --depth=1 origin "$sha" \
+               && git worktree add --detach "$dir" "$sha" \
+               && (cd "$dir" && npm ci && npm run build); then
+              cp -R "$dir/dist/." "$out/"
+              # Keep previews out of search engines.
+              find "$out" -name '*.html' -exec sed -i '0,/<head>/s//<head><meta name="robots" content="noindex">/' {} +
+              printf '%s\t%s\tok\n' "$num" "$sha" >> "$results"
+            else
+              printf '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Preview failed</title><p style="font:18px system-ui;margin:2em">The preview of pull request #%s did not build. See the failed check on the pull request.</p>\n' "$num" > "$out/index.html"
+              printf '%s\t%s\tfailed\n' "$num" "$sha" >> "$results"
+            fi
+            git worktree remove --force "$dir" 2>/dev/null || true
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/open.tsv"
+
+          {
+            echo 'previews<<EOF_PREVIEWS'
+            cat "$results"
+            echo 'EOF_PREVIEWS'
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  comment:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - name: Post or update the preview link on each pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+          PREVIEWS: ${{ needs.build.outputs.previews }}
+        run: |
+          set -u
+          base="${PAGE_URL%/}"
+          marker='<!-- pr-preview-link -->'
+          printf '%s\n' "$PREVIEWS" | while IFS=$'\t' read -r num sha status; do
+            [ -z "$num" ] && continue
+            url="$base/pr-preview/pr-$num/"
+            if [ "$status" = ok ]; then
+              body="$marker
+          **Preview:** $url
+
+          Built from ${sha:0:7}. It updates on every push to this pull request and goes away when it is merged or closed."
+            else
+              body="$marker
+          **Preview failed to build** for ${sha:0:7}. See the failed check below. The link will work again once a fixed version is pushed: $url"
+            fi
+            id=$(gh api "repos/$REPO/issues/$num/comments?per_page=100" \
+              --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+            if [ -n "$id" ]; then
+              gh api -X PATCH "repos/$REPO/issues/comments/$id" -f body="$body" > /dev/null
+            else
+              gh api -X POST "repos/$REPO/issues/$num/comments" -f body="$body" > /dev/null
+            fi
+            echo "#$num: $status -> $url"
+          done

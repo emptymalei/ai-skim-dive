@@ -79,9 +79,9 @@
 <style>
   /* the board is a plain frame: the sum, the tally, the count */
   .board { position: relative; height: min(46vh, 360px); min-height: 190px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); color: var(--ink); }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); }
   .sum { position: absolute; left: 22px; top: 18px; font: 500 24px/1 var(--head); letter-spacing: -.03em; color: var(--ink-2); }
-  .num { position: absolute; right: 22px; bottom: 12px; font: 500 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .num { position: absolute; right: 22px; bottom: 12px; font: 500 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--accent); }
   .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 21px); margin: 16px 0 12px; color: var(--muted); }
   .say b { color: var(--accent); font-weight: 600; }
   :global(.detail) .hans { margin: 8px 0 12px; }

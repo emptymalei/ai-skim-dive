@@ -60,12 +60,12 @@
   .map { width: 100%; border: 1px solid var(--line); border-radius: var(--radius); background: var(--sheet); overflow: hidden; }
   svg { display: block; }
   .pickable { touch-action: none; cursor: crosshair; }
-  .iso path { fill: none; stroke: #d6d6d6; stroke-width: 1; }
+  .iso path { fill: none; stroke: var(--iso); stroke-width: 1; }
   .axes line { stroke: var(--line); stroke-width: 1; stroke-dasharray: 2 4; }
   .goal { fill: var(--sheet); stroke: var(--ink); stroke-width: 1.5; }
   .trail { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
   .run.adam { color: var(--accent); }
-  .run.gd { color: #8a8a8a; }
+  .run.gd { color: var(--grey); }
   .run .trail { stroke: currentColor; }
   .run.gd .trail { stroke-width: 1.5; }
   .dot { fill: currentColor; }

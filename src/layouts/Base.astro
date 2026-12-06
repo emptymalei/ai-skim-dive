@@ -14,7 +14,17 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#ffffff" id="sb-theme-color" />
+    {/* light or dark, decided before the page paints so it never flashes: the reader's choice if they made one, else the device setting */}
+    <script is:inline>
+      (function () {
+        var d = document.documentElement, s = null;
+        try { s = localStorage.getItem('sb-theme'); } catch (e) {}
+        var dark = s ? s === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        d.dataset.theme = dark ? 'dark' : 'light';
+        document.getElementById('sb-theme-color').content = dark ? '#0e0f12' : '#ffffff';
+      })();
+    </script>
     {vars && <style set:html={`:root{${vars}}`} />}
   </head>
   <body class={bodyClass}>

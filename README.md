@@ -39,9 +39,10 @@ content/                                  everything you write
         05-reading-you.md                 slide 5
   notes/                                  deep-dive notes, one file per note
     gradient-descent.md
-public/media/                             pictures
+public/media/                             pictures and videos
 src/
-  pieces/                                 interactive pieces and games (Hans.svelte)
+  pieces/                                 interactive pieces and games (Hans, OptimizerRace, OptimizerLab, Video)
+  lib/optim.js                            loss surfaces and optimizers used by the optimizer pieces
   lib/deck.js                             the slide engine (arrows, details, addresses)
   lib/dive.js                             the deep-dive panel (notes, their stack, the back gesture)
   lib/slide.js                            lets a piece know when its slide is on screen
@@ -128,6 +129,15 @@ Your own: add a component to `src/pieces/`, then use it from any slide. The file
 ```
 
 Text between the `:::` lines reaches the piece as the setting `text`. A piece on a slide sits beside the headline; add `inline` after its name to keep it in the text column. Pieces load only on pages that use them, and only when they come into view.
+
+Pieces that ship with the site, each documented at the top of its file:
+
+- `::: video src="../../media/clip.mp4"`: an animation made elsewhere (Manim, After Effects, a screen recording). Plays muted when the slide arrives, pauses when it leaves. `.gif` and animated `.svg` work too.
+- `::: optimizer-race`: an animation drawn by code: gradient descent and Adam walking down a loss surface, with play, pause and scrubbing.
+- `::: optimizer-lab`: an interactive widget: change Adam's α, β₁, β₂ and the valley's shape, tap to move the start.
+- `::: hans`: the counting horse.
+
+`scripts/render-adam-video.py` shows how the sample video was made. The sample chapter using all three is `content/8-samples/`.
 
 To write pieces in React or Vue as well, run `npx astro add react` (or `vue`). Files ending in `.jsx`, `.tsx` or `.vue` in `src/pieces/` are picked up the same way.
 

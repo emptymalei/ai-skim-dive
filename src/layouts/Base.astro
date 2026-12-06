@@ -1,5 +1,13 @@
 ---
 import 'katex/dist/katex.min.css';
+// Fonts are served with the site (no request to a font service): Archivo for messages, IBM Plex Sans for reading, IBM Plex Mono for labels
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import '@fontsource-variable/ibm-plex-sans/wght.css';
+import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
+import '@fontsource/ibm-plex-mono/latin-600.css';
 import '../styles/style.css';
 const { title, bodyClass, theme = {} } = Astro.props;
 const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
@@ -10,9 +18,7 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Figtree:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet" />
+    <meta name="theme-color" content={bodyClass === 'note-page' ? '#fbfbfb' : '#0b0d10'} />
     {vars && <style set:html={`:root{${vars}}`} />}
   </head>
   <body class={bodyClass}>

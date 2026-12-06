@@ -23,7 +23,7 @@ const to = url => rel(series.url, url);
           {p.chapters.map(c => (
             <li>
               <a class="chap" href={to(c.url)}>
-                <span class="no">{c.number}</span>
+                <span class="no">{String(c.number).padStart(2, '0')}</span>
                 <span class="t">{c.title}{c.data.draft && <em class="draft"> draft</em>}</span>
                 {c.data.summary && <span class="s" set:html={renderInline(c.data.summary)} />}
                 <span class="m">{c.rendered.length} slides</span>

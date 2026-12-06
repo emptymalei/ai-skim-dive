@@ -47,7 +47,7 @@
   <div class="board" bind:clientWidth={width}>
     <span class="sum">{blind ? (state === 'stopped' || state === 'ranOut' ? `${sum} = ${answer}` : '? + ?') : sum}</span>
     <svg aria-hidden="true">
-      <g stroke="currentColor" stroke-width="3" stroke-linecap="square">
+      <g stroke="currentColor" stroke-width="4" stroke-linecap="round">
         {#each marks as m}<line x1={m.x1} y1={m.y1} x2={m.x2} y2={m.y2} />{/each}
       </g>
     </svg>
@@ -77,16 +77,17 @@
 </div>
 
 <style>
-  /* the board is a counter display: a dark panel on the drawing grid, the sum as a label, the count as a reading */
-  .board { background: var(--face-deep); border: 1px solid color-mix(in srgb, var(--face-ink) 28%, transparent); border-top: 3px solid var(--accent); border-radius: var(--radius); position: relative; height: min(46vh, 360px); min-height: 190px; color: var(--face-ink); color-scheme: dark;
-    background-image: linear-gradient(to right, color-mix(in srgb, var(--face-ink) 6%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--face-ink) 6%, transparent) 1px, transparent 1px); background-size: 31px 31px; }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sum { position: absolute; left: 18px; top: 14px; font: 500 26px/1 var(--mono); letter-spacing: .02em; }
-  .num { position: absolute; right: 18px; bottom: 10px; font: 600 64px/1 var(--head); font-stretch: 118%; letter-spacing: -.05em; font-variant-numeric: tabular-nums; color: var(--accent); }
+  /* the board is a pane of glass: the sum as a label, the count drawn in light */
+  .board { position: relative; height: min(46vh, 360px); min-height: 190px; border-radius: 28px; color: var(--face-ink); color-scheme: dark;
+    background: color-mix(in srgb, var(--face-ink) 6%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--face-ink) 12%, transparent), inset 0 1px 0 0 color-mix(in srgb, var(--face-ink) 18%, transparent); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 60%, transparent)); }
+  .sum { position: absolute; left: 22px; top: 16px; font: 600 28px/1 var(--head); letter-spacing: -.03em; }
+  .num { position: absolute; right: 22px; bottom: 12px; font: 600 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 22px); margin: 14px 0 10px; }
   .say b { color: var(--accent); }
   :global(.detail) .hans { margin: 8px 0 12px; }
-  :global(.detail) .board { height: 230px; }
+  :global(.detail) .board { height: 230px; background: #0b1020; }
   :global(.detail) .say b { color: var(--accent-ink); }
   @media (max-width: 760px) { .board { height: 200px; } }
 </style>

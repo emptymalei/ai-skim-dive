@@ -1,13 +1,10 @@
 ---
 import 'katex/dist/katex.min.css';
-// Fonts are served with the site (no request to a font service): Archivo for messages, IBM Plex Sans for reading, IBM Plex Mono for labels
-import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
-import '@fontsource-variable/ibm-plex-sans/wght.css';
-import '@fontsource-variable/ibm-plex-sans/wght-italic.css';
-import '@fontsource/ibm-plex-mono/latin-400.css';
-import '@fontsource/ibm-plex-mono/latin-500.css';
-import '@fontsource/ibm-plex-mono/latin-600.css';
+// Fonts are served with the site (no request to a font service): Sora for messages, Inter for reading
+import '@fontsource-variable/sora/wght.css';
+import '@fontsource-variable/inter/wght.css';
+import '@fontsource-variable/inter/wght-italic.css';
+import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/style.css';
 const { title, bodyClass, theme = {} } = Astro.props;
 const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
@@ -18,7 +15,7 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
-    <meta name="theme-color" content={bodyClass === 'note-page' ? '#fbfbfb' : '#0b0d10'} />
+    <meta name="theme-color" content={bodyClass === 'note-page' ? '#f6f7fb' : '#060914'} />
     {vars && <style set:html={`:root{${vars}}`} />}
   </head>
   <body class={bodyClass}>

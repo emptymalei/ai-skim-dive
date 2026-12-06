@@ -62,7 +62,7 @@ const short = s => s.data?.short || s.title;
                 {p.chapters.map(c => (
                   <li class:list={{ here: chapter === c }} data-ch={c.url}>
                     <a href={to(c.url)} aria-current={chapter === c ? 'page' : undefined}>
-                      <span class="tb-no">{String(c.number).padStart(2, '0')}</span>
+                      <span class="tb-no">{c.number}</span>
                       <span class="tb-ct">{c.title}</span>
                       <span class="tb-seen" title="You have opened this chapter" aria-hidden="true"></span>
                     </a>

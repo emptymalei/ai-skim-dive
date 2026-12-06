@@ -47,7 +47,7 @@
   <div class="board" bind:clientWidth={width}>
     <span class="sum">{blind ? (state === 'stopped' || state === 'ranOut' ? `${sum} = ${answer}` : '? + ?') : sum}</span>
     <svg aria-hidden="true">
-      <g stroke="currentColor" stroke-width="5" stroke-linecap="round" opacity=".92">
+      <g stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
         {#each marks as m}<line x1={m.x1} y1={m.y1} x2={m.x2} y2={m.y2} />{/each}
       </g>
     </svg>
@@ -77,14 +77,14 @@
 </div>
 
 <style>
-  .board { background: var(--face-deep); border: 10px solid #7a5a3a; border-radius: 6px; position: relative; height: min(46vh, 360px); min-height: 190px; box-shadow: inset 0 0 60px rgba(0, 0, 0, .35); color: var(--face-ink); }
-  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .sum { position: absolute; left: 18px; top: 8px; font: 600 46px/1 var(--hand); }
-  .num { position: absolute; right: 18px; bottom: 8px; font: 600 58px/1 var(--hand); color: var(--accent); }
-  .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 22px); margin: 14px 0 10px; }
-  .say b { color: var(--accent); }
+  /* the board is a plain frame: the sum, the tally, the count */
+  .board { position: relative; height: min(46vh, 360px); min-height: 190px; border: 1px solid var(--line); border-radius: 16px; background: var(--sheet); color: var(--ink); }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--brand); }
+  .sum { position: absolute; left: 22px; top: 18px; font: 500 24px/1 var(--head); letter-spacing: -.03em; color: var(--ink-2); }
+  .num { position: absolute; right: 22px; bottom: 12px; font: 500 64px/1 var(--head); letter-spacing: -.06em; font-variant-numeric: tabular-nums; color: var(--brand); }
+  .say { min-height: 2.6em; font-size: clamp(17px, 1.8vw, 21px); margin: 16px 0 12px; color: var(--muted); }
+  .say b { color: var(--accent); font-weight: 600; }
   :global(.detail) .hans { margin: 8px 0 12px; }
   :global(.detail) .board { height: 230px; }
-  :global(.detail) .say b { color: #8a5a00; }
   @media (max-width: 760px) { .board { height: 200px; } }
 </style>

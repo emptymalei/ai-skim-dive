@@ -7,10 +7,13 @@ import { rel } from '../../slidebook/model.mjs';
 const { chapter: ch } = Astro.props;
 const to = url => rel(ch.url, url);
 const toSeries = to(ch.series.url);
+// The rhythm of a keynote: the opening and closing slides are a field of colour, a slide of big numbers goes dark, the rest are white.
+const hasStat = s => [...s.body, ...s.visuals].some(p => p.piece === 'stat' || (p.html || '').includes('class="stat"'));
+const tone = (s, i) => (i === 0 || i === ch.rendered.length - 1) ? 'tone tone-brand' : hasStat(s) ? 'tone tone-dark' : null;
 ---
 <div id="sb-deck" tabindex="-1" data-chapter={ch.title}>
-  {ch.rendered.map(s => (
-    <section class:list={['col', { 'has-detail': s.details }]} id={s.id} data-n={s.n}>
+  {ch.rendered.map((s, i) => (
+    <section class:list={['col', { 'has-detail': s.details }, tone(s, i)]} id={s.id} data-n={s.n}>
       <div class:list={['face', { two: s.two }, ...s.classes]}>
         <div class="say-it">
           {s.kicker && <p class="kick" set:html={s.kicker} />}

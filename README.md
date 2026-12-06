@@ -21,7 +21,7 @@ Every open pull request also gets its own preview at `https://emptymalei.github.
 
 `dist/` is plain files. Upload it to any static host (Netlify, GitHub Pages, Cloudflare Pages). It works from any folder on the host because all links are relative.
 
-The full manual is itself a deck: run the preview and open **How to write a chapter**.
+The full manual is itself a deck: run the preview and open **Typesetting**.
 
 ## Where things go
 
@@ -137,7 +137,7 @@ Pieces that ship with the site, each documented at the top of its file:
 - `::: optimizer-lab`: an interactive widget: change Adam's α, β₁, β₂ and the valley's shape, tap to move the start.
 - `::: hans`: the counting horse.
 
-`scripts/render-adam-video.py` shows how the sample video was made. The sample chapter using all three is `content/8-samples/`.
+`scripts/render-adam-video.py` shows how the sample video was made. The worked example using all three is Typesetting, part 2: `content/9-typesetting/2-animation-and-widgets/`.
 
 To write pieces in React or Vue as well, run `npx astro add react` (or `vue`). Files ending in `.jsx`, `.tsx` or `.vue` in `src/pieces/` are picked up the same way.
 

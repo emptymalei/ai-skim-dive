@@ -28,4 +28,4 @@ A caption, if you want one.
 
 It plays muted when the reader arrives, loops, and pauses when they leave. A tap pauses it. A `.gif` or animated `.svg` works too.
 
-Both are in use in the sample chapter [[how-adam-takes-a-step]], together with an interactive widget.
+Both are in use in the worked example [[how-adam-takes-a-step]], together with an interactive widget.

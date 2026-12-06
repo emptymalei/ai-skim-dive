@@ -465,3 +465,8 @@ html.diving .tb{visibility:hidden}
 .deck-page:has(.col.here.tone) .hud:not(:has(#sb-more.is-open)) .prog i.done{background:rgba(255,255,255,.55)}
 .deck-page:has(.col.here.tone) .hud:not(:has(#sb-more.is-open)) .prog i.cur{background:#fff}
 .hud,.tb{transition:background .35s,color .35s,transform .4s var(--ease),box-shadow .3s}
+
+/* ---------- colour schemes to compare (temporary): open any page with ?scheme=pine, clay or plum; ?scheme=slate goes back ---------- */
+:root[data-scheme="pine"]{--accent:#3d7a72}
+:root[data-scheme="clay"]{--accent:#b0624a}
+:root[data-scheme="plum"]{--accent:#7a5c99}

@@ -15,6 +15,15 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
     <meta name="theme-color" content="#ffffff" />
+    <!-- Temporary, for comparing colour schemes: ?scheme=pine|clay|plum|slate on any page; the choice stays for the visit -->
+    <script is:inline>
+      try {
+        var q = new URLSearchParams(location.search).get('scheme');
+        if (q) sessionStorage.setItem('sb-scheme', q);
+        var k = sessionStorage.getItem('sb-scheme');
+        if (k && k !== 'slate') document.documentElement.dataset.scheme = k;
+      } catch (e) {}
+    </script>
     {vars && <style set:html={`:root{${vars}}`} />}
   </head>
   <body class={bodyClass}>

@@ -1,32 +1,135 @@
 ---
+// The front page. It opens like a keynote: a field of the site's colour with the title,
+// then shows the idea of the site working (a slide, its details, a deep dive), then the series.
+// All words come from content/: site.md, the series, the chapters, and one real slide for the demo.
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
 import { loadSite, renderInline } from '../../slidebook/model.mjs';
+import '../styles/home.css';
 const site = loadSite({ dev: import.meta.env.DEV });
+
+const chaptersOf = s => s.parts.flatMap(p => p.chapters);
+const first = chaptersOf(site.series[0] || { parts: [] })[0];
+const plural = (n, w) => `${n} ${w}${n === 1 || w.endsWith('s') ? '' : 's'}`;
+// keep emphasis, drop links and the rest: the demo is a picture of a slide, not a place to click
+const plain = html => (html || '').replace(/<(?!\/?(em|strong|b|i)\b)[^>]*>/g, '');
+
+// The demo shows one real slide that has all three layers: the first slide, in reading order,
+// with details and a deep-dive note under it. If no slide has all three yet, the demo is left out.
+let demo = null;
+for (const c of site.series.flatMap(chaptersOf)) {
+  const s = c.rendered.find(r => r.headline && r.details && r.deeper.length);
+  if (!s) continue;
+  const html = s.details.map(p => p.html || '').join('');
+  const title = html.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '';
+  const para = html.match(/<p>([\s\S]*?)<\/p>/)?.[1] || '';
+  demo = { ch: c, s, title: plain(title), para: plain(para), note: s.deeper[0] };
+  break;
+}
 ---
-<Base title={site.title} bodyClass="toc-page">
+<Base title={site.title} bodyClass="toc-page home">
   <TopBar url="index.html" kind="home" />
-  <main>
-    <h1>{site.title}</h1>
-    <a class="resume" id="sb-resume" hidden><span class="rk">Pick up where you left off</span><span class="rt"></span><span class="rs"></span></a>
-    {site.introHtml && <div class="intro" set:html={site.introHtml} />}
-    <ul class="series">
-      {site.series.map(s => {
-        const chapters = s.parts.flatMap(p => p.chapters);
-        return (
-          <li>
-            <a class="series-card" href={s.url}>
-              <span class="t">{s.title}</span>
-              {s.data.summary && <span class="s" set:html={renderInline(s.data.summary)} />}
-              <span class="m">{s.parts.length} part{s.parts.length === 1 ? '' : 's'} · {chapters.length} chapter{chapters.length === 1 ? '' : 's'}</span>
-            </a>
-            {chapters[0] && <a class="start" href={chapters[0].url}>Start with chapter 1 →</a>}
-          </li>
-        );
-      })}
-    </ul>
-    {site.notes.length > 0 && (
-      <p class="dives-link"><a href="notes/index.html">Deep dives: the maths and technical notes behind the slides ({site.notes.length}) →</a></p>
+  <main class="land">
+
+    <!-- 1. The opening: a field of colour, the title, the promise, the way in -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-in">
+        <p class="hero-kick">{plural(site.series.length, 'series')} · {plural(site.series.reduce((n, s) => n + chaptersOf(s).length, 0), 'chapter')}</p>
+        <h1 id="hero-title">{site.title}</h1>
+        {site.introHtml && <div class="hero-lead" set:html={site.introHtml} />}
+        <div class="hero-go">
+          {first && <a class="btn btn-solid" href={first.url}>Start reading <span aria-hidden="true">→</span></a>}
+          <a class="btn btn-line" href="#series">See all series</a>
+        </div>
+        <a class="resume" id="sb-resume" hidden><span class="rk">Pick up where you left off</span><span class="rt"></span><span class="rs"></span></a>
+      </div>
+      {demo && <a class="hero-down" href="#how" aria-label="How it works"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg></a>}
+    </section>
+
+    <!-- 2. The idea, working: one real slide, then its details, then its deep dive -->
+    {demo && (
+      <section class="how" id="how" aria-labelledby="how-title">
+        <div class="how-text">
+          <p class="eyebrow">How it reads</p>
+          <h2 id="how-title">Skim the slide. Go deeper only when you want to.</h2>
+          <ol class="steps" id="sb-steps">
+            <li><button data-step="0" aria-pressed="true"><span class="n">1</span><span class="st">The slide</span><span class="sd">One message, full screen. Read only the slides and you get the whole chapter.</span></button></li>
+            <li><button data-step="1" aria-pressed="false"><span class="n">2</span><span class="st">The details</span><span class="sd">Press down for the long version: the story, the evidence, something to try, and the sources.</span></button></li>
+            <li><button data-step="2" aria-pressed="false"><span class="n">3</span><span class="st">The deep dive</span><span class="sd">The maths and the technical depth, opened as a panel beside the story.</span></button></li>
+          </ol>
+          <a class="more" href={`${demo.ch.url}#${demo.s.id}`}>Open this slide for real <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div class="screen" id="sb-demo" data-step="0" aria-hidden="true">
+          <div class="sc-bar"><span class="sc-c">{demo.ch.title}</span><span class="sc-n">{demo.s.n} / {demo.ch.rendered.length}</span></div>
+          <div class="sc-slide">
+            {demo.s.kicker && <p class="sc-kick" set:html={plain(demo.s.kicker)} />}
+            <p class="sc-h" set:html={plain(demo.s.headline)} />
+            <span class="sc-dig">Details <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></span>
+          </div>
+          <div class="sc-detail">
+            <p class="sc-tag"><span class="bars"><i></i><i></i><i></i></span>Details</p>
+            {demo.title && <p class="sc-dt" set:html={demo.title} />}
+            {demo.para && <p class="sc-p" set:html={demo.para} />}
+            <p class="sc-deeper"><span>Go deeper</span><b set:html={plain(demo.note.title)} /></p>
+          </div>
+          <div class="sc-dive">
+            <p class="sc-tag">{demo.note.kind || 'Deep dive'}</p>
+            <p class="sc-dt" set:html={plain(demo.note.title)} />
+            {demo.note.summary && <p class="sc-p" set:html={plain(demo.note.summary)} />}
+          </div>
+          <div class="sc-rail"><i></i><i></i><i></i></div>
+        </div>
+      </section>
+    )}
+
+    <!-- 3. The series -->
+    <section class="shelf" id="series" aria-labelledby="series-title">
+      <p class="eyebrow">The series</p>
+      <h2 id="series-title">Every series, chapter by chapter.</h2>
+      <ol class="shelf-list">
+        {site.series.map((s, i) => {
+          const chapters = chaptersOf(s);
+          const slides = chapters.reduce((n, c) => n + c.rendered.length, 0);
+          return (
+            <li class="sh">
+              <span class="sh-no">{String(i + 1).padStart(2, '0')}</span>
+              <div class="sh-main">
+                <a class="sh-t" href={s.url}>{s.title}</a>
+                {s.data.summary && <p class="sh-s" set:html={renderInline(s.data.summary)} />}
+                <p class="sh-m">{plural(s.parts.length, 'part')} · {plural(chapters.length, 'chapter')} · {plural(slides, 'slide')}</p>
+                {chapters.length > 0 && (
+                  <ol class="sh-ch">
+                    {chapters.slice(0, 4).map(c => (
+                      <li><a href={c.url}><span class="t">{c.title}</span><span class="m">{c.rendered.length} slides</span></a></li>
+                    ))}
+                    {chapters.length > 4 && <li class="sh-rest"><a href={s.url}>and {chapters.length - 4} more <span aria-hidden="true">→</span></a></li>}
+                  </ol>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+      {site.notes.length > 0 && (
+        <a class="dives" href="notes/index.html">
+          <span class="dv-k">Deep dives</span>
+          <span class="dv-t">The maths and technical notes behind the slides</span>
+          <span class="dv-m">{plural(site.notes.length, 'note')}</span>
+        </a>
+      )}
+    </section>
+
+    <!-- 4. The close: the same field of colour, and the first chapter -->
+    {first && (
+      <section class="close" aria-labelledby="close-title">
+        <div class="close-in">
+        <p class="hero-kick">Start here · Chapter 1</p>
+        <h2 id="close-title">{first.title}</h2>
+        {first.data.summary && <p class="close-s" set:html={renderInline(first.data.summary)} />}
+        <a class="btn btn-solid" href={first.url}>Start reading <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
     )}
   </main>
 </Base>
@@ -43,4 +146,31 @@ const site = loadSite({ dev: import.meta.env.DEV });
     card.hidden = false;
     card.addEventListener('click', () => { if (last.layer === 2) try { sessionStorage.setItem(OPEN_DETAILS, last.path); } catch (e) {} });
   }
+
+  // The demo: the three steps drive the little screen. It plays by itself while on screen,
+  // until the reader picks a step; with reduced motion it waits for the reader.
+  const screen = document.getElementById('sb-demo');
+  const steps = [...document.querySelectorAll('#sb-steps [data-step]')];
+  if (screen && steps.length) {
+    let at = 0, timer = 0, visible = false, touched = false;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const go = n => {
+      at = n;
+      screen.dataset.step = String(n);
+      steps.forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.step === n)));
+    };
+    const tick = () => {
+      clearTimeout(timer);
+      if (touched || calm || !visible) return;
+      timer = setTimeout(() => { go((at + 1) % 3); tick(); }, at === 0 ? 2600 : 3400);
+    };
+    steps.forEach(b => b.addEventListener('click', () => { touched = true; clearTimeout(timer); go(+b.dataset.step); }));
+    screen.addEventListener('click', () => { touched = true; clearTimeout(timer); go((at + 1) % 3); });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; tick(); }, { threshold: .45 }).observe(screen);
+  }
+
+  // Sections rise in once as they reach the screen
+  document.documentElement.classList.add('rise');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.land > section').forEach(s => io.observe(s));
 </script>

@@ -1,0 +1,174 @@
+/* The front page (src/pages/index.astro). Same type, colours and rules as the rest of the site (style.css):
+   it opens and closes on a field of the site's colour, like the first and last slide of a chapter,
+   and everything between is white, hairlines and one accent. */
+
+.home main.land{max-width:none;margin:0;padding:0}
+.land section{scroll-margin-top:64px}
+.land .how,.land .shelf{max-width:calc(1240px + 2 * max(6vw,24px));margin:0 auto}
+
+/* buttons: a pill, solid or outlined */
+.land .btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font:500 16px/1 var(--body);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.land .btn span{transition:transform .35s var(--ease)}
+.land .btn:hover span{transform:translateX(4px)}
+.land .btn-solid{background:#fff;color:var(--brand)}
+.land .btn-solid:hover{background:color-mix(in srgb,#fff 88%,var(--brand))}
+.land .btn-line{background:transparent;border:1px solid rgba(255,255,255,.42);color:#fff}
+.land .btn:hover{opacity:1}
+.land .btn-line:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+
+.land .eyebrow{font:500 14px/1.3 var(--body);color:var(--accent);margin:0 0 18px}
+.land h2{font:560 clamp(34px,4.6vw,64px)/1.04 var(--head);letter-spacing:-.045em;margin:0;text-wrap:balance}
+
+/* ---------- 1. the opening ---------- */
+.hero{position:relative;min-height:100svh;display:grid;align-items:end;background:var(--brand);color:#fff;
+  padding:calc(54px + env(safe-area-inset-top,0px) + 6vh) max(6vw,24px) clamp(88px,14vh,140px)}
+.hero-in{width:100%;max-width:1240px;margin:0 auto}
+.hero-kick{font:500 clamp(14px,1.15vw,17px)/1.3 var(--body);color:rgba(255,255,255,.75);margin:0 0 clamp(18px,3vh,30px)}
+.hero h1{font:560 clamp(56px,11.5vw,176px)/.94 var(--head);letter-spacing:-.058em;margin:0;max-width:8.5em;text-wrap:balance}
+.hero-lead{margin:clamp(24px,4vh,40px) 0 0;max-width:30em;font-size:clamp(19px,2vw,26px);line-height:1.45;letter-spacing:-.014em;color:rgba(255,255,255,.82);text-wrap:pretty}
+.hero-lead p{margin:0}
+.hero-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(30px,5vh,48px)}
+.hero .resume{margin:clamp(28px,5vh,44px) 0 0;color:#fff;border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.07)}
+.hero .resume:hover{border-color:#fff;background:rgba(255,255,255,.12)}
+.hero .resume .rk{color:rgba(255,255,255,.78)}
+.hero .resume .rs{color:rgba(255,255,255,.6)}
+.hero .resume::after{color:#fff}
+.hero-down{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:grid;place-items:center;width:44px;height:44px;border-radius:999px;color:rgba(255,255,255,.65);transition:color .2s,background .2s}
+.hero-down:hover{color:#fff;background:rgba(255,255,255,.12)}
+.hero-down svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){
+  .hero-in>*{animation:rise .9s var(--ease) both}
+  .hero-in>:nth-child(2){animation-delay:.07s}
+  .hero-in>:nth-child(3){animation-delay:.16s}
+  .hero-in>:nth-child(n+4){animation-delay:.26s}
+  .hero-down svg{animation:nudge 2.2s ease-in-out 1.6s 3}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+
+/* the top bar sits on the colour while the opening shows, like it does on an opening slide */
+.home .tb:not(.solid){background:none;color:#fff}
+.home .tb:not(.solid) .tb-where{color:rgba(255,255,255,.75)!important}
+.home .tb:not(.solid) .tb-c{color:#fff}
+.home .tb:not(.solid) :is(a,button):hover,.home .tb:not(.solid) button[aria-expanded=true]{background:rgba(255,255,255,.16);color:#fff!important}
+
+/* ---------- 2. how it reads ---------- */
+.how{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,6vw,96px);align-items:center;padding:clamp(88px,15vh,168px) max(6vw,24px)}
+.how h2{max-width:11em}
+.steps{list-style:none;margin:clamp(32px,5vh,48px) 0 0;padding:0;border-top:1px solid var(--line)}
+.steps li{border-bottom:1px solid var(--line)}
+.steps button{display:grid;grid-template-columns:2em 1fr;gap:4px 0;width:100%;padding:20px 0;background:none;border:0;text-align:left;color:var(--face-ink);cursor:pointer}
+.steps .n{grid-row:span 2;font-size:14px;font-variant-numeric:tabular-nums;color:var(--accent-2);padding-top:.3em;transition:color .3s}
+.steps .st{font:600 clamp(19px,1.8vw,22px)/1.25 var(--head);letter-spacing:-.03em;color:var(--muted);transition:color .3s}
+.steps .sd{font-size:15.5px;line-height:1.5;color:var(--muted);max-width:28em;max-height:0;opacity:0;transition:max-height .5s var(--ease),opacity .4s,margin .5s var(--ease)}
+.steps .sd{overflow:hidden}
+.steps button[aria-pressed=true] .n{color:var(--accent)}
+.steps button[aria-pressed=true] .st{color:var(--face-ink)}
+.steps button[aria-pressed=true] .sd{max-height:7em;opacity:1;margin-top:4px}
+.steps button:hover .st{color:var(--accent)}
+.steps button:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:4px}
+.how .more{display:inline-block;margin-top:28px;color:var(--accent);font-weight:500;font-size:15.5px;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 35%,transparent);text-underline-offset:4px;text-decoration-thickness:1px}
+.how .more:hover{text-decoration-color:var(--accent)}
+
+/* the little screen: a real slide, its details rising under it, and the deep dive coming in from the side */
+.screen{position:relative;container-type:inline-size;aspect-ratio:4/3;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--face);cursor:pointer;
+  box-shadow:0 40px 80px -48px rgba(10,10,10,.28),0 2px 8px rgba(10,10,10,.03);-webkit-user-select:none;user-select:none}
+:root[data-theme=dark] .screen{box-shadow:none}
+.sc-bar{position:absolute;z-index:3;top:0;left:0;right:0;display:flex;justify-content:space-between;gap:12px;padding:3.4cqw 4.4cqw;font-size:max(11px,2.3cqw);color:var(--muted);background:var(--face);transition:box-shadow .4s}
+.screen:not([data-step="0"]) .sc-bar{box-shadow:0 1px 0 var(--line)}
+.sc-c{font-weight:500;color:var(--face-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-n{font-variant-numeric:tabular-nums}
+.sc-slide{position:absolute;inset:0;display:grid;align-content:center;padding:12cqw 10cqw 14cqw;transition:transform .8s var(--ease),opacity .6s}
+.sc-kick{margin:0 0 3cqw;font-weight:500;font-size:max(11px,2.5cqw);color:var(--accent)}
+.sc-h{margin:0;font:560 6.6cqw/1.06 var(--head);letter-spacing:-.045em;text-wrap:balance}
+.sc-dig{position:absolute;left:50%;bottom:5cqw;transform:translateX(-50%);display:grid;justify-items:center;font-size:max(10px,2cqw);color:var(--accent-2)}
+.sc-dig svg{width:max(14px,3cqw);height:max(14px,3cqw);fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sc-detail{position:absolute;z-index:1;inset:0;padding:7cqw 10cqw;background:var(--paper);border-top:1px solid var(--line);transform:translateY(101%);transition:transform .8s var(--ease)}
+.sc-tag{display:flex;align-items:center;gap:8px;margin:0 0 2.6cqw;font-weight:500;font-size:max(11px,2.2cqw);color:var(--muted)}
+.sc-tag .bars{display:grid;gap:2px;justify-items:center;width:14px}
+.sc-tag .bars i{display:block;height:2px;border-radius:2px;background:currentColor;opacity:.3}
+.sc-tag .bars i:nth-child(1){width:14px}.sc-tag .bars i:nth-child(2){width:10px;opacity:1;background:var(--accent)}.sc-tag .bars i:nth-child(3){width:6px}
+.sc-dt{margin:0 0 2cqw;font:600 max(15px,4cqw)/1.2 var(--head);letter-spacing:-.035em;color:var(--ink)}
+.sc-p{margin:0;font-size:max(12.5px,2.55cqw);line-height:1.55;color:var(--ink-2);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+.sc-deeper{display:grid;gap:2px;margin:4cqw 0 0;padding-top:3cqw;border-top:1px solid var(--line);font-size:max(11px,2.2cqw);color:var(--muted)}
+.sc-deeper b{font-weight:600;font-size:max(12.5px,2.7cqw);letter-spacing:-.015em;color:var(--accent)}
+.sc-deeper b::after{content:" →"}
+.sc-dive{position:absolute;z-index:2;top:9cqw;right:0;bottom:0;width:80%;padding:6cqw 7cqw;background:var(--sheet);border:1px solid var(--line);border-right:0;border-bottom:0;border-radius:16px 0 0 0;
+  transform:translateX(102%);transition:transform .8s var(--ease),box-shadow .8s}
+.sc-dive .sc-tag{color:var(--accent)}
+.sc-dive .sc-p{-webkit-line-clamp:5}
+.sc-rail{position:absolute;z-index:4;right:2.4cqw;top:50%;transform:translateY(-50%);display:grid;gap:5px;justify-items:end}
+.sc-rail i{display:block;width:4px;height:4px;border-radius:2px;background:var(--face-ink);opacity:.25;transition:height .5s var(--ease),opacity .3s,background .3s}
+.screen[data-step="0"] .sc-rail i:nth-child(1),.screen[data-step="1"] .sc-rail i:nth-child(2),.screen[data-step="2"] .sc-rail i:nth-child(3){height:18px;opacity:1;background:var(--accent)}
+.screen[data-step="1"] .sc-slide,.screen[data-step="2"] .sc-slide{transform:translateY(-34%);opacity:.35}
+.screen[data-step="1"] .sc-detail,.screen[data-step="2"] .sc-detail{transform:translateY(30%)}
+.screen[data-step="2"] .sc-detail{opacity:.6;transition:transform .8s var(--ease),opacity .6s}
+.screen[data-step="2"] .sc-dive{transform:none;box-shadow:-30px 0 60px -40px rgba(10,10,10,.35)}
+@media (prefers-reduced-motion:reduce){.sc-slide,.sc-detail,.sc-dive{transition-duration:.01s}}
+
+/* ---------- 3. the series ---------- */
+.shelf{padding:clamp(72px,12vh,140px) max(6vw,24px) clamp(88px,14vh,160px);border-top:1px solid var(--line)}
+.shelf-list{list-style:none;margin:clamp(36px,6vh,64px) 0 0;padding:0;border-top:1px solid var(--face-ink)}
+.sh{display:grid;grid-template-columns:clamp(40px,7vw,96px) 1fr;padding:clamp(28px,4vh,44px) 0;border-bottom:1px solid var(--line)}
+.sh-no{font:500 14px/1 var(--body);font-variant-numeric:tabular-nums;color:var(--accent);padding-top:.9em}
+.sh-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,80px);align-items:start}
+.sh-main>:not(.sh-ch){grid-column:1}
+.sh-t{font:560 clamp(30px,3.6vw,48px)/1.05 var(--head);letter-spacing:-.045em;text-decoration:none;transition:color .2s}
+.sh-t:hover{color:var(--accent)}
+.sh-s{margin:14px 0 0;font-size:17px;line-height:1.5;color:var(--muted);max-width:30em;text-wrap:pretty}
+.sh-m{margin:14px 0 0;font-size:13.5px;color:var(--accent-2)}
+.sh-ch{grid-column:2;grid-row:1 / span 3;list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.sh-ch li{border-bottom:1px solid var(--line)}
+.sh-ch a{position:relative;display:flex;align-items:baseline;gap:16px;padding:15px 30px 15px 0;text-decoration:none;min-height:52px}
+.sh-ch a::after{content:"→";position:absolute;right:2px;color:var(--accent-2);transition:transform .35s var(--ease),color .2s}
+.sh-ch a:hover::after{transform:translateX(4px);color:var(--accent)}
+.sh-ch .t{flex:1;font-weight:500;font-size:16.5px;letter-spacing:-.015em;transition:color .2s}
+.sh-ch a:hover .t{color:var(--accent)}
+.sh-ch .m{font-size:13px;color:var(--accent-2);white-space:nowrap}
+.sh-rest a{color:var(--accent);font-size:15px}.sh-rest a::after{content:none}
+.dives{position:relative;display:grid;grid-template-columns:clamp(40px,7vw,96px) 1fr auto;align-items:baseline;gap:4px 0;padding:28px 36px 28px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.dives::after{content:"→";position:absolute;right:2px;top:28px;font-size:18px;color:var(--accent-2);transition:transform .35s var(--ease),color .2s}
+.dives:hover::after{transform:translateX(4px);color:var(--accent)}
+.dv-k{font-size:14px;font-weight:500;color:var(--accent)}
+.dv-t{font:600 clamp(19px,1.9vw,22px)/1.25 var(--head);letter-spacing:-.03em;transition:color .2s}
+.dives:hover .dv-t{color:var(--accent)}
+.dv-m{font-size:13.5px;color:var(--accent-2);white-space:nowrap;padding-left:16px}
+
+/* ---------- 4. the close ---------- */
+.close{background:var(--brand);color:#fff;padding:clamp(88px,16vh,180px) max(6vw,24px)}
+.close-in{max-width:1240px;margin:0 auto}
+.close h2{font-size:clamp(44px,8vw,120px);letter-spacing:-.055em;line-height:.98;max-width:9em}
+.close-s{max-width:30em;margin-top:clamp(20px,3vh,32px);margin-bottom:clamp(32px,5vh,48px);font-size:clamp(18px,1.9vw,24px);line-height:1.45;letter-spacing:-.012em;color:rgba(255,255,255,.82)}
+.close-s{text-wrap:pretty}
+
+/* sections rise in once as they reach the screen (the class is set by the page's script, so without it nothing hides) */
+@media (prefers-reduced-motion:no-preference){
+  :root.rise .land>section:not(.hero)>*{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .9s var(--ease)}
+  :root.rise .land>section.in>*{opacity:1;transform:none}
+  :root.rise .land>section.in>:nth-child(2){transition-delay:.1s}
+  :root.rise .land>section.in>:nth-child(n+3){transition-delay:.18s}
+}
+
+/* ---------- tablet and phone ---------- */
+@media(max-width:900px){
+  .how{grid-template-columns:1fr;gap:0}
+  .how-text{display:contents}
+  .how .eyebrow{order:1}.how h2{order:2}
+  .screen{order:3;margin-top:36px;aspect-ratio:4/4.4}
+  .steps{order:4}.how .more{order:5;justify-self:start}
+  .sh-main{grid-template-columns:1fr}
+  .sh-ch{grid-column:1;grid-row:auto;margin-top:24px}
+}
+@media(max-width:600px){
+  .hero{align-items:center;padding-bottom:96px}
+  .hero-go .btn{flex:1 1 auto;justify-content:center}
+  .sh{grid-template-columns:1fr}
+  .sh-no{padding:0 0 14px}
+  .dives{grid-template-columns:1fr;padding-right:36px}
+  .dv-m{padding:4px 0 0}
+  .sc-slide{padding:14cqw 9cqw 16cqw}
+  .sc-h{font-size:8.4cqw}
+  .sc-detail{padding:7cqw 8cqw}
+  .sc-dive{width:86%;padding:7cqw 7cqw}
+  .sc-p{-webkit-line-clamp:4}
+  .screen[data-step="1"] .sc-detail,.screen[data-step="2"] .sc-detail{transform:translateY(24%)}
+}

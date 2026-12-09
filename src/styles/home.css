@@ -172,3 +172,21 @@
   .sc-p{-webkit-line-clamp:4}
   .screen[data-step="1"] .sc-detail,.screen[data-step="2"] .sc-detail{transform:translateY(24%)}
 }
+
+/* ---------- for teams: a dark room, like a chapter's slide of big numbers ---------- */
+.teams{background:var(--tone-dark);color:#fff;padding:clamp(88px,15vh,168px) max(6vw,24px);--muted:#a3a3a3;--line:rgba(255,255,255,.16)}
+:root[data-theme=dark] .teams{background:var(--paper)}
+.teams-in{max-width:1240px;margin:0 auto}
+.teams .eyebrow{color:color-mix(in srgb,var(--brand) 45%,#fff)}
+.teams h2{max-width:12em}
+.teams-lead{margin:clamp(20px,3vh,32px) 0 0;max-width:34em;font-size:clamp(18px,1.9vw,23px);line-height:1.5;letter-spacing:-.012em;color:#a3a3a3;text-wrap:pretty}
+.offer{list-style:none;margin:clamp(48px,8vh,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,56px)}
+.offer li{border-top:1px solid rgba(255,255,255,.22);padding-top:22px}
+.o-n{display:block;font:500 14px/1 var(--body);font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--brand) 45%,#fff);margin-bottom:18px}
+.offer h3{margin:0;font:600 clamp(21px,2vw,26px)/1.2 var(--head);letter-spacing:-.035em}
+.offer p{margin:10px 0 0;font-size:16px;line-height:1.55;color:#a3a3a3;max-width:24em}
+.teams-go{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(44px,7vh,72px)}
+.teams .btn-solid{color:#0a0a0a}
+:root[data-theme=dark] .teams .btn-solid{color:var(--brand)}
+@media(max-width:900px){.offer{grid-template-columns:1fr;gap:28px}}
+@media(max-width:600px){.teams-go .btn{flex:1 1 auto;justify-content:center}}

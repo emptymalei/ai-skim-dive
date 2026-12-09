@@ -10,6 +10,9 @@ const site = loadSite({ dev: import.meta.env.DEV });
 
 const chaptersOf = s => s.parts.flatMap(p => p.chapters);
 const first = chaptersOf(site.series[0] || { parts: [] })[0];
+// how a company gets in touch: "contact:" in content/site.md, an email address or a web address
+const c = typeof site.contact === 'string' ? site.contact.trim() : '';
+const contact = !c ? '' : c.includes('@') && !c.includes('/') ? `mailto:${c}?subject=${encodeURIComponent('A training for our team')}` : c;
 const plural = (n, w) => `${n} ${w}${n === 1 || w.endsWith('s') ? '' : 's'}`;
 // keep emphasis, drop links and the rest: the demo is a picture of a slide, not a place to click
 const plain = html => (html || '').replace(/<(?!\/?(em|strong|b|i)\b)[^>]*>/g, '');
@@ -27,7 +30,7 @@ for (const c of site.series.flatMap(chaptersOf)) {
   break;
 }
 ---
-<Base title={site.title} bodyClass="toc-page home">
+<Base title={site.title} bodyClass="toc-page home" description={site.description} image={site.url ? new URL("media/share.png", site.url).href : null} url={site.url}>
   <TopBar url="index.html" kind="home" />
   <main class="land">
 
@@ -39,7 +42,7 @@ for (const c of site.series.flatMap(chaptersOf)) {
         {site.introHtml && <div class="hero-lead" set:html={site.introHtml} />}
         <div class="hero-go">
           {first && <a class="btn btn-solid" href={first.url}>Start reading <span aria-hidden="true">→</span></a>}
-          <a class="btn btn-line" href="#series">See all series</a>
+          <a class="btn btn-line" href="#teams">For teams</a>
         </div>
         <a class="resume" id="sb-resume" hidden><span class="rk">Pick up where you left off</span><span class="rt"></span><span class="rs"></span></a>
       </div>
@@ -83,7 +86,37 @@ for (const c of site.series.flatMap(chaptersOf)) {
       </section>
     )}
 
-    <!-- 3. The series -->
+    <!-- 3. For teams: use it as training material, or ask for a live training -->
+    <section class="teams" id="teams" aria-labelledby="teams-title">
+      <div class="teams-in">
+        <p class="eyebrow">For teams</p>
+        <h2 id="teams-title">AI training that fits between two meetings.</h2>
+        <p class="teams-lead">Each chapter is one true story about how AI really behaves, told in a few minutes of slides. Everyone reads the slides. The curious open the details, and your engineers open the deep dives. One link works for the whole team.</p>
+        <ol class="offer">
+          <li>
+            <span class="o-n">01</span>
+            <h3>Share a chapter</h3>
+            <p>Send a link before a meeting or put it in onboarding. It opens on any phone or laptop, with no account and nothing to install.</p>
+          </li>
+          <li>
+            <span class="o-n">02</span>
+            <h3>Present it to the room</h3>
+            <p>Every chapter runs full screen as a talk. When someone asks “how do we know?”, press down and the evidence is there.</p>
+          </li>
+          <li>
+            <span class="o-n">03</span>
+            <h3>Book a live training</h3>
+            <p>We run the chapters as a session for your employees, with the games, a discussion, and examples from your own work.</p>
+          </li>
+        </ol>
+        <div class="teams-go">
+          {contact && <a class="btn btn-solid" href={contact}>Ask about a training <span aria-hidden="true">→</span></a>}
+          {first && <a class="btn btn-line" href={first.url}>Try a chapter first</a>}
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. The series -->
     <section class="shelf" id="series" aria-labelledby="series-title">
       <p class="eyebrow">The series</p>
       <h2 id="series-title">Every series, chapter by chapter.</h2>
@@ -120,7 +153,7 @@ for (const c of site.series.flatMap(chaptersOf)) {
       )}
     </section>
 
-    <!-- 4. The close: the same field of colour, and the first chapter -->
+    <!-- 5. The close: the same field of colour, and the first chapter -->
     {first && (
       <section class="close" aria-labelledby="close-title">
         <div class="close-in">

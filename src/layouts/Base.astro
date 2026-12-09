@@ -5,7 +5,7 @@ import '@fontsource-variable/inter/opsz.css';
 import '@fontsource-variable/inter/opsz-italic.css';
 import '@fontsource-variable/jetbrains-mono/wght.css';
 import '../styles/style.css';
-const { title, bodyClass, theme = {} } = Astro.props;
+const { title, bodyClass, theme = {}, description = '', image = null, url = null } = Astro.props;
 const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
 ---
 <!doctype html>
@@ -14,6 +14,17 @@ const vars = Object.entries(theme).map(([k, v]) => `--${k}:${v}`).join(';');
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    {/* how the page looks when its link is shared (LinkedIn, Slack, Teams, email) */}
+    {description && <meta property="og:type" content="website" />}
+    {description && <meta property="og:title" content={title} />}
+    {description && <meta property="og:description" content={description} />}
+    {url && <meta property="og:url" content={url} />}
+    {url && <link rel="canonical" href={url} />}
+    {image && <meta property="og:image" content={image} />}
+    {image && <meta property="og:image:width" content="1200" />}
+    {image && <meta property="og:image:height" content="630" />}
+    {description && <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />}
     <meta name="theme-color" content="#ffffff" id="sb-theme-color" />
     {/* light or dark, decided before the page paints so it never flashes: the reader's choice if they made one, else the device setting */}
     <script is:inline>

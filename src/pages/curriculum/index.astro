@@ -1,0 +1,47 @@
+---
+// The plan of the whole site on one page: every series, part and chapter with its message.
+// The words come from content/curriculum.md. A chapter becomes a link by itself once it is on the site.
+import Base from '../../layouts/Base.astro';
+import TopBar from '../../components/TopBar.astro';
+import { loadSite, rel, renderInline } from '../../../slidebook/model.mjs';
+import { loadCurriculum } from '../../../slidebook/curriculum.mjs';
+import '../../styles/curriculum.css';
+const site = loadSite({ dev: import.meta.env.DEV });
+const url = 'curriculum/index.html';
+const plan = loadCurriculum(site) || { title: 'Curriculum', intro: [], series: [] };
+const count = s => s.parts.reduce((n, p) => n + p.chapters.length, 0);
+---
+<Base title={`${plan.title} · ${site.title}`} bodyClass="toc-page plan-page">
+  <TopBar url={url} kind="curriculum" />
+  <main>
+    <h1>{plan.title}</h1>
+    {plan.intro.map(t => <p class="intro" set:html={renderInline(t)} />)}
+    <nav class="plan-nav" aria-label="Series">
+      <ol>
+        {plan.series.map(s => (
+          <li><a href={`#series-${s.number}`}><span class="n">{s.number}</span><span class="t">{s.title}</span><span class="m">{count(s)} chapters</span></a></li>
+        ))}
+      </ol>
+    </nav>
+    {plan.series.map(s => (
+      <section class="plan-series" id={`series-${s.number}`} aria-labelledby={`series-${s.number}-title`}>
+        <p class="kick">Series {s.number}</p>
+        <h2 id={`series-${s.number}-title`}>{s.title}</h2>
+        {s.intro.map(t => <p class="intro" set:html={renderInline(t)} />)}
+        {s.parts.map(p => (
+          <section class="plan-part">
+            <h3><span class="n">{p.number}</span>{p.title}</h3>
+            <ul>
+              {p.chapters.map(c => (
+                <li>
+                  {c.url ? <a class="t" href={rel(url, c.url)}>{c.title}</a> : <span class="t">{c.title}</span>}
+                  <span class="s" set:html={renderInline(c.message)} />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </section>
+    ))}
+  </main>
+</Base>

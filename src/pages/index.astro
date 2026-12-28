@@ -5,6 +5,7 @@
 import Base from '../layouts/Base.astro';
 import TopBar from '../components/TopBar.astro';
 import { loadSite, renderInline } from '../../slidebook/model.mjs';
+import { loadCurriculum } from '../../slidebook/curriculum.mjs';
 import '../styles/home.css';
 const site = loadSite({ dev: import.meta.env.DEV });
 
@@ -13,8 +14,8 @@ const first = chaptersOf(site.series[0] || { parts: [] })[0];
 // how a company gets in touch: "contact:" in content/site.md, an email address or a web address
 const c = typeof site.contact === 'string' ? site.contact.trim() : '';
 const contact = !c ? '' : c.includes('@') && !c.includes('/') ? `mailto:${c}?subject=${encodeURIComponent('A training for our team')}` : c;
-// the author's shortcut to the working plan: "curriculum:" in content/site.md, a web address. Empty leaves the footer out.
-const curriculum = typeof site.curriculum === 'string' ? site.curriculum.trim() : '';
+// the small icon at the very bottom opens the plan of the whole site; without content/curriculum.md it is left out
+const curriculum = loadCurriculum(site);
 const plural = (n, w) => `${n} ${w}${n === 1 || w.endsWith('s') ? '' : 's'}`;
 // keep emphasis, drop links and the rest: the demo is a picture of a slide, not a place to click
 const plain = html => (html || '').replace(/<(?!\/?(em|strong|b|i)\b)[^>]*>/g, '');
@@ -170,7 +171,7 @@ for (const c of site.series.flatMap(chaptersOf)) {
   {curriculum && (
     <footer class="foot">
       <div class="foot-in">
-        <a href={curriculum} target="_blank" rel="noopener noreferrer nofollow" aria-label="Curriculum" title="Curriculum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></svg></a>
+        <a href="curriculum/index.html" aria-label="Curriculum" title="Curriculum"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01" /></svg></a>
       </div>
     </footer>
   )}

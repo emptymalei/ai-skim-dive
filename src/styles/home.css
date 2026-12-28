@@ -191,7 +191,7 @@
 @media(max-width:900px){.offer{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.teams-go .btn{flex:1 1 auto;justify-content:center}}
 
-/* ---------- the footer: one quiet icon on the closing colour, the author's way to the curriculum ---------- */
+/* ---------- the footer: one quiet icon on the closing colour, the way to the curriculum ---------- */
 .foot{background:var(--brand);color:#fff;padding:0 max(6vw,24px) calc(16px + env(safe-area-inset-bottom,0px))}
 .foot-in{display:flex;justify-content:flex-end;max-width:1240px;margin:0 auto}
 .foot a{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border-radius:999px;color:rgba(255,255,255,.6);transition:color .2s,background .2s}

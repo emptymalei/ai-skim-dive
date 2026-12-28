@@ -190,3 +190,11 @@
 :root[data-theme=dark] .teams .btn-solid{color:var(--brand)}
 @media(max-width:900px){.offer{grid-template-columns:1fr;gap:28px}}
 @media(max-width:600px){.teams-go .btn{flex:1 1 auto;justify-content:center}}
+
+/* ---------- the footer: one quiet icon on the closing colour, the author's way to the curriculum ---------- */
+.foot{background:var(--brand);color:#fff;padding:0 max(6vw,24px) calc(16px + env(safe-area-inset-bottom,0px))}
+.foot-in{display:flex;justify-content:flex-end;max-width:1240px;margin:0 auto}
+.foot a{display:grid;place-items:center;width:44px;height:44px;margin-right:-12px;border-radius:999px;color:rgba(255,255,255,.6);transition:color .2s,background .2s}
+.foot a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.foot a:focus-visible{color:#fff;outline:2px solid #fff;outline-offset:2px}
+.foot svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}

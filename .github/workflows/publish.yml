@@ -7,6 +7,7 @@
 # open pull request into that one site and publishes it. A pull request's preview
 # appears when it is opened or updated, and disappears when it is merged or closed.
 # Each pull request gets a comment with its link, kept up to date.
+# Previews include draft chapters (draft: true); the site itself leaves them out.
 #
 # Pull request events start this workflow on main through pages.yml (a
 # workflow_dispatch), so it always runs as it is on main and the github-pages
@@ -71,7 +72,7 @@ jobs:
             mkdir -p "$out"
             if git fetch --no-tags --depth=1 origin "$sha" \
                && git worktree add --detach "$dir" "$sha" \
-               && (cd "$dir" && npm ci && npm run build); then
+               && (cd "$dir" && npm ci && SHOW_DRAFTS=1 npm run build); then
               cp -R "$dir/dist/." "$out/"
               # Keep previews out of search engines.
               find "$out" -name '*.html' -exec sed -i '0,/<head>/s//<head><meta name="robots" content="noindex">/' {} +

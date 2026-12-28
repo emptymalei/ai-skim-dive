@@ -26,7 +26,11 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      # the site as readers get it, then with draft chapters, as the preview shows it
       - run: npm run build
+      - run: npm run build
+        env:
+          SHOW_DRAFTS: 1
 
   # GitHub blocks pull_request_target in public repositories by default
   # (since 2026-12-02), so previews are refreshed by starting publish.yml

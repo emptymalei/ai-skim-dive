@@ -19,6 +19,8 @@ Every push to `main` builds the site and publishes it to GitHub Pages at https:/
 
 Every open pull request also gets its own preview at `https://emptymalei.github.io/ai-skim-dive/pr-preview/pr-<number>/`, posted as a comment on the pull request. It updates on every push and disappears when the pull request is merged or closed. Previews are hidden from search engines. Pull requests are also built as a check (`.github/workflows/pages.yml`), so a broken link or unknown piece shows up as a failed check before it reaches the site.
 
+A chapter can be written a slide at a time: with `draft: true` in its `_chapter.md`, its slides can be merged as they come and stay off the site. Remove the line when the chapter is ready. The repository is public, so drafts can still be read there. `SHOW_DRAFTS=1 npm run build` builds the site with drafts included.
+
 `dist/` is plain files. Upload it to any static host (Netlify, GitHub Pages, Cloudflare Pages). It works from any folder on the host because all links are relative.
 
 The full manual is itself a deck: run the preview and open **Typesetting**.
@@ -83,7 +85,7 @@ The long version, in ordinary markdown, with [[#results]] linking to another sli
 | `[[note-name]]` | link to a deep-dive note: opens it as a panel over the page |
 | `$x^2$`, `$$ ... $$` | a formula inside a sentence, or on a line of its own |
 
-`_chapter.md` options: `title`, `summary`, `draft: true` (hidden from the built site, shown in preview), `kicker: false` (no automatic label on slide 1).
+`_chapter.md` options: `title`, `summary`, `draft: true` (hidden from the published site, shown by `npm run dev` and in pull request previews), `kicker: false` (no automatic label on slide 1).
 Slide file front matter (optional): `id: name` to keep a name when you rename the file, `class: stack` to stack a picture under the words.
 
 ## Interactive pieces

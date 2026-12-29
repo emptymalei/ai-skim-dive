@@ -11,6 +11,8 @@ const CONTENT = path.join(ROOT, 'content');
 const NOTES = path.join(CONTENT, 'notes');
 const PIECES = path.join(ROOT, 'src/pieces');
 let DEV = false;
+// draft chapters are left out of the built site, but the preview server and pull request previews show them
+const SHOW_DRAFTS = process.env.SHOW_DRAFTS === '1';
 let pieceNames = new Set();
 
 // ---------- small helpers ----------
@@ -90,18 +92,21 @@ function readTree() {
       const part = { slug: slugOf(pName), title: pm.data.title || slugOf(pName), data: pm.data, intro: pm.body, chapters: [], series };
       part.number = series.parts.length + 1;
       for (const f of mds(pDir)) fail(path.relative(ROOT, path.join(pDir, f)), 'a chapter is a folder now, with one file per slide. Move this file\'s slides into a folder of their own');
+      let hidden = 0;
       for (const cName of dirs(pDir)) {
         const cDir = path.join(pDir, cName);
         const ch = parseChapterDir(cDir);
-        if (ch.data.draft && !DEV) continue;
+        if (ch.data.draft && !DEV && !SHOW_DRAFTS) { hidden++; continue; }
         Object.assign(ch, { slug: slugOf(cName), part, series, number: part.chapters.length + 1 });
         ch.url = `${series.slug}/${part.slug}/${ch.slug}.html`;
         ch.title = ch.data.title || stripTags(ch.slides[0]?.headlineMd || ch.slug);
         part.chapters.push(ch);
       }
-      series.parts.push(part);
+      // a part with nothing but drafts stays off the site until its first chapter is ready
+      if (part.chapters.length || !hidden) series.parts.push(part);
+      else series.hidden = true;
     }
-    site.series.push(series);
+    if (series.parts.length || !series.hidden) site.series.push(series);
   }
   return site;
 }

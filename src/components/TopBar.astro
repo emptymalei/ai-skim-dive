@@ -29,6 +29,8 @@ const short = s => s.data?.short || s.title;
       <span class="tb-c">{series.title}</span>
     ) : kind === 'note' || kind === 'notes' ? (
       <span class="tb-c">Deep dives</span>
+    ) : kind === 'curriculum' ? (
+      <span class="tb-c">Curriculum</span>
     ) : (
       <span class="tb-c">Contents</span>
     )}

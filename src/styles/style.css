@@ -95,6 +95,7 @@ a{color:inherit}
 .face figure.visual figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 /* big numbers: just the number and its line of text */
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:clamp(28px,5vw,72px)}
+:is(h1,h2,h3,p)+.stat{margin-top:clamp(28px,5vw,56px)}
 .stat b{display:block;font:500 clamp(76px,15vw,208px)/.92 var(--head);letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:var(--accent)}
 .stat div+div b{color:var(--accent-2)}
 .stat span{display:block;font-size:clamp(16px,1.8vw,23px);line-height:1.4;letter-spacing:-.01em;margin-top:14px;max-width:16em;color:var(--muted)}

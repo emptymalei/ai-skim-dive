@@ -2,7 +2,7 @@
 
 # A machine learned left from right by itself.
 
-The US Navy expected it to walk, talk and be conscious one day. Train it yourself.
+Computers then read paper cards with holes in them. This one learned to say which side the holes were on.
 
 ::: perceptron-cards
 :::
@@ -11,15 +11,22 @@ The US Navy expected it to walk, talk and be conscious one day. Train it yoursel
 
 # The perceptron
 
-The psychologist Frank Rosenblatt fed punch cards to a computer that weighed five tons and filled a room. Some cards were marked on the left, some on the right. After 50 tries, it could tell them apart by itself.
+Before keyboards and screens were common, punch cards were how people gave a computer its data. The holes were the information.
+
+The psychologist Frank Rosenblatt fed such cards to a computer that weighed five tons and filled a room. Some were marked on the left, some on the right. After 50 tries, it could tell them apart by itself.
 
 His program was called the perceptron. It was a very small neural network: a formula with adjustable numbers in it, loosely inspired by brain cells. Today's AI is built from the same basic idea, with vastly more numbers.
 
-## What the one on the slide does
+That is why left and right mattered. It was a very easy task, but no person had written down how to do it. A computer that could learn an easy thing from examples might learn harder things the same way.
 
-It is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Every place on the card has a number. The machine adds up the numbers under the mark. If the sum is above zero it says "right", otherwise it says "left". When it is wrong, the numbers under the mark move one step towards the correct answer. That is all it ever does.
+## Look inside while it learns
 
-Watch the small squares while it learns. Blue ones vote for "right", grey ones for "left". They start in a random mix. As it learns, the big grey squares gather on the left and the big blue ones on the right. Start over and it will need a different number of tries, because the starting numbers and the cards are random.
+The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. It keeps one number for every place on the card. It adds up the numbers where the holes are, and the sum decides: "left" or "right". When it is wrong, those numbers move one step towards the correct answer. That is all it ever does.
+
+::: perceptron-cards inside
+:::
+
+The numbers start in a random mix. As it learns, the big grey squares gather on the left and the big blue ones on the right. Start over and it will need a different number of cards, because the starting numbers and the cards are random.
 
 ## What the newspapers heard
 

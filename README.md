@@ -173,6 +173,16 @@ Each slide file is an atom. `[[chapter-folder#slide-file]]` (names without numbe
 
 Broken links (to slides and notes), formulas with mistakes, unknown pieces, unclosed `:::` blocks, two slides or chapters with the same name, slide files holding more than one slide, quizzes with no right answer, headlines over 14 words, and leads over 45 words. Each problem is printed with its file and line. Errors stop `npm run build`, so a host can't publish a broken site.
 
+## The curriculum page
+
+`content/curriculum.md` is the plan of the whole site, shown at `/curriculum/` and opened by the small icon at the bottom of the front page. A chapter turns into a link by itself once a chapter with the same title is on the site. Edit the file by hand, or refresh it from the working curriculum doc: export the doc's Curriculum tab as markdown and run
+
+```bash
+node scripts/curriculum-from-doc.mjs exported.md
+```
+
+It takes only the series, parts, chapters and messages, keeps the title and the lines under it, and lists the chapters that were added or removed. Planning notes stay in the doc.
+
 ## Reading the site
 
 Left and right arrows (or swipe) move between slides. Down opens the details, up and Escape go back. `o` lists all slides in the chapter, `f` is full screen, Home and End jump to the first and last slide. On the last slide, right goes to the next chapter. Every slide has its own address (`chapter.html#reading-you`), so you can send someone straight to it.

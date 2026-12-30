@@ -139,7 +139,7 @@ Pieces that ship with the site, each documented at the top of its file:
 - `::: optimizer-race`: an animation drawn by code: gradient descent and Adam walking down a loss surface, with play, pause and scrubbing.
 - `::: optimizer-lab`: an interactive widget: change Adam's α, β₁, β₂ and the valley's shape, tap to move the start.
 - `::: hans`: the counting horse.
-- `::: perceptron-cards`: the reader labels cards, and a small machine learns left from right from the labels. The `L` and `R` keys label the card too. Add `inside` to show its numbers.
+- `::: perceptron-cards`: the reader labels cards, and a small machine learns left from right from the labels. The `L` and `R` keys label the card too. Add `inside` to show its numbers; there `N` takes the next card.
 - `::: neuron`: one artificial neuron with weights to adjust.
 - `::: network-picture`: a drawing of a small neural network.
 - `::: excerpt title="..." by="..."`: a passage from an original document, with ==highlighted== words.

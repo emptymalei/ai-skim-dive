@@ -52,13 +52,14 @@
   function rest() { stop(); running = true; deal(); give(card.side); }
   function pause() { stop(); deal(); said = ''; }
 
-  // L and R press the buttons (the arrow keys turn the slides), but only for the piece the reader is looking at
+  // L, R and N (next card) press the buttons (the arrow keys turn the slides), but only for the piece the reader is looking at
   function key(e) {
     if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input, textarea, select')) return;
     const as = { l: 'left', r: 'right' }[e.key.toLowerCase()];
-    if (!as || label || running || (done && said)) return;
+    const next = e.key.toLowerCase() === 'n' && inside && said;
+    if (running || (done && said) || !(next || (as && !label))) return;
     const b = teach.getBoundingClientRect();
-    if (teach.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2))) give(as);
+    if (teach.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2))) next ? deal() : give(as);
   }
 
   let ready = false;
@@ -114,7 +115,7 @@
     {:else if running}
       <button class="btn quiet" onclick={pause}>Pause</button>
     {:else if inside && said}
-      <button class="btn quiet" onclick={deal}>Next card</button>
+      <button class="btn quiet" onclick={deal} aria-keyshortcuts="N">Next card <kbd aria-hidden="true">N</kbd></button>
     {:else}
       <button class="btn side left" class:hint={!count} disabled={!!label} onclick={() => give('left')} aria-keyshortcuts="L">Left <kbd aria-hidden="true">L</kbd></button>
       <button class="btn side right" class:hint={!count} disabled={!!label} onclick={() => give('right')} aria-keyshortcuts="R">Right <kbd aria-hidden="true">R</kbd></button>

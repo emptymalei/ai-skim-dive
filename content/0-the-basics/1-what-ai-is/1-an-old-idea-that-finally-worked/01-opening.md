@@ -2,9 +2,9 @@
 
 The short history of AI, carried by four ideas.
 
-- [[learning-from-data|Learning from data]] Give examples, not rules
-- [[artificial-neuron|Artificial neuron]] Weighs its inputs, gives a number
-- [[neural-network|Neural network]] Many neurons, in layers
+- [[learning-from-data|Learning from data]] Learn from data such as labeled images of dogs and cats, not hard coded rules
+- [[artificial-neuron|Artificial neuron]] Weighs its inputs, gives a number as decision (cold vs hot, yes vs no, etc.)
+- [[neural-network|Neural network]] Many neurons, arranged in a structured way, e.g., in layers
 - [[scale|Scale]] More neurons, more layers, more structure, more data
 
 ???

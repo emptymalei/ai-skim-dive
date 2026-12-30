@@ -306,6 +306,14 @@ a.dive{color:var(--accent);text-decoration:underline;text-decoration-style:dotte
 a.dive:hover{opacity:.6}
 a.dive::after{content:"";display:inline-block;width:.72em;height:.72em;margin-left:.28em;vertical-align:-.03em;background:currentColor;opacity:.8;-webkit-mask:var(--layers) center/contain no-repeat;mask:var(--layers) center/contain no-repeat}
 
+/* the list under a "Sources" heading: one source per row, its website, then what it is for */
+:is(.detail,.prose) ul.sources{list-style:none;padding:0;border-top:1px solid var(--line)}
+.sources>li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45;overflow-wrap:break-word}
+:is(.detail,.prose) .sources>li+li{margin-top:0}
+.sources>li>a{font-weight:500;margin-right:6px}
+.sources .src-site{font-size:13.5px;color:var(--ink-2)}
+.sources .src-about{display:block;margin-top:3px;font-size:15px;color:var(--ink-2)}
+
 /* "Go deeper" at the end of details and notes */
 .deeper{margin-top:44px;border-top:1px solid var(--line)}
 .deeper h4{margin-top:18px}

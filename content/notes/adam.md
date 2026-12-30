@@ -42,6 +42,6 @@ Multiply the loss by any constant $c > 0$. Every gradient is multiplied by $c$, 
 
 ## Sources
 
-- Kingma and Ba, [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980), ICLR 2015. Algorithm 1 is the update above.
-- Reddi, Kale and Kumar, [On the Convergence of Adam and Beyond](https://arxiv.org/abs/1904.09237), ICLR 2018.
-- Loshchilov and Hutter, [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101), ICLR 2019.
+- [Adam: A Method for Stochastic Optimization](https://arxiv.org/abs/1412.6980). Kingma and Ba, ICLR 2015. Algorithm 1 is the update above.
+- [On the Convergence of Adam and Beyond](https://arxiv.org/abs/1904.09237). Reddi, Kale and Kumar, ICLR 2018.
+- [Decoupled Weight Decay Regularization](https://arxiv.org/abs/1711.05101). Loshchilov and Hutter, ICLR 2019.

@@ -16,4 +16,4 @@ They also saw one obstacle early. The computers of the day, they wrote, might be
 
 ## Source
 
-[The 1955 proposal](https://fermatslibrary.com/p/692449a5).
+- [The 1955 proposal](https://fermatslibrary.com/p/692449a5)

@@ -220,11 +220,20 @@ const mathExtension = {
     renderer: t => tex(t.text, t.display),
   }],
 };
+// A list under a "Sources" heading: each item that starts with a web link becomes
+// the title, the website it goes to, and the words after the link on a line of their own.
+function sourceLists(html) {
+  return html.replace(/(<h2[^>]*>Sources?<\/h2>\s*)<ul>([\s\S]*?)<\/ul>/g, (_, head, items) =>
+    `${head}<ul class="sources">${items.replace(/<li>\s*(<a href="https?:\/\/(?:www\.)?([^/":?#]+)[^"]*"[^>]*>[\s\S]*?<\/a>)([\s\S]*?)<\/li>/g, (_, link, site, rest) => {
+      const about = rest.replace(/^\s*[.,:]?\s*/, '').trim();
+      return `<li>${link} <span class="src-site">${site}</span>${about ? `<span class="src-about">${about}</span>` : ''}</li>`;
+    })}</ul>`);
+}
 function makeMarked() {
   return new Marked({ gfm: true }).use(mathExtension);
 }
 const md = makeMarked();
-const renderBlock = s => md.parse(s);
+const renderBlock = s => sourceLists(md.parse(s));
 const renderInline = s => md.parseInline(s);
 
 // ::: name attrs ... ::: blocks become components. Built-ins render here; others need components/<name>.js

@@ -27,13 +27,13 @@ To guess the next word well, a machine has to pick up a lot along the way: gramm
 
 In 2017 researchers at Google published a new kind of [[neural-network|neural network]], the transformer. It lets every word look directly at the other words around it and work out which ones matter. It could also be trained on many processors at once, so it could grow. This is the "more structure" part of [[scale|scale]].
 
-## From guessing words to ChatGPT and Claude
+## From guessing words to AI assistants
 
 To write, the machine guesses a word, adds it to the text, and guesses again. A whole answer is written this way, one piece at a time.
 
-That alone gives you a machine that continues texts, not one that helps you. So people came back in. They wrote example answers and ranked the machine's own answers from better to worse, and it learned from those too. In November 2022 OpenAI put the result online as ChatGPT.
+That alone gives you a machine that continues texts, not one that helps you. So people came back in. They wrote example answers and ranked the machine's own answers from better to worse, and it learned from those too. In November 2022 OpenAI put the result online as ChatGPT. Others followed, such as Gemini from Google and Claude from Anthropic.
 
-ChatGPT and Claude are often called chatbots, but chatting is only how you talk to them. They are AI assistants: a language model with a product built around it. They can also search the web, read your files, write code and carry out tasks.
+They are often called chatbots, but chatting is only how you talk to them. They are AI assistants: a language model with a product built around it. They can also search the web, read your files, write code and carry out tasks.
 
 The game on the slide is simplified. Real models work with pieces of words, and they don't pick one word: they give every possible next piece a probability.
 

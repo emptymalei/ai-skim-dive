@@ -24,7 +24,7 @@ With enough examples, the rule ends up inside the machine, although nobody wrote
 
 ## Does a person always label the examples?
 
-No. Learning from labeled examples is called supervised learning, and it is what you do on this slide. A language model, the kind of AI inside ChatGPT and Claude, first learns from ordinary text, where the next word is already there to check each guess against, so nobody has to label it. Both are learning from data: nobody programs the rule.
+No. Learning from labeled examples is called supervised learning, and it is what you do on this slide. A language model, the kind of AI inside assistants such as ChatGPT, Gemini and Claude, first learns from ordinary text, where the next word is already there to check each guess against, so nobody has to label it. Both are learning from data: nobody programs the rule.
 
 ## Why left and right?
 

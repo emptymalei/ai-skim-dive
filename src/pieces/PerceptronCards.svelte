@@ -12,7 +12,7 @@
 
   let { inside = false } = $props();
 
-  let box, timers = [];
+  let box, teach, timers = [];
   let w = $state(Array(COLS * ROWS).fill(0));
   let card = $state.raw(CARDS[0]), dealt = $state(0), count = $state(0), running = $state(false);
   let label = $state('');      // what the person says about this card
@@ -52,10 +52,21 @@
   function rest() { stop(); running = true; deal(); give(card.side); }
   function pause() { stop(); deal(); said = ''; }
 
+  // L and R press the buttons (the arrow keys turn the slides), but only for the piece the reader is looking at
+  function key(e) {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || e.target.closest?.('input, textarea, select')) return;
+    const as = { l: 'left', r: 'right' }[e.key.toLowerCase()];
+    if (!as || label || running || (done && said)) return;
+    const b = teach.getBoundingClientRect();
+    if (teach.contains(document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2))) give(as);
+  }
+
   let ready = false;
   $effect(() => onSlide(box, { enter() { if (!ready) { ready = true; fresh(); } }, leave() { if (timers.length && !done) pause(); } }));
   $effect(() => { if (!box.closest('.col')) untrack(fresh); return stop; });   // in a deep-dive note there is no slide to arrive on
 </script>
+
+<svelte:window onkeydown={key} />
 
 {#snippet chip(side)}<b class="chip {side}">{cap(side)}</b>{/snippet}
 
@@ -95,7 +106,7 @@
     {/if}
   </p>
 
-  <div class="teach">
+  <div class="teach" bind:this={teach}>
   <p class="ask">{#if done && !running && said}You gave it labels, never the rule.{:else if inside && said && !running}See the sum, then take the next card.{:else}<b>Teach it:</b> which side is the mark on?{/if}</p>
   <div class="go">
     {#if done && !running && said}
@@ -105,8 +116,8 @@
     {:else if inside && said}
       <button class="btn quiet" onclick={deal}>Next card</button>
     {:else}
-      <button class="btn side left" class:hint={!count} disabled={!!label} onclick={() => give('left')}><span aria-hidden="true">←</span> Left</button>
-      <button class="btn side right" class:hint={!count} disabled={!!label} onclick={() => give('right')}>Right <span aria-hidden="true">→</span></button>
+      <button class="btn side left" class:hint={!count} disabled={!!label} onclick={() => give('left')} aria-keyshortcuts="L">Left <kbd aria-hidden="true">L</kbd></button>
+      <button class="btn side right" class:hint={!count} disabled={!!label} onclick={() => give('right')} aria-keyshortcuts="R">Right <kbd aria-hidden="true">R</kbd></button>
     {/if}
     {#if count && !done && !running}<button class="btn plain" onclick={rest}>Do the rest</button>{/if}
   </div>
@@ -155,6 +166,8 @@
   .good { color: var(--ok); } .bad { color: var(--nope); }
   .go { display: flex; gap: 10px; flex-wrap: wrap; }
   .side { gap: 8px; min-width: 112px; justify-content: center; background: var(--sheet); color: var(--c); font-weight: 600; border: 2px solid var(--c); border-radius: 12px; box-shadow: 0 3px 0 var(--c); transition: transform .1s, box-shadow .1s; }
+  kbd { padding: 2px 6px; border: 1px solid currentColor; border-radius: 5px; font: 600 12px/1.2 var(--body); opacity: .75; }
+  @media (hover: none) { kbd { display: none; } }
   .side:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 12%, var(--sheet)); }
   .side:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
   .side:disabled { opacity: .4; cursor: default; }

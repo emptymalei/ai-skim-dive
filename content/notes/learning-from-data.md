@@ -10,7 +10,7 @@ There are two ways to get a computer to do something.
 
 | | Write the rule | Learn the rule |
 |---|---|---|
-| A person provides | The rule | Examples with the right answers |
+| A person provides | The rule | Examples with the right answers (labels) |
 | The machine | Follows it | Finds a rule that fits |
 | Works when | Someone can explain it | There are enough good examples |
 | When it goes wrong | You fix the rule | You look at the examples |
@@ -28,7 +28,7 @@ But try to write down how to recognise a cat. Four legs? So has a table. Pointed
 3. Compare its answer with the right one.
 4. If it was wrong, change it a little, and go back to step 1.
 
-Do this enough times and the machine usually answers well, also for examples it has never seen. This is what people mean by "data-driven" and by "machine learning". Try it here:
+Do this enough times and the machine usually answers well, also for examples it has never seen. This is what people mean by "data-driven" and by "machine learning". Try it here. You give the labels:
 
 ::: perceptron-cards
 :::

@@ -1,8 +1,8 @@
 1958
 
-# Don't write the rule. Let the machine find it.
+# Don't program the rule. Let the machine learn it from data.
 
-Some rules are too hard to write, like how to recognise a face. Let it [[learning-from-data|learn from examples]].
+A person labels the examples. The machine finds the rule by itself. This is [[learning-from-data|learning from data]].
 
 ::: perceptron-cards
 :::
@@ -11,9 +11,20 @@ Some rules are too hard to write, like how to recognise a face. Let it [[learnin
 
 # The idea behind the experiment
 
-Normally a person writes the rules and the computer follows them. This experiment left the rule out. The machine saw an example, answered, and heard whether it was right. After each mistake it changed itself a little.
+| | Programming | Learning from data |
+|---|---|---|
+| A person | Writes the rule | Labels examples |
+| The machine | Follows the rule | Finds a rule that fits the labels |
+
+Normally a programmer writes the rule by hand: "if the mark is in the left half, say left". This experiment left the rule out. The machine saw an example, answered, and its answer was compared with the right one, the label. After each mistake it changed itself a little.
+
+This matters because some rules are too hard to write, like how to recognise a face. Putting the right name on a photo of a face is easy.
 
 With enough examples, the rule ends up inside the machine, although nobody wrote it. This is the old idea of this chapter's title, and today's AI still runs on it. There is more about it in [[learning-from-data|learning from data]].
+
+## Does a person always label the examples?
+
+No. Learning from labelled examples is called supervised learning, and it is what you do on this slide. A chatbot first learns from ordinary text, where the next word is already there to check each guess against, so nobody has to label it. Both are learning from data: nobody programs the rule.
 
 ## Why left and right?
 
@@ -23,12 +34,18 @@ The computer weighed five tons and filled a room. The cards were punch cards, th
 
 ## Look inside while it learns
 
-The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. It keeps one number for every place on the card. It adds up the numbers under the mark, and the sum decides: "left" or "right". When it is wrong, those numbers move one step towards the correct answer. That is all it ever does.
+The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Inside, it is only a set of numbers: one for every place on the card.
+
+1. The mark covers four numbers. The machine adds them up.
+2. If the sum is above zero, it says "right". Otherwise it says "left".
+3. If that is not your label, those four numbers change by 3: up if you said "right", down if you said "left".
+
+That is all it ever does. Label some cards and watch its numbers:
 
 ::: perceptron-cards inside
 :::
 
-The numbers start in a random mix. As it learns, the big grey squares gather on the left and the big blue ones on the right. That pattern is the rule it found.
+At the start the numbers are random. At the end, every mark on the right covers four numbers that add up to more than zero, and no mark on the left does. Those 24 numbers are the rule it found. You gave it labels, and nobody typed the numbers in.
 
 ## What the newspapers heard
 

@@ -84,6 +84,10 @@ a{color:inherit}
 .face h1,.face h2{font:560 clamp(39px,6.6vw,96px)/1.03 var(--head);letter-spacing:-.045em;margin:0;max-width:13em;text-wrap:balance}
 .face.two h1,.face.two h2{font-size:clamp(33px,5vw,72px)}
 .face .lead{font-size:clamp(18.5px,2vw,26px);line-height:1.45;letter-spacing:-.014em;color:var(--muted);margin:clamp(18px,2.8vh,32px) 0 0;max-width:27em;text-wrap:pretty}
+.face .say-it ul{list-style:none;margin:clamp(24px,4vh,44px) 0 0;padding:0;max-width:44rem;border-top:1px solid var(--rule,var(--line))}
+.face .say-it li{display:grid;grid-template-columns:minmax(11em,2fr) 3fr;gap:2px 1.2em;align-items:baseline;margin:0;padding:clamp(10px,1.5vh,16px) 0;border-bottom:1px solid var(--rule,var(--line));font-size:clamp(17px,1.6vw,22px);line-height:1.35;letter-spacing:-.012em;color:var(--muted)}
+.face .say-it li a{justify-self:start;font-weight:500;text-decoration:none}
+@media (max-width:560px){.face .say-it li{grid-template-columns:1fr}}
 .face .lead a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 .face :is(strong,b){color:var(--face-ink);font-weight:600}
 .face em{font-style:italic}
@@ -492,7 +496,7 @@ html.diving .tb{visibility:hidden}
 
 /* ---------- the rhythm of a keynote: most slides are white, a few change the room ---------- */
 /* the opening and the closing slide are a field of the colour; a slide of big numbers goes dark (Deck.astro sets the classes) */
-.col.tone-brand .face{background:var(--brand);--face-ink:#fff;--muted:rgba(255,255,255,.8);--accent:#fff;--accent-2:rgba(255,255,255,.6);--on-accent:var(--brand);--tint:rgba(255,255,255,.14);color:#fff}
+.col.tone-brand .face{--rule:rgba(255,255,255,.28);background:var(--brand);--face-ink:#fff;--muted:rgba(255,255,255,.8);--accent:#fff;--accent-2:rgba(255,255,255,.6);--on-accent:var(--brand);--tint:rgba(255,255,255,.14);color:#fff}
 .col.tone-dark .face{background:var(--tone-dark);--face-ink:#fff;--muted:#a3a3a3;--accent:color-mix(in srgb,var(--brand) 58%,#fff);--accent-2:#fff;color:#fff}
 .col.tone-brand .face :is(h1,h2){font-size:clamp(44px,7.6vw,112px);letter-spacing:-.05em}
 .col.tone-brand .face .kick{color:rgba(255,255,255,.8)}

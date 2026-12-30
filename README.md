@@ -78,6 +78,7 @@ The long version, in ordinary markdown, with [[#results]] linking to another sli
 | short line above `#` | the small label above the headline |
 | `# ...` | the message. Keep it to 14 words or fewer |
 | text under the headline | the lead. One or two sentences |
+| a list under the headline | ruled rows. Start a row with a `[[note]]` link and the words after it line up in a second column |
 | `???` | start of the details. Inside, `#` is the title and `##` a subheading |
 | `![alt](../../media/x.png)` above the details | picture beside the headline |
 | `::: name ... :::` | an interactive piece (see below) |
@@ -138,7 +139,7 @@ Pieces that ship with the site, each documented at the top of its file:
 - `::: optimizer-race`: an animation drawn by code: gradient descent and Adam walking down a loss surface, with play, pause and scrubbing.
 - `::: optimizer-lab`: an interactive widget: change Adam's α, β₁, β₂ and the valley's shape, tap to move the start.
 - `::: hans`: the counting horse.
-- `::: perceptron-cards`: a small machine that the reader trains to tell left from right. Add `inside` to show its numbers.
+- `::: perceptron-cards`: the reader labels cards, and a small machine learns left from right from the labels. Add `inside` to show its numbers.
 - `::: neuron`: one artificial neuron with weights to adjust.
 - `::: network-picture`: a drawing of a small neural network.
 - `::: excerpt title="..." by="..."`: a passage from an original document, with ==highlighted== words.

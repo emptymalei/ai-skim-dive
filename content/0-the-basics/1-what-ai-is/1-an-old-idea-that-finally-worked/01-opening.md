@@ -1,6 +1,11 @@
 # An old idea that finally worked
 
-The short history of AI. Four ideas carry it: [[learning-from-data|learning from data]], the [[artificial-neuron|artificial neuron]], the [[neural-network|neural network]] and [[scale|scale]].
+The short history of AI, carried by four ideas.
+
+- [[learning-from-data|Learning from data]] Give examples, not rules
+- [[artificial-neuron|Artificial neuron]] One small yes-or-no decision
+- [[neural-network|Neural network]] Many neurons, in layers
+- [[scale|Scale]] The same method, much bigger
 
 ???
 

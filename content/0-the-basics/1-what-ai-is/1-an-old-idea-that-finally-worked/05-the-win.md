@@ -2,7 +2,7 @@
 
 # Then the old idea won, and it wasn't close.
 
-The contest was to name what is in a photo.
+A [[neural-network|neural network]] entered a contest to name what is in a photo.
 
 ::: stat
 - **26%** mistakes by the runner-up

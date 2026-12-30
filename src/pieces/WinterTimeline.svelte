@@ -12,7 +12,7 @@
     { y: 1980, when: '1980', what: 'Boom in written rules' },
     { y: 1987, when: '1987', what: 'Second winter: the rules break too easily', cold: true },
     { y: 2000, when: '2000s', what: 'Learning from data spreads quietly' },
-    { y: 2012, when: '2012', what: 'The old idea wins' },
+    { y: 2012, when: '2012', what: 'A neural network wins a photo contest: 16% mistakes, the runner-up 26%' },
   ];
 </script>
 
@@ -26,12 +26,12 @@
 </div>
 
 <style>
-  .tl { position: relative; height: clamp(300px, 46vh, 440px); max-width: 520px; margin-bottom: 26px; }
+  .tl { position: relative; height: clamp(300px, 46vh, 440px); max-width: 520px; margin-bottom: 44px; }
   .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; border-radius: 5px; background: var(--accent); overflow: hidden; }
   .bar i { position: absolute; left: 0; width: 100%; background: var(--line); border-block: 2px solid var(--face); }
   ol { list-style: none; margin: 0; padding: 0; height: 100%; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.3; }
   li { position: absolute; left: 26px; right: 0; display: grid; grid-template-columns: 4em 1fr; margin: 0; color: var(--face-ink); }
   b { font-weight: 600; font-variant-numeric: tabular-nums; }
   .cold, .cold b { color: var(--muted); }
-  @media (max-width: 760px) { .tl { height: 270px; } }
+  @media (max-width: 760px) { .tl { height: 238px; margin-bottom: 62px; } }
 </style>

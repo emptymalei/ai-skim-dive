@@ -1,8 +1,8 @@
-2012
+2012: the ImageNet contest
 
-# Then the old idea won, and it wasn't close.
+# A neural network beat every other method at naming photos.
 
-A yearly contest: name what is in a photo. In 2012 a [[neural-network|neural network]] cut the mistakes from 26% to 16%.
+Programs had five guesses to name what is in a photo. The best one of 2011 was wrong 26% of the time. The [[neural-network|neural network]] of 2012: 16%.
 
 ::: contest-errors
 :::

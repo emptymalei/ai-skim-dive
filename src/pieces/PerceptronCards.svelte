@@ -60,7 +60,6 @@
 {#snippet chip(side)}<b class="chip {side}">{cap(side)}</b>{/snippet}
 
 <div class="pc" class:inside bind:this={box}>
-  <p class="ask">Which side is the mark on?</p>
   <div class="stage">
     {#if !inside}
       <div>
@@ -78,24 +77,26 @@
           {#each CARDS as c, i}<span class="cell {guess(w, c)}" class:look={label && i === place}></span>{/each}
         {/if}
       </div>
-      <p class="cap">{inside ? "The machine's numbers" : "The machine's answers"}</p>
+      <p class="cap legend">{inside ? "The machine's numbers:" : 'The machine says:'} <span class="keys"><span class="key left">{inside ? 'pulls left' : 'left'}</span><span class="key right">{inside ? 'pulls right' : 'right'}</span></span></p>
     </div>
   </div>
 
   <p class="say" aria-live={running ? 'off' : 'polite'}>
     {#if done && !running && said}
-      <b>It found the rule</b> after {count} {count === 1 ? 'label' : 'labels'}. Nobody programmed it.
+      <b>It found the rule</b> after {count} {count === 1 ? 'label' : 'labels'}.
     {:else if said}
       {#if inside}<span class="sum">{sum}</span>{/if}
       It guessed {@render chip(said)}
       {#if correct}<b class="good">✓</b> Nothing to change.{:else}<b class="bad">✗</b> {inside ? `So these four go ${label === 'right' ? 'up' : 'down'} by ${STEP}.` : 'So it changes.'}{/if}
     {:else if count}
-      {label ? 'It looks at the same place…' : 'Label the next card.'}
+      {label ? 'It looks at the same place…' : 'Next card.'}
     {:else}
-      It starts with random answers. Teach it.
+      It starts with random answers.
     {/if}
   </p>
 
+  <div class="teach">
+  <p class="ask">{#if done && !running && said}You gave it labels, never the rule.{:else if inside && said && !running}See the sum, then take the next card.{:else}<b>Teach it:</b> which side is the mark on?{/if}</p>
   <div class="go">
     {#if done && !running && said}
       <button class="btn quiet" onclick={fresh}>Start over</button>
@@ -104,10 +105,11 @@
     {:else if inside && said}
       <button class="btn quiet" onclick={deal}>Next card</button>
     {:else}
-      <button class="btn side left" class:hint={!count} disabled={!!label} onclick={() => give('left')}>Left</button>
-      <button class="btn side right" class:hint={!count} disabled={!!label} onclick={() => give('right')}>Right</button>
+      <button class="btn side left" class:hint={!count} disabled={!!label} onclick={() => give('left')}><span aria-hidden="true">←</span> Left</button>
+      <button class="btn side right" class:hint={!count} disabled={!!label} onclick={() => give('right')}>Right <span aria-hidden="true">→</span></button>
     {/if}
-    {#if count && !done && !running}<button class="btn quiet" onclick={rest}>Do the rest</button>{/if}
+    {#if count && !done && !running}<button class="btn plain" onclick={rest}>Do the rest</button>{/if}
+  </div>
   </div>
 </div>
 
@@ -115,7 +117,10 @@
   .pc { max-width: 560px; }
   .left { --c: var(--left); } .right { --c: var(--right); }
   :global(.detail) .pc { margin: 8px 0 28px; }
-  .ask { margin: 0 0 12px; font-size: clamp(17px, 1.6vw, 21px); font-weight: 600; color: inherit; }
+  /* the only place to press: a panel with raised, outlined buttons, so they don't look like the solid blocks above */
+  .teach { padding: 14px 16px 16px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+  .ask { margin: 0 0 10px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.35; color: var(--ink-2); }
+  .ask b { font-weight: 600; color: var(--ink); }
   .stage { display: grid; grid-template-columns: 1fr 28px 1fr; gap: 8px; }
   .inside .stage { grid-template-columns: 1fr; }
   .card { position: relative; aspect-ratio: 1.5; border-radius: 10px; background: var(--sheet); overflow: hidden; box-shadow: inset 0 0 0 1px var(--accent-2); }
@@ -133,29 +138,36 @@
   .num.marked { color: var(--sheet); }
   .num.pop { animation: pop .6s ease; }
   .cap { margin: 8px 0 0; font-size: 14px; line-height: 1.3; color: var(--muted); }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 12px; }
+  .keys { display: inline-flex; gap: 12px; }
+  .key { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-2); }
+  .key::before { content: ""; width: 12px; height: 12px; border-radius: 3px; background: var(--c); }
   .wire { height: 28px; align-self: center; margin-bottom: 26px; color: var(--accent-2); }
   .wire svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; transition: color .2s; }
   .wire.on { color: var(--c); }
   .wire.on svg { animation: send .45s ease; }
   .fresh { animation: deal .35s ease both; }
   .hit { animation: shake .4s ease; }
-  .say { min-height: 2.9em; margin: 14px 0 10px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.45; color: var(--ink-2); }
+  .say { min-height: 1.45em; margin: 12px 0 12px; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.45; color: var(--ink-2); }
   .say b { font-weight: 600; }
   .say .sum { display: block; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
   .chip { display: inline-block; padding: 0 .55em; border-radius: 99px; background: var(--c); color: var(--sheet); }
   .good { color: var(--ok); } .bad { color: var(--nope); }
   .go { display: flex; gap: 10px; flex-wrap: wrap; }
-  .side { background: var(--c); color: var(--sheet); min-width: 92px; justify-content: center; }
+  .side { gap: 8px; min-width: 112px; justify-content: center; background: var(--sheet); color: var(--c); font-weight: 600; border: 2px solid var(--c); border-radius: 12px; box-shadow: 0 3px 0 var(--c); transition: transform .1s, box-shadow .1s; }
+  .side:hover:not(:disabled) { background: color-mix(in srgb, var(--c) 12%, var(--sheet)); }
+  .side:active:not(:disabled) { transform: translateY(3px); box-shadow: none; }
   .side:disabled { opacity: .4; cursor: default; }
-  .hint { animation: hint 1.8s ease-in-out 3; }
+  .hint { animation: hint 1.8s ease-in-out infinite; }
   .hint.right { animation-delay: .9s; }
-  .quiet { background: none; color: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
+  .plain { background: none; color: var(--accent); padding-inline: 10px; }
+  .quiet { background: var(--sheet); color: var(--accent); box-shadow: inset 0 0 0 1px var(--line); }
   @keyframes deal { from { opacity: 0; transform: translateY(-14px) rotate(-2deg); } }
   @keyframes send { from { transform: translateX(-14px); opacity: .2; } }
   @keyframes look { from { transform: scale(1.5); } }
   @keyframes shake { 25% { transform: translateX(-5px); } 50% { transform: translateX(5px); } 75% { transform: translateX(-3px); } }
   @keyframes pop { 40% { transform: scale(1.5); } }
-  @keyframes hint { 40% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--c) 28%, transparent); } }
-  @media (max-width: 760px) { .stage { grid-template-columns: 1fr 20px 1fr; gap: 6px; } .ask { margin-bottom: 8px; } .cap { font-size: 13px; margin-top: 6px; } .say { margin: 8px 0; font-size: 16px; } .go { gap: 8px; } .btn { padding-inline: 15px; } .side { min-width: 80px; } }
+  @keyframes hint { 0%, 100% { box-shadow: 0 3px 0 var(--c); } 40% { box-shadow: 0 3px 0 var(--c), 0 0 0 7px color-mix(in srgb, var(--c) 28%, transparent); } }
+  @media (max-width: 760px) { .stage { grid-template-columns: 1fr 20px 1fr; gap: 6px; } .cap { font-size: 13px; margin-top: 6px; } .say { margin: 8px 0; font-size: 16px; } .teach { padding: 10px 10px 13px; } .ask { margin-bottom: 8px; font-size: 15px; } .go { gap: 6px; } .btn { padding-inline: 12px; } .side { min-width: 80px; padding-inline: 8px; gap: 6px; } .plain { padding-inline: 4px; font-size: 15px; } }
   @media (prefers-reduced-motion: reduce) { .pc :is(*, ::before) { animation: none; transition: none; } }
 </style>

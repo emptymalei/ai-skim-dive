@@ -1,6 +1,6 @@
 Today
 
-# The chatbot on your phone runs on four old ideas.
+# ChatGPT and Claude run on four old ideas.
 
 AI is more than 70 years old. This is where each idea came in.
 
@@ -17,7 +17,7 @@ When ChatGPT appeared in November 2022, it looked as if AI had arrived overnight
 
 Two things are worth keeping from this story:
 
-- **It learns from examples.** Nobody writes the rules down. That was true of the cards in 1958, and it is true of a chatbot now.
+- **It learns from examples.** Nobody writes the rules down. That was true of the cards in 1958, and it is true of ChatGPT and Claude now.
 - **Big promises are part of the history.** AI has been oversold before, and it has also surprised the people who gave up on it. Judge it by what it does in front of you.
 
 ::: later

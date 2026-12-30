@@ -2,7 +2,7 @@ Today
 
 # The chatbot on your phone runs on four old ideas.
 
-AI is 70 years old. This is where each idea came in.
+AI is more than 70 years old. This is where each idea came in.
 
 - [[learning-from-data|Learning from data]] 1958: labeled cards. Today: mostly text
 - [[artificial-neuron|Artificial neuron]] 1943 on paper, 1958 learning

@@ -6,7 +6,7 @@ short: Neural network
 
 # The neural network: simple parts, connected
 
-One [[artificial-neuron|artificial neuron]] makes one simple decision. A neural network connects many of them in layers, so that the answers of one layer become the inputs of the next.
+One [[artificial-neuron|artificial neuron]] does one small sum. A neural network connects many of them in layers, so that the answers of one layer become the inputs of the next.
 
 ::: network-picture
 :::

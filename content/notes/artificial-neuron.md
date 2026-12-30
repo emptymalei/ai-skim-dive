@@ -1,19 +1,25 @@
 ---
 kind: Core idea
-summary: A small decision-maker. It weighs what comes in, adds it up, and answers yes or no.
+summary: It weighs what comes in, adds it up, and passes on a number. The first ones could only say yes or no.
 short: Artificial neuron
 ---
 
-# The artificial neuron: a tiny decision-maker
+# The artificial neuron: a small weighted sum
 
-An artificial neuron does three things. It takes some inputs, counts each one as more or less important, and adds them up. If the total is high enough, it answers yes.
+An artificial neuron is a small calculation. It takes some inputs, counts each one as more or less important, and adds them up. Then it turns the total into its answer.
 
-You make decisions like this too. Tick what is true today, and move the sliders to change how much each thing counts:
+In the first artificial neurons, the answer was only yes or no: yes if the total was high enough. That is the easiest kind to try, because you make decisions like this too. Tick what is true today, and move the sliders to change how much each thing counts:
 
 ::: neuron
 :::
 
 How much an input counts is called its **weight**. A positive weight pushes towards yes, a negative one towards no.
+
+## From yes or no to a number
+
+Neurons in today's networks pass on a number instead. A common kind works like this: if the total is below zero it passes on 0, otherwise it passes on the total itself. So it can say "a little" or "a lot", where the old kind could only say "yes".
+
+That also makes learning easier. When a weight changes slightly, the answer changes slightly too, so the machine can tell whether it is getting closer. A plain yes or no often doesn't change at all.
 
 ## Learning means changing the weights
 
@@ -27,15 +33,15 @@ The likeness ends there. An artificial neuron is a short sum, and a real brain c
 
 ## In symbols
 
-With inputs $x_1, x_2, \dots$ and weights $w_1, w_2, \dots$, the neuron says yes when
+With inputs $x_1, x_2, \dots$ and weights $w_1, w_2, \dots$, the total is
 
 $$
-w_1 x_1 + w_2 x_2 + \dots + b > 0
+z = w_1 x_1 + w_2 x_2 + \dots + b
 $$
 
-where $b$ sets how easily it says yes. Modern neurons answer with a number instead of a plain yes or no.
+where $b$ shifts the total up or down. The early neuron says yes when $z > 0$. The common modern kind, called ReLU, passes on $\max(0, z)$.
 
-One neuron can only make simple decisions. The power comes from connecting many of them: a [[neural-network|neural network]].
+One neuron can't do much. The power comes from connecting many of them: a [[neural-network|neural network]].
 
 ## Source
 

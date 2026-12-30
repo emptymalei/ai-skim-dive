@@ -1,6 +1,6 @@
 # An old idea that finally worked
 
-The short history of AI. Three ideas carry it: [[learning-from-data|learning from data]], the [[artificial-neuron|artificial neuron]] and the [[neural-network|neural network]].
+The short history of AI. Four ideas carry it: [[learning-from-data|learning from data]], the [[artificial-neuron|artificial neuron]], the [[neural-network|neural network]] and [[scale|scale]].
 
 ???
 

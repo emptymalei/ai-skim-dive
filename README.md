@@ -141,6 +141,7 @@ Pieces that ship with the site, each documented at the top of its file:
 - `::: perceptron-cards`: a small machine that the reader trains to tell left from right. Add `inside` to show its numbers.
 - `::: neuron`: one artificial neuron with weights to adjust.
 - `::: network-picture`: a drawing of a small neural network.
+- `::: examples-to-scale`: 50 cards next to 1.2 million photos, one dot for every 50.
 
 `scripts/render-adam-video.py` shows how the sample video was made. The worked example using all three is Typesetting, part 2: `content/9-typesetting/2-animation-and-widgets/`.
 

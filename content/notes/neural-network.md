@@ -29,7 +29,7 @@ Nobody assigns these roles. They appear during training, when all the weights ar
 | AlexNet, 2012: naming what is in a photo | 60 million |
 | GPT-3, 2020: writing text | 175 billion |
 
-The parts hardly changed. Their number did, and so did the amount of data they [[learning-from-data|learned from]].
+The parts hardly changed. Their number did, and so did the amount of data they [[learning-from-data|learned from]]. This is called [[scale|scale]].
 
 ## Going further
 

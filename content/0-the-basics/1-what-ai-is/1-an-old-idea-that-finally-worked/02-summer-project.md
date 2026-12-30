@@ -22,6 +22,10 @@ The highlighted sentence is the heart of it: if people can describe how thinking
 
 The authors also saw one obstacle early. The computers of the day, they wrote, might be too slow and have too little memory. Keep that in mind for [[#what-changed]].
 
+::: later
+- Learned, not programmed
+:::
+
 ## Source
 
 - [The 1955 proposal](https://fermatslibrary.com/p/692449a5)

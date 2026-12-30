@@ -25,6 +25,23 @@ That also makes learning easier. When a weight changes slightly, the answer chan
 
 If you got wet, you would trust the forecast more next time. A neuron learns the same way: after a wrong answer, its weights move a little. The inputs stay the same, and so does the adding up. Everything a neuron has learned is in its weights.
 
+## Watch the weights change
+
+Here is one neuron learning, with its weights in view. It sees cards with a black mark, and you label each one "left" or "right". Nobody gives it the rule.
+
+It has 24 weights, spread over the card. The mark covers four of them.
+
+1. It adds up the four numbers under the mark.
+2. If the sum is above zero, it says "right". Otherwise it says "left".
+3. If that is not your label, those four numbers change by 3: up if you said "right", down if you said "left".
+
+That is all it ever does. Weights below zero, which pull toward "left", are orange. Weights above zero, which pull toward "right", are blue:
+
+::: perceptron-cards inside
+:::
+
+At the start the numbers are random. At the end, every mark on the right covers four numbers that add up to more than zero, and no mark on the left does. Those 24 numbers are the rule it found. You gave it labels, and nobody typed the numbers in.
+
 ## What it has to do with the brain
 
 The idea came from the brain. A brain cell receives signals from other cells and fires when they are strong enough. In 1943 Warren McCulloch and Walter Pitts described this as simple logic. In 1958 Frank Rosenblatt showed one that could learn its own weights.

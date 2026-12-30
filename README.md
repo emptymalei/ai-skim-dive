@@ -144,6 +144,8 @@ Pieces that ship with the site, each documented at the top of its file:
 - `::: network-picture`: a drawing of a small neural network.
 - `::: excerpt title="..." by="..."`: a passage from an original document, with ==highlighted== words.
 - `::: winter-timeline`, `::: contest-errors`: the AI winters, and the ImageNet results by year.
+- `::: later`: names curriculum chapters that go further, one per line. It shows as one quiet line at the end of a slide's details, with a link to the curriculum. The build warns when a name isn't in `content/curriculum.md`.
+- `::: next-word`: the reader guesses the next word of a sentence, the way a language model is trained. Keys `1` to `3` pick, `N` goes on.
 - `::: examples-to-scale`: 50 cards next to 1.2 million photos, one dot for every 50.
 
 `scripts/render-adam-video.py` shows how the sample video was made. The worked example using all three is Typesetting, part 2: `content/9-typesetting/2-animation-and-widgets/`.

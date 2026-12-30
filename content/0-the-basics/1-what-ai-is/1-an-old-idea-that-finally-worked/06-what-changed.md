@@ -23,6 +23,11 @@ The core was: show examples, adjust the numbers, repeat. The methods also got be
 
 If you want to see how the adjusting works, open [[gradient-descent]].
 
+::: later
+- The data decides
+- Scaling laws
+:::
+
 ## Sources
 
 - [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf)

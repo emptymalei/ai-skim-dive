@@ -501,6 +501,10 @@ html.diving .tb{visibility:hidden}
 .col.tone-brand .face{--rule:rgba(255,255,255,.28);background:var(--brand);--face-ink:#fff;--muted:rgba(255,255,255,.8);--accent:#fff;--accent-2:rgba(255,255,255,.6);--on-accent:var(--brand);--tint:rgba(255,255,255,.14);color:#fff}
 .col.tone-dark .face{background:var(--tone-dark);--face-ink:#fff;--muted:#a3a3a3;--accent:color-mix(in srgb,var(--brand) 58%,#fff);--accent-2:#fff;color:#fff}
 .col.tone-brand .face :is(h1,h2){font-size:clamp(44px,7.6vw,112px);letter-spacing:-.05em}
+/* ::: later */
+:is(.detail,.prose) .later{margin-top:36px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.later b{font-weight:500}
+.later a{color:var(--accent);text-underline-offset:3px;white-space:nowrap}
 /* a list needs the room: smaller headline */
 .col.tone-brand .face:has(.say-it ul) :is(h1,h2){font-size:clamp(38px,5.6vw,88px);max-width:none}
 .col.tone-brand .face .kick{color:rgba(255,255,255,.8)}

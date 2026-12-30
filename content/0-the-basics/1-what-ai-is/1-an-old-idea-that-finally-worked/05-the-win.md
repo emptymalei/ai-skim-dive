@@ -27,6 +27,10 @@ Each program could make five guesses per photo. A mistake means that the right a
 
 These are the results with only the contest's own photos for training. With extra photos, AlexNet reached 15.3%, which is the number you will often see. The second-best team that year was at 26.2%.
 
+::: later
+- The year depth won
+:::
+
 ## Sources
 
 - [The organizers' report on the contest](https://arxiv.org/abs/1409.0575)

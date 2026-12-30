@@ -5,6 +5,7 @@ import path from 'node:path';
 import { Marked } from 'marked';
 import katex from 'katex';
 import { pieceName } from './integration.mjs';
+import { loadCurriculum } from './curriculum.mjs';
 
 const ROOT = process.cwd();
 const CONTENT = path.join(ROOT, 'content');
@@ -257,9 +258,18 @@ const BUILTIN = {
     if (!opts.some(o => o.ok)) warn(where, 'quiz has no option marked right with [x]');
     return `<div class="quiz">${prompt.join('').trim() ? `<div class="q">${renderBlock(prompt.join('\n'))}</div>` : ''}<div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}" data-ok="${o.ok ? 1 : 0}" aria-pressed="false">${renderInline(o.text)}</button>`).join('')}</div>${opts.map((o, i) => `<div class="fb" data-fb="${i}" hidden>${renderBlock(o.fb.join('\n'))}</div>`).join('')}</div>`;
   },
+  // ::: later  names chapters of the curriculum that go further, one per line. They become one quiet line that links to the curriculum page
+  later(inner, attrs, where) {
+    const plan = loadCurriculum({ series: [] });
+    const titles = new Set((plan?.series || []).flatMap(s => s.parts.flatMap(p => p.chapters.map(c => c.title))));
+    const names = inner.split(/\r?\n/).map(l => l.replace(/^\s*[-*]\s+/, '').trim()).filter(Boolean);
+    for (const n of names) if (!titles.has(n)) warn(where, `"::: later" names "${n}", which is not a chapter in content/curriculum.md`);
+    const list = names.map(n => `<b>${renderInline(n)}</b>`).join(', ').replace(/, (?=<b>[^,]*$)/, ' and ');
+    return `<p class="later">More on this in later chapters: ${list}. <a href="../../curriculum/index.html">See the plan</a></p>`;
+  },
   note(inner) { return `<aside class="note">${renderBlock(inner)}</aside>`; },
 };
-const INLINE_BUILTINS = new Set(['stat', 'quiz', 'note']);
+const INLINE_BUILTINS = new Set(['stat', 'quiz', 'note', 'later']);
 
 function extractDirectives(mdText, where) {
   const out = []; const blocks = []; const lines = mdText.split(/\r?\n/);
@@ -382,7 +392,7 @@ function renderSlide(slide, ch, index) {
   // check the face: one short message per slide
   if (!headline && !d.parts.length) warn(where, `slide "${slide.id}" has no "# headline"`);
   if (headline && words(headline) > 14) warn(where, `headline is ${words(headline)} words. A slide carries one short message (aim for 14 or fewer)`);
-  const leadWords = words(text.join(' ').replace(/<!--cmp:\d+-->/g, ''));
+  const leadWords = words(text.filter(l => !/^\s*[-*]\s/.test(l)).join(' ').replace(/<!--cmp:\d+-->/g, ''));
   if (leadWords > 45) warn(where, `${leadWords} words under the headline. Move the long version below ??? into the details`);
 
   // details: everything below ???

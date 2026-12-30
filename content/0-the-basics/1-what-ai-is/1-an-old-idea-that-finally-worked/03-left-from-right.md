@@ -34,22 +34,16 @@ The computer weighed five tons and filled a room. The cards were punch cards, th
 
 ## Look inside while it learns
 
-The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Inside, it is only a set of numbers: 24 of them, spread over the card. The mark can sit in 12 places. The slide draws those side by side; here you see them as they are, overlapping.
-
-1. The mark covers four numbers. The machine adds them up.
-2. If the sum is above zero, it says "right". Otherwise it says "left".
-3. If that is not your label, those four numbers change by 3: up if you said "right", down if you said "left".
-
-That is all it ever does. Label some cards and watch its numbers. The ones below zero, which pull toward "left", are orange. The ones above zero, which pull toward "right", are blue:
-
-::: perceptron-cards inside
-:::
-
-At the start the numbers are random. At the end, every mark on the right covers four numbers that add up to more than zero, and no mark on the left does. Those 24 numbers are the rule it found. You gave it labels, and nobody typed the numbers in.
+The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Inside, it is only 24 numbers. On the page about [[artificial-neuron|the artificial neuron]] you can watch them change while you label.
 
 ## What the newspapers heard
 
 The New York Times reported that the US Navy, which paid for the work, expected a machine that would "walk, talk, see, write, reproduce itself and be conscious of its existence". It had just learned left from right.
+
+::: later
+- Practice and the exam
+- Rolling downhill
+:::
 
 ## Sources
 

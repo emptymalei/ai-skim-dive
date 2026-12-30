@@ -17,7 +17,7 @@ A machine that [[learning-from-data|learns from data]] can improve without a new
 - **The network:** more neurons, more layers and more structure. Structure means that the network has different kinds of parts, each with its own job. In a chatbot, for example, one kind of part works out which earlier words matter for the next one. All of this adds weights, so there is more room to store what it learned.
 - **Computing power:** more examples and more weights mean far more arithmetic.
 
-They have to grow together. A big network with few examples memorises them, and a small network can't make use of millions.
+They have to grow together. A big network with few examples memorizes them, and a small network can't make use of millions.
 
 | | Learned from | Layers | Weights |
 |---|---|---|---|

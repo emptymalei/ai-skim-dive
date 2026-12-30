@@ -19,7 +19,7 @@ There are two ways to get a computer to do something.
 
 Often you should. "Add 19% tax" is one line, and it is always right.
 
-But try to write down how to recognise a cat. Four legs? So has a table. Pointed ears? Some cats' ears are folded. Fur? Not every cat has it. You know a cat when you see one, and you still can't write the rule. Faces, speech and everyday language are the same.
+But try to write down how to recognize a cat. Four legs? So has a table. Pointed ears? Some cats' ears are folded. Fur? Not every cat has it. You know a cat when you see one, and you still can't write the rule. Faces, speech and everyday language are the same.
 
 ## How the learning works
 

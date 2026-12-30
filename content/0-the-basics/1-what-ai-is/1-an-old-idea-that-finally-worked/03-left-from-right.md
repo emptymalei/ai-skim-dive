@@ -18,13 +18,13 @@ A person labels the examples. The machine finds the rule by itself. This is [[le
 
 Normally a programmer writes the rule by hand: "if the mark is in the left half, say left". This experiment left the rule out. The machine saw an example, answered, and its answer was compared with the right one, the label. After each mistake it changed itself a little.
 
-This matters because some rules are too hard to write, like how to recognise a face. Putting the right name on a photo of a face is easy.
+This matters because some rules are too hard to write, like how to recognize a face. Putting the right name on a photo of a face is easy.
 
 With enough examples, the rule ends up inside the machine, although nobody wrote it. This is the old idea of this chapter's title, and today's AI still runs on it. There is more about it in [[learning-from-data|learning from data]].
 
 ## Does a person always label the examples?
 
-No. Learning from labelled examples is called supervised learning, and it is what you do on this slide. A chatbot first learns from ordinary text, where the next word is already there to check each guess against, so nobody has to label it. Both are learning from data: nobody programs the rule.
+No. Learning from labeled examples is called supervised learning, and it is what you do on this slide. A chatbot first learns from ordinary text, where the next word is already there to check each guess against, so nobody has to label it. Both are learning from data: nobody programs the rule.
 
 ## Why left and right?
 
@@ -40,7 +40,7 @@ The machine on the slide is a real perceptron, much smaller than Rosenblatt's, a
 2. If the sum is above zero, it says "right". Otherwise it says "left".
 3. If that is not your label, those four numbers change by 3: up if you said "right", down if you said "left".
 
-That is all it ever does. Label some cards and watch its numbers. The ones below zero, which pull towards "left", are orange. The ones above zero, which pull towards "right", are blue:
+That is all it ever does. Label some cards and watch its numbers. The ones below zero, which pull toward "left", are orange. The ones above zero, which pull toward "right", are blue:
 
 ::: perceptron-cards inside
 :::

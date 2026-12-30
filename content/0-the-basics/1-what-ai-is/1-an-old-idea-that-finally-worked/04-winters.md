@@ -11,7 +11,7 @@ People in the field called it the AI winter.
 
 # Two winters
 
-**The first, from about 1974.** The machines handled small, tidy problems and got stuck on real ones. A critical report to the British research council, published in 1973, and cuts by the US defence research agency took much of the funding away.
+**The first, from about 1974.** The machines handled small, tidy problems and got stuck on real ones. A critical report to the British research council, published in 1973, and cuts by the US defense research agency took much of the funding away.
 
 **The second, from about 1987.** Companies had bought "expert systems": programs filled with rules written down by human experts. They were expensive to maintain and broke in situations nobody had written a rule for.
 

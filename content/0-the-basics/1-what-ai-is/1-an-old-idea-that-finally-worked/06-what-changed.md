@@ -11,7 +11,7 @@ More neurons, layers and structure, more data, more computing power. That is [[s
 
 # Two missing ingredients
 
-**Data.** A machine that [[learning-from-data|learns from data]] needs a lot of it. The internet had filled up with pictures. The 2012 network learned from about 1.2 million photos that people had labelled by hand. Rosenblatt's machine had 50 tries.
+**Data.** A machine that [[learning-from-data|learns from data]] needs a lot of it. The internet had filled up with pictures. The 2012 network learned from about 1.2 million photos that people had labeled by hand. Rosenblatt's machine had 50 tries.
 
 **Computing power.** The network trained for five to six days on two graphics cards made for video games. They happened to be very good at the kind of arithmetic a neural network needs.
 
@@ -19,7 +19,7 @@ The authors wrote that their results could be improved "simply by waiting for fa
 
 ## Was it really the same idea?
 
-The core was: show examples, adjust the numbers, repeat. The methods also got better along the way, and those improvements mattered. But one of the authors, looking back, said that what the networks of the 1980s had needed was far more labelled data and far more computation.
+The core was: show examples, adjust the numbers, repeat. The methods also got better along the way, and those improvements mattered. But one of the authors, looking back, said that what the networks of the 1980s had needed was far more labeled data and far more computation.
 
 If you want to see how the adjusting works, open [[gradient-descent]].
 

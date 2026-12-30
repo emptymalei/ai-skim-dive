@@ -13,7 +13,7 @@ In the first artificial neurons, the answer was only yes or no: yes if the total
 ::: neuron
 :::
 
-How much an input counts is called its **weight**. A positive weight pushes towards yes, a negative one towards no.
+How much an input counts is called its **weight**. A positive weight pushes toward yes, a negative one toward no.
 
 ## From yes or no to a number
 

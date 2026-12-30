@@ -15,7 +15,7 @@ Each circle is a neuron. Each line is a weight, and the thick ones count for mor
 
 ## Why layers help
 
-Think of recognising a cat in a photo. The first layer only sees dots of colour, and finds edges. The next combines edges into shapes, such as an ear or an eye. A later one combines the shapes into "cat". No neuron knows what a cat is. The network as a whole does the job.
+Think of recognizing a cat in a photo. The first layer only sees dots of color, and finds edges. The next combines edges into shapes, such as an ear or an eye. A later one combines the shapes into "cat". No neuron knows what a cat is. The network as a whole does the job.
 
 Nobody assigns these roles. They appear during training, when all the weights are adjusted together. This is a simplified picture, and what the layers learn is often less tidy.
 

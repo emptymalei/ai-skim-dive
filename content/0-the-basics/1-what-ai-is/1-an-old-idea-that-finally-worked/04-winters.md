@@ -4,6 +4,9 @@
 
 People in the field called it the AI winter.
 
+::: winter-timeline
+:::
+
 ???
 
 # Two winters
@@ -14,9 +17,9 @@ People in the field called it the AI winter.
 
 For decades, many researchers bet on this other way: write down the rules and the logic, and let the machine reason with them. It is still useful, for example for planning a route or playing chess. It struggled with everything that nobody can put into rules.
 
-Learning from examples never disappeared. In 1986 a paper made [[backpropagation]] widely known, a way to train networks with several layers. The method was there. It still lacked something.
+Learning from examples never disappeared. In 1986 a paper made [[backpropagation|backpropagation]] widely known, a way to train networks with several layers. The method was there. It still lacked something.
 
-The dates are approximate, and historians draw the lines differently.
+The dates are approximate, and historians draw the lines differently. The timeline ends the second winter around 2000, although some date the recovery earlier.
 
 ## Sources
 

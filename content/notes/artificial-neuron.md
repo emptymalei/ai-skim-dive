@@ -39,4 +39,4 @@ One neuron can only make simple decisions. The power comes from connecting many 
 
 ## Source
 
-[McCulloch and Pitts, 1943](https://doi.org/10.1007/BF02478259).
+- [McCulloch and Pitts, 1943](https://doi.org/10.1007/BF02478259)

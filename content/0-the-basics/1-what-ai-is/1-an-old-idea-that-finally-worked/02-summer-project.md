@@ -4,7 +4,7 @@
 
 Ten people, two months, and one bet: describe intelligence precisely enough, and a machine can copy it.
 
-::: excerpt title="A proposal for the Dartmouth Summer Research Project on Artificial Intelligence" by="John McCarthy, Marvin Minsky, Nathaniel Rochester and Claude Shannon, August 1955"
+::: excerpt by="From the proposal by McCarthy, Minsky, Rochester and Shannon, August 1955"
 The study is to proceed on the basis of the conjecture that ==every aspect of learning or any other feature of intelligence can in principle be so precisely described that a machine can be made to simulate it.==
 :::
 
@@ -24,4 +24,4 @@ The authors also saw one obstacle early. The computers of the day, they wrote, m
 
 ## Source
 
-[The 1955 proposal](https://fermatslibrary.com/p/692449a5).
+- [The 1955 proposal](https://fermatslibrary.com/p/692449a5)

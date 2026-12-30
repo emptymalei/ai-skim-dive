@@ -171,6 +171,19 @@ Each slide's details end with a "Go deeper" card for every note it links to, and
 
 Formulas are LaTeX between dollar signs, typeset by [KaTeX](https://katex.org) when the site is built, so readers' browsers do no maths work. A formula has to start and end right against its dollar signs, so prices like $5 stay text; write `\$` for a literal dollar sign. A formula with a mistake stops the build with the file and the problem.
 
+## Sources
+
+End the details (or a note) with a `## Sources` heading and a list, one source per item, starting with the link:
+
+```markdown
+## Sources
+
+- [Clever Hans on Wikipedia](https://en.wikipedia.org/wiki/Clever_Hans). For the commission and Pfungst's figures.
+- [Pfungst's own book](https://gutenberg.org/files/33936/33936-h/33936-h.htm)
+```
+
+Each source gets its own row with the website's name beside the title. The words after the link, if any, go on a quieter line below.
+
 ## Links between atoms
 
 Each slide file is an atom. `[[chapter-folder#slide-file]]` (names without numbers) links to it and uses its headline as the link text. `[[slide-file]]` alone also works when only one slide has that name, as in Obsidian. Every linked slide gets a "Connected slides" list at the end of its details, so readers can go both ways. The build refuses links to slides that don't exist.

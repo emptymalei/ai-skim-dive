@@ -9,12 +9,12 @@
 
 <figure>
   <figcaption>How often the winner was wrong</figcaption>
+  <p><i></i>Other methods <i class="net"></i>Neural networks</p>
   <ol>
     {#each rows as r}
       <li><b>{Math.round(r.v)}%</b><i class:net={r.net} style:height={`calc((100% - 62px) * ${r.v / MAX})`}></i><span>{r.y}</span></li>
     {/each}
   </ol>
-  <p><i></i>Other methods <i class="net"></i>Neural networks</p>
 </figure>
 
 <style>
@@ -26,8 +26,9 @@
   li i { border-radius: 4px 4px 0 0; background: var(--accent-2); }
   li span { line-height: 29px; border-top: 1px solid var(--line); margin-right: calc(-1 * clamp(10px, 1.6vw, 22px)); padding-right: clamp(10px, 1.6vw, 22px); color: var(--muted); font-variant-numeric: tabular-nums; }
   li:last-child span { margin-right: 0; padding-right: 0; }
-  p { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; font-size: 14px; color: var(--muted); }
+  p { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; font-size: 14px; color: var(--muted); }
   p i { width: 12px; height: 12px; border-radius: 3px; background: var(--accent-2); }
   p i + i, p .net { margin-left: 12px; }
   figure .net { background: var(--accent); }
+  @media (max-width: 760px) { ol { height: 205px; } }
 </style>

@@ -7,10 +7,10 @@
   const at = y => `${(y - FROM) / span * 100}%`;
   const winters = [{ from: 1974, to: 1980 }, { from: 1987, to: 2000 }];
   const items = [
-    { y: 1956, when: '1956', what: 'Big plans, and money to try them' },
-    { y: 1974, when: '1974', what: 'First winter: stuck on real problems', cold: true },
-    { y: 1980, when: '1980', what: 'Boom: companies buy hand-written rules' },
-    { y: 1987, when: '1987', what: 'Second winter: the rules cost too much and break too easily', cold: true },
+    { y: 1956, when: '1956', what: 'Big plans, and money to try' },
+    { y: 1974, when: '1974', what: 'First winter: funding is cut', cold: true },
+    { y: 1980, when: '1980', what: 'Boom in written rules' },
+    { y: 1987, when: '1987', what: 'Second winter: the rules break too easily', cold: true },
     { y: 2000, when: '2000s', what: 'Learning from data spreads quietly' },
     { y: 2012, when: '2012', what: 'The old idea wins' },
   ];
@@ -30,7 +30,8 @@
   .bar { position: absolute; left: 0; top: 0; bottom: 0; width: 10px; border-radius: 5px; background: var(--accent); overflow: hidden; }
   .bar i { position: absolute; left: 0; width: 100%; background: var(--line); border-block: 2px solid var(--face); }
   ol { list-style: none; margin: 0; padding: 0; height: 100%; font-size: clamp(15px, 1.35vw, 19px); line-height: 1.3; }
-  li { position: absolute; left: 26px; right: 0; display: grid; grid-template-columns: 3.4em 1fr; margin: 0; color: var(--face-ink); }
+  li { position: absolute; left: 26px; right: 0; display: grid; grid-template-columns: 4em 1fr; margin: 0; color: var(--face-ink); }
   b { font-weight: 600; font-variant-numeric: tabular-nums; }
   .cold, .cold b { color: var(--muted); }
+  @media (max-width: 760px) { .tl { height: 270px; } }
 </style>

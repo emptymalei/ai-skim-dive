@@ -25,4 +25,5 @@ If you want to see how the adjusting works, open [[gradient-descent]].
 
 ## Sources
 
-[The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf). [The authors looking back, 2017](https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks).
+- [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf)
+- [The authors looking back, 2017](https://cacm.acm.org/research/imagenet-classification-with-deep-convolutional-neural-networks)

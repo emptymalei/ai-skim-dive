@@ -42,4 +42,7 @@ Scale alone did not make today's AI. Better methods mattered too, and some of th
 
 ## Sources
 
-[Scaling laws for neural language models, 2020](https://arxiv.org/abs/2001.08361). [Rich Sutton, The Bitter Lesson, 2019](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf). [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf). [The GPT-3 paper, 2020](https://arxiv.org/abs/2005.14165).
+- [Scaling laws for neural language models, 2020](https://arxiv.org/abs/2001.08361)
+- [Rich Sutton, The Bitter Lesson, 2019](https://www.cs.utexas.edu/~eunsol/courses/data/bitter_lesson.pdf)
+- [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf)
+- [The GPT-3 paper, 2020](https://arxiv.org/abs/2005.14165)

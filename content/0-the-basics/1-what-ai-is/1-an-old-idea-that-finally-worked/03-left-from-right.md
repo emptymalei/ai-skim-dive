@@ -36,4 +36,6 @@ The New York Times reported that the US Navy, which paid for the work, expected 
 
 ## Sources
 
-[Cornell University on Rosenblatt's perceptron](https://news.cornell.edu/node/313946). [The New York Times, 8 July 1958](https://aitopics.org/doc/news:C85C11EF), with [the longer quote here](https://technical.ly/software-development/ai-history-humanlike-machines-in-1958.md).
+- [Cornell University on Rosenblatt's perceptron](https://news.cornell.edu/node/313946)
+- [The New York Times, 8 July 1958](https://aitopics.org/doc/news:C85C11EF)
+- [The same New York Times story, quoted at more length](https://technical.ly/software-development/ai-history-humanlike-machines-in-1958.md)

@@ -23,4 +23,6 @@ The dates are approximate, and historians draw the lines differently. The timeli
 
 ## Sources
 
-[AI winter on Wikipedia](https://en.wikipedia.org/wiki/AI_winter). [Jon Agar's history of the 1973 Lighthill report](https://discovery.ucl.ac.uk/10105726/3/Agar_What%20is%20science%20for,%20the%20Lighthill%20report%20and%20the%20purpose%20of%20artificial%20intelligence%20research,%20revised%20for%20BJHS.pdf). [The 1986 paper](https://ui.adsabs.harvard.edu/abs/1986Natur.323..533R/abstract).
+- [AI winter on Wikipedia](https://en.wikipedia.org/wiki/AI_winter)
+- [Jon Agar's history of the 1973 Lighthill report](https://discovery.ucl.ac.uk/10105726/3/Agar_What%20is%20science%20for,%20the%20Lighthill%20report%20and%20the%20purpose%20of%20artificial%20intelligence%20research,%20revised%20for%20BJHS.pdf)
+- [The 1986 paper](https://ui.adsabs.harvard.edu/abs/1986Natur.323..533R/abstract). The one that made backpropagation widely known.

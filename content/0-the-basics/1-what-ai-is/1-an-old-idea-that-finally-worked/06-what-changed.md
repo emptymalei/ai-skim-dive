@@ -6,7 +6,7 @@ What had changed
 
 # Two missing ingredients
 
-**Data.** The internet had filled up with pictures. The 2012 network learned from about 1.2 million photos that people had labelled by hand. Rosenblatt's machine had 50 tries.
+**Data.** A machine that [[learning-from-data|learns from data]] needs a lot of it. The internet had filled up with pictures. The 2012 network learned from about 1.2 million photos that people had labelled by hand. Rosenblatt's machine had 50 tries.
 
 **Computing power.** The network trained for five to six days on two graphics cards made for video games. They happened to be very good at the kind of arithmetic a neural network needs.
 

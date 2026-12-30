@@ -1,6 +1,6 @@
 # An old idea that finally worked
 
-The short history of AI, in seven slides.
+The short history of AI. Three ideas carry it: [[learning-from-data|learning from data]], the [[artificial-neuron|artificial neuron]] and the [[neural-network|neural network]].
 
 ???
 

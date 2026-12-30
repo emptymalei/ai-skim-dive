@@ -19,6 +19,7 @@
 
 <style>
   figure { margin: 0; max-width: 600px; }
+  @media (max-width: 900px) { figure { max-width: min(600px, 52vh); } }
   p { margin: 0 0 6px; font-size: 16px; color: var(--muted); }
   p b { margin-right: 6px; color: inherit; font-weight: 600; }
   svg { display: block; width: 100%; height: auto; overflow: visible; }

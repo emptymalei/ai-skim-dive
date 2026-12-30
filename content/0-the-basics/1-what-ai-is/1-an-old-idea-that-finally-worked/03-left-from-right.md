@@ -34,13 +34,13 @@ The computer weighed five tons and filled a room. The cards were punch cards, th
 
 ## Look inside while it learns
 
-The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Inside, it is only a set of numbers: one for every place on the card.
+The machine on the slide is a real perceptron, much smaller than Rosenblatt's, and it learns in your browser. Inside, it is only a set of numbers: 24 of them, spread over the card. The mark can sit in 12 places. The slide draws those side by side; here you see them as they are, overlapping.
 
 1. The mark covers four numbers. The machine adds them up.
 2. If the sum is above zero, it says "right". Otherwise it says "left".
 3. If that is not your label, those four numbers change by 3: up if you said "right", down if you said "left".
 
-That is all it ever does. Label some cards and watch its numbers:
+That is all it ever does. Label some cards and watch its numbers. The ones below zero, which pull towards "left", are orange. The ones above zero, which pull towards "right", are blue:
 
 ::: perceptron-cards inside
 :::

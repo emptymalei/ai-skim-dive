@@ -5,7 +5,7 @@ The short history of AI, carried by four ideas.
 - [[learning-from-data|Learning from data]] Give examples, not rules
 - [[artificial-neuron|Artificial neuron]] Weighs its inputs, gives a number
 - [[neural-network|Neural network]] Many neurons, in layers
-- [[scale|Scale]] The same method, much bigger
+- [[scale|Scale]] More neurons, more layers, more structure, more data
 
 ???
 

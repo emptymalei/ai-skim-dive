@@ -2,7 +2,7 @@ What had changed
 
 # The idea was old. The data and the computers were new.
 
-More examples, more computing power, a bigger network. That is [[scale|scale]].
+More neurons, layers and structure, more data, more computing power. That is [[scale|scale]].
 
 ::: examples-to-scale
 :::

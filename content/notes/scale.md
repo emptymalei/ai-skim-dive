@@ -1,12 +1,12 @@
 ---
 kind: Core idea
-summary: The same method gets much better with more examples, more computing power and a bigger network.
+summary: More neurons, more layers and more structure, with the data and computing power to train them. The same method gets much better.
 short: Scale
 ---
 
 # Scale: more of the same, and it gets better
 
-A machine that [[learning-from-data|learns from data]] can improve without a new idea. Give it more examples, a bigger [[neural-network|network]] and more computing power, and the same method often gets better results.
+A machine that [[learning-from-data|learns from data]] can improve without a new idea. Give it more examples, more computing power and a [[neural-network|network]] with more neurons, more layers and more structure, and the same method often gets better results.
 
 ::: examples-to-scale
 :::
@@ -14,15 +14,17 @@ A machine that [[learning-from-data|learns from data]] can improve without a new
 ## The three things that grow
 
 - **Data:** more examples to learn from.
-- **The network:** more weights, so there is more room to store what it learned.
+- **The network:** more neurons, more layers and more structure. Structure means that the network has different kinds of parts, each with its own job. In a chatbot, for example, one kind of part works out which earlier words matter for the next one. All of this adds weights, so there is more room to store what it learned.
 - **Computing power:** more examples and more weights mean far more arithmetic.
 
 They have to grow together. A big network with few examples memorises them, and a small network can't make use of millions.
 
-| | Learned from | Weights |
-|---|---|---|
-| AlexNet, 2012 | 1.2 million photos | 60 million |
-| GPT-3, 2020 | 300 billion pieces of text | 175 billion |
+| | Learned from | Layers | Weights |
+|---|---|---|---|
+| AlexNet, 2012 | 1.2 million photos | 8 | 60 million |
+| GPT-3, 2020 | 300 billion pieces of text | 96 | 175 billion |
+
+GPT-3's layers are also richer: each one combines several kinds of parts.
 
 The pieces of text are words and parts of words, and some were read more than once.
 

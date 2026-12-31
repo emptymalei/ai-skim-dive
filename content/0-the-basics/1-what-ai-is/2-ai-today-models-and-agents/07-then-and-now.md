@@ -14,11 +14,9 @@ The loop is the same as Shakey's. The world is much bigger.
 
 ???
 
-# How agents came back
+# From one paper to everyday use
 
 ::: story-dates
-- **1966** Work begins on Shakey, a robot that plans its own steps
-- **1995** A leading textbook builds all of AI around the word "agent"
 - **2021** WebGPT: a language model learns to search the web and read pages before it answers
 - **2023** AutoGPT gives a language model a goal and lets it run. It becomes a sensation, and it often gets stuck
 - **2026** Agents take on longer tasks, above all in software

@@ -4,7 +4,7 @@ To take with you
 
 - [[foundation-model|Foundation model]] The engine: trained once on broad data, used for many jobs
 - [[agent|Agent]] The self-driving car: a model that picks its steps and uses tools
-- [[#shakey|An old idea]] Shakey did it by 1972. The language model is new
+- [[#history|An old idea]] Since 1948. New today: a language model decides
 - [[#small-mistakes|Your part]] Set the goal, set the limits, check the result
 
 ???

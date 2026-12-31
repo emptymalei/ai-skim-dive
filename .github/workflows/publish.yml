@@ -1,7 +1,7 @@
 # Publishes the site to GitHub Pages, with a live preview of every open pull request.
 #
-#   main             -> https://emptymalei.github.io/ai-skim-dive/
-#   pull request #N  -> https://emptymalei.github.io/ai-skim-dive/pr-preview/pr-N/
+#   main             -> https://ai.leima.is/
+#   pull request #N  -> https://ai.leima.is/pr-preview/pr-N/
 #
 # GitHub Pages holds one site per repository, so each run builds main plus every
 # open pull request into that one site and publishes it. A pull request's preview

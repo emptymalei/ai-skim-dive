@@ -15,9 +15,9 @@ npm run preview    # look at the built site
 
 ## Publishing
 
-Every push to `main` builds the site and publishes it to GitHub Pages at https://emptymalei.github.io/ai-skim-dive/ (see `.github/workflows/publish.yml`). One-time setup: in the repository's Settings > Pages, set Source to **GitHub Actions**.
+Every push to `main` builds the site and publishes it to GitHub Pages at https://ai.leima.is/ (see `.github/workflows/publish.yml`). One-time setup: in the repository's Settings > Pages, set Source to **GitHub Actions** and Custom domain to `ai.leima.is` (a `CNAME` file in the repository has no effect with this kind of publishing).
 
-Every open pull request also gets its own preview at `https://emptymalei.github.io/ai-skim-dive/pr-preview/pr-<number>/`, posted as a comment on the pull request. It updates on every push and disappears when the pull request is merged or closed. Previews are hidden from search engines. Pull requests are also built as a check (`.github/workflows/pages.yml`), so a broken link or unknown piece shows up as a failed check before it reaches the site.
+Every open pull request also gets its own preview at `https://ai.leima.is/pr-preview/pr-<number>/`, posted as a comment on the pull request. It updates on every push and disappears when the pull request is merged or closed. Previews are hidden from search engines. Pull requests are also built as a check (`.github/workflows/pages.yml`), so a broken link or unknown piece shows up as a failed check before it reaches the site.
 
 A chapter can be written a slide at a time: with `draft: true` in its `_chapter.md`, its slides can be merged as they come and stay off the site. Remove the line when the chapter is ready. The repository is public, so drafts can still be read there. `SHOW_DRAFTS=1 npm run build` builds the site with drafts included.
 

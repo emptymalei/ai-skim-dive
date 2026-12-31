@@ -6,7 +6,9 @@ short: Foundation model
 
 # The foundation model: learn broadly once, use it for many jobs
 
-A foundation model is trained first on a huge and varied collection of data, without one particular job in mind. After that, many different uses are built on top of it.
+A foundation model is a large [[neural-network|neural network]], trained on a huge and varied collection of data, without one particular job in mind. It turns an input into an output, and many different uses are built on top of it.
+
+Think of an engine. The same design can power a car, a boat or a generator. On its own it goes nowhere.
 
 ::: one-model
 :::

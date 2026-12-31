@@ -31,7 +31,7 @@ The name comes from researchers at Stanford University, in 2021. A foundation is
 
 ## The model is not the app
 
-ChatGPT is a product you open. Inside it runs a model, and the maker can swap the model for a newer one while the product keeps its name. That is why the same app can behave differently a few months later.
+The model is the engine, and the app is the car around it. ChatGPT is a product you open. Inside it runs a model, and the maker can swap the model for a newer one while the product keeps its name. That is why the same app can behave differently a few months later.
 
 One model for many jobs does not mean equally good at all of them. The answers on the slide are written by hand to show the idea.
 

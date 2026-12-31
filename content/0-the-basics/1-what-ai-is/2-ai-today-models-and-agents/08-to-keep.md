@@ -2,8 +2,8 @@ To take with you
 
 # A model answers. An agent acts.
 
-- [[foundation-model|Foundation model]] Learns broadly once, then does many jobs
-- [[agent|Agent]] A model with tools, in a loop: decide, act, look
+- [[foundation-model|Foundation model]] The engine: trained once on broad data, used for many jobs
+- [[agent|Agent]] The self-driving car: a model that picks its steps and uses tools
 - [[#shakey|An old idea]] Shakey did it by 1972. The language model is new
 - [[#small-mistakes|Your part]] Set the goal, set the limits, check the result
 

@@ -6,7 +6,9 @@ short: Agent
 
 # The agent: a model that can also act
 
-An agent today is a [[foundation-model|model]] that works toward a goal by using tools, and chooses the steps itself.
+An agent today is a system in which a [[foundation-model|model]] chooses its own steps and uses tools to reach a goal.
+
+Think of a self-driving car. The model is the engine inside, the tools are the wheels and steering, and you set the destination. One thing is different from a car: here the engine also does the driving, because the model decides every turn.
 
 ::: agent-loop
 :::

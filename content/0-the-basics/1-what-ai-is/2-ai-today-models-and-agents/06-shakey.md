@@ -26,12 +26,12 @@ It was built at the Stanford Research Institute in California. It had a camera, 
 
 Two inventions from the project are still taught and used:
 
-- **A\*** (say "A star"), a way to search for the shortest path. Route planning and video games use it and its relatives.
-- **STRIPS**, a way to write down what each action needs and what it changes, so that a program can plan with it.
+- **A\*** (say "A star"), from 1968: a way to search for the shortest path. Video games and route planning still use it.
+- **STRIPS**, from 1971: a way to write down what each action needs and what it changes, so that a program can plan with it.
 
 ## What it couldn't do
 
-It was slow. And its world was a few rooms with large blocks, ramps and doors, prepared for it. People had written down in logic what every action needs and changes. Outside that world it knew nothing. This is the same limit that [[an-old-idea-that-finally-worked#winters|ended the first boom of AI]]: rules written by hand don't stretch to the real world.
+It was slow: a colleague remembered it "slowly and laboriously computing models of its environment". And its world was a few rooms with large blocks, ramps and doors, prepared for it. People had written down in logic what every action needs and changes. Outside that world it knew nothing. This is the same limit that [[an-old-idea-that-finally-worked#winters|ended the first boom of AI]]: rules written by hand don't stretch to the real world.
 
 About the name, project leader Charles Rosen said: "it shakes like hell and moves around, let's just call it Shakey."
 
@@ -45,4 +45,5 @@ The drawing on the slide is simplified.
 
 - [Computer History Museum on Shakey](https://www.computerhistory.org/revolution/artificial-intelligence-robotics/13/289)
 - [Shakey the robot on Wikipedia](https://en.wikipedia.org/wiki/Shakey_the_robot). For the block and the ramp.
+- [Shakey: From Conception to History, AI Magazine, 2017](https://web.eecs.umich.edu/~kuipers/papers/Kuipers-aimag-17.pdf). Its firsts, A*, STRIPS, and how slow it was.
 - [Shakey the Robot, the final report](https://ai.stanford.edu/~nilsson/OnlinePubs-Nils/shakey-the-robot.pdf). How it planned, checked and recovered from errors.

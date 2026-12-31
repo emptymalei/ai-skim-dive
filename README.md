@@ -133,6 +133,15 @@ Your own: add a component to `src/pieces/`, then use it from any slide. The file
 
 Text between the `:::` lines reaches the piece as the setting `text`. A piece on a slide sits beside the headline; add `inline` after its name to keep it in the text column. Pieces load only on pages that use them, and only when they come into view.
 
+A timeline with a small picture for each date (`story-dates`). The first year of each line picks the picture; a year without one gets a dot:
+
+```markdown
+::: story-dates
+- **1956** A summer workshop gives AI its name
+- **1970s and 1980s** The promises fail, and the money dries up, twice
+:::
+```
+
 Pieces that ship with the site, each documented at the top of its file:
 
 - `::: video src="../../media/clip.mp4"`: an animation made elsewhere (Manim, After Effects, a screen recording). Plays muted when the slide arrives, pauses when it leaves. `.gif` and animated `.svg` work too.

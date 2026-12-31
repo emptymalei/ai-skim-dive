@@ -2,7 +2,7 @@ From 2021
 
 # What's new: a language model makes the decisions.
 
-The loop is the same as Shakey's. The world is much bigger.
+A similar loop, a much bigger world.
 
 ::: then-and-now
 | | Shakey | Today |
@@ -23,6 +23,8 @@ The loop is the same as Shakey's. The world is much bigger.
 :::
 
 ## The missing piece
+
+The loop is similar, not the same. Shakey planned the whole route first and then carried it out. Today's agents usually choose one step at a time, and look at the result before they choose the next.
 
 Shakey needed people to describe its world in logic. A language model arrives with broad knowledge from [[learning-from-data|learning from text]]. It understands a loosely worded goal, and it can make a sensible guess in a situation that nobody prepared.
 

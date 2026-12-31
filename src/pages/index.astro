@@ -22,9 +22,14 @@ const plain = html => (html || '').replace(/<(?!\/?(em|strong|b|i)\b)[^>]*>/g, '
 
 // The demo shows one real slide that has all three layers: the first slide, in reading order,
 // with details and a deep-dive note under it. If no slide has all three yet, the demo is left out.
+// "demo: chapter#slide" in content/site.md picks another one.
+const wanted = String(site.demo || '').split('#');
+const all = site.series.flatMap(chaptersOf);
+const full = r => r.headline && r.details && r.deeper.length;
+const chosen = all.filter(c => c.slug === wanted[0] && c.rendered.some(r => r.id === wanted[1] && full(r)));
 let demo = null;
-for (const c of site.series.flatMap(chaptersOf)) {
-  const s = c.rendered.find(r => r.headline && r.details && r.deeper.length);
+for (const c of chosen.length ? chosen : all) {
+  const s = c.rendered.find(r => full(r) && (!chosen.length || r.id === wanted[1]));
   if (!s) continue;
   const html = s.details.map(p => p.html || '').join('');
   const title = html.match(/<h3[^>]*>([\s\S]*?)<\/h3>/)?.[1] || '';

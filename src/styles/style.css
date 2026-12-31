@@ -29,6 +29,7 @@
   --iso:#d6d6d6;       /* contour lines in a chart */
   --stack-1:#f1f1f1;--stack-2:#e9e9e9;--stack-3:#e0e0e0; /* edges of notes stacked under the open one */
   --tone-dark:#0a0a0a; /* the dark slide of big numbers */
+  --left:#b35c12;--right:#4a66ad;   /* the two answers in the left-or-right game */
   --ok:#15803d;        /* a right answer */
   --nope:#b91c1c;      /* a wrong answer */
   --radius:12px;
@@ -59,6 +60,7 @@
   --iso:#30323a;
   --stack-1:#202127;--stack-2:#26272e;--stack-3:#2c2d34;
   --tone-dark:#000;
+  --left:#d08a45;--right:#7f97d8;
   --ok:#3fa66a;
   --nope:#e0605f}
 *{box-sizing:border-box;min-width:0}
@@ -77,13 +79,17 @@ a{color:inherit}
 #sb-deck{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;outline:none}
 #sb-deck::-webkit-scrollbar{display:none}
 .col{flex:0 0 100%;height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;scrollbar-width:thin;scrollbar-color:var(--scroll) transparent}
-.face{position:relative;min-height:100%;display:grid;align-content:center;gap:clamp(20px,3vw,56px);padding:clamp(28px,6vh,64px) max(8vw,24px,env(safe-area-inset-right,0px)) 132px max(8vw,24px,env(safe-area-inset-left,0px))}
+.face{position:relative;min-height:100%;display:grid;align-content:center;gap:clamp(20px,3vw,56px);padding:clamp(28px,6vh,64px) max(8vw,24px,env(safe-area-inset-right,0px)) calc(136px + env(safe-area-inset-bottom,0px)) max(8vw,24px,env(safe-area-inset-left,0px))}
 .face.two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center}
 .face .kick,.kick{font:500 14px/1.3 var(--body);letter-spacing:0;color:var(--muted);margin:0 0 14px}
 .face .kick{color:var(--accent);font-size:clamp(14px,1.15vw,17px);margin:0 0 clamp(16px,2.6vh,28px)}
 .face h1,.face h2{font:560 clamp(39px,6.6vw,96px)/1.03 var(--head);letter-spacing:-.045em;margin:0;max-width:13em;text-wrap:balance}
 .face.two h1,.face.two h2{font-size:clamp(33px,5vw,72px)}
 .face .lead{font-size:clamp(18.5px,2vw,26px);line-height:1.45;letter-spacing:-.014em;color:var(--muted);margin:clamp(18px,2.8vh,32px) 0 0;max-width:27em;text-wrap:pretty}
+.face .say-it ul{list-style:none;margin:clamp(18px,3vh,44px) 0 0;padding:0;max-width:60rem;border-top:1px solid var(--rule,var(--line))}
+.face .say-it li{display:grid;grid-template-columns:minmax(11em,2fr) 3fr;gap:2px 1.2em;align-items:baseline;margin:0;padding:clamp(8px,1.2vh,16px) 0;border-bottom:1px solid var(--rule,var(--line));font-size:clamp(17px,1.6vw,22px);line-height:1.35;letter-spacing:-.012em;color:var(--muted)}
+.face .say-it li a{justify-self:start;font-weight:500;text-decoration:none}
+@media (max-width:560px){.face .say-it li{grid-template-columns:1fr;gap:0;padding:7px 0;font-size:15px}.face .say-it li a{font-size:16.5px}}
 .face .lead a{color:var(--accent);text-underline-offset:.18em;text-decoration-thickness:1px}
 .face :is(strong,b){color:var(--face-ink);font-weight:600}
 .face em{font-style:italic}
@@ -95,6 +101,7 @@ a{color:inherit}
 .face figure.visual figcaption{font-size:14px;color:var(--muted);margin-top:10px}
 /* big numbers: just the number and its line of text */
 .stat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:clamp(28px,5vw,72px)}
+:is(h1,h2,h3,p)+.stat{margin-top:clamp(28px,5vw,56px)}
 .stat b{display:block;font:500 clamp(76px,15vw,208px)/.92 var(--head);letter-spacing:-.065em;font-variant-numeric:tabular-nums;color:var(--accent)}
 .stat div+div b{color:var(--accent-2)}
 .stat span{display:block;font-size:clamp(16px,1.8vw,23px);line-height:1.4;letter-spacing:-.01em;margin-top:14px;max-width:16em;color:var(--muted)}
@@ -305,6 +312,14 @@ a.dive{color:var(--accent);text-decoration:underline;text-decoration-style:dotte
 a.dive:hover{opacity:.6}
 a.dive::after{content:"";display:inline-block;width:.72em;height:.72em;margin-left:.28em;vertical-align:-.03em;background:currentColor;opacity:.8;-webkit-mask:var(--layers) center/contain no-repeat;mask:var(--layers) center/contain no-repeat}
 
+/* the list under a "Sources" heading: one source per row, its website, then what it is for */
+:is(.detail,.prose) ul.sources{list-style:none;padding:0;border-top:1px solid var(--line)}
+.sources>li{padding:12px 0;border-bottom:1px solid var(--line);line-height:1.45;overflow-wrap:break-word}
+:is(.detail,.prose) .sources>li+li{margin-top:0}
+.sources>li>a{font-weight:500;margin-right:6px}
+.sources .src-site{font-size:13.5px;color:var(--ink-2)}
+.sources .src-about{display:block;margin-top:3px;font-size:15px;color:var(--ink-2)}
+
 /* "Go deeper" at the end of details and notes */
 .deeper{margin-top:44px;border-top:1px solid var(--line)}
 .deeper h4{margin-top:18px}
@@ -483,9 +498,15 @@ html.diving .tb{visibility:hidden}
 
 /* ---------- the rhythm of a keynote: most slides are white, a few change the room ---------- */
 /* the opening and the closing slide are a field of the colour; a slide of big numbers goes dark (Deck.astro sets the classes) */
-.col.tone-brand .face{background:var(--brand);--face-ink:#fff;--muted:rgba(255,255,255,.8);--accent:#fff;--accent-2:rgba(255,255,255,.6);--on-accent:var(--brand);--tint:rgba(255,255,255,.14);color:#fff}
+.col.tone-brand .face{--rule:rgba(255,255,255,.28);background:var(--brand);--face-ink:#fff;--muted:rgba(255,255,255,.8);--accent:#fff;--accent-2:rgba(255,255,255,.6);--on-accent:var(--brand);--tint:rgba(255,255,255,.14);color:#fff}
 .col.tone-dark .face{background:var(--tone-dark);--face-ink:#fff;--muted:#a3a3a3;--accent:color-mix(in srgb,var(--brand) 58%,#fff);--accent-2:#fff;color:#fff}
 .col.tone-brand .face :is(h1,h2){font-size:clamp(44px,7.6vw,112px);letter-spacing:-.05em}
+/* ::: later */
+:is(.detail,.prose) .later{margin-top:36px;font-size:15px;line-height:1.5;color:var(--ink-2)}
+.later b{font-weight:500}
+.later a{color:var(--accent);text-underline-offset:3px;white-space:nowrap}
+/* a list needs the room: smaller headline */
+.col.tone-brand .face:has(.say-it ul) :is(h1,h2){font-size:clamp(38px,5.6vw,88px);max-width:none}
 .col.tone-brand .face .kick{color:rgba(255,255,255,.8)}
 .col.tone-brand .face a.dive{color:#fff}
 .col.tone .dig{color:rgba(255,255,255,.65)}

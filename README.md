@@ -78,6 +78,7 @@ The long version, in ordinary markdown, with [[#results]] linking to another sli
 | short line above `#` | the small label above the headline |
 | `# ...` | the message. Keep it to 14 words or fewer |
 | text under the headline | the lead. One or two sentences |
+| a list under the headline | ruled rows. Start a row with a `[[note]]` link and the words after it line up in a second column |
 | `???` | start of the details. Inside, `#` is the title and `##` a subheading |
 | `![alt](../../media/x.png)` above the details | picture beside the headline |
 | `::: name ... :::` | an interactive piece (see below) |
@@ -132,12 +133,29 @@ Your own: add a component to `src/pieces/`, then use it from any slide. The file
 
 Text between the `:::` lines reaches the piece as the setting `text`. A piece on a slide sits beside the headline; add `inline` after its name to keep it in the text column. Pieces load only on pages that use them, and only when they come into view.
 
+A timeline with a small picture for each date (`story-dates`). The first year of each line picks the picture; a year without one gets a dot:
+
+```markdown
+::: story-dates
+- **1956** A summer workshop gives AI its name
+- **1970s and 1980s** The promises fail, and the money dries up, twice
+:::
+```
+
 Pieces that ship with the site, each documented at the top of its file:
 
 - `::: video src="../../media/clip.mp4"`: an animation made elsewhere (Manim, After Effects, a screen recording). Plays muted when the slide arrives, pauses when it leaves. `.gif` and animated `.svg` work too.
 - `::: optimizer-race`: an animation drawn by code: gradient descent and Adam walking down a loss surface, with play, pause and scrubbing.
 - `::: optimizer-lab`: an interactive widget: change Adam's α, β₁, β₂ and the valley's shape, tap to move the start.
 - `::: hans`: the counting horse.
+- `::: perceptron-cards`: the reader labels cards, and a small machine learns left from right from the labels. The `L` and `R` keys label the card too. Add `inside` to show its numbers; there `N` takes the next card.
+- `::: neuron`: one artificial neuron with weights to adjust.
+- `::: network-picture`: a drawing of a small neural network.
+- `::: excerpt title="..." by="..."`: a passage from an original document, with ==highlighted== words.
+- `::: winter-timeline`, `::: contest-errors`: the AI winters, and the ImageNet results by year.
+- `::: later`: names curriculum chapters that go further, one per line. It shows as one quiet line at the end of a slide's details, with a link to the curriculum. The build warns when a name isn't in `content/curriculum.md`.
+- `::: next-word`: the reader guesses the next word of a sentence, the way a language model is trained. Keys `1` to `3` pick, `N` goes on.
+- `::: examples-to-scale`: 50 cards next to 1.2 million photos, one dot for every 50.
 
 `scripts/render-adam-video.py` shows how the sample video was made. The worked example using all three is Typesetting, part 2: `content/9-typesetting/2-animation-and-widgets/`.
 
@@ -164,6 +182,19 @@ The long version, with formulas: $\theta \leftarrow \theta - \eta\,\nabla L(\the
 Each slide's details end with a "Go deeper" card for every note it links to, and each note lists the slides and notes that use it. Every note also has its own page (`notes/gradient-descent.html`), listed on the Deep dives page linked from the home page. A depth rail on the right edge shows the reader's layer (slide, details, deep dive) and which layers the current slide has; a slide without details says "Slide only" in the bottom bar.
 
 Formulas are LaTeX between dollar signs, typeset by [KaTeX](https://katex.org) when the site is built, so readers' browsers do no maths work. A formula has to start and end right against its dollar signs, so prices like $5 stay text; write `\$` for a literal dollar sign. A formula with a mistake stops the build with the file and the problem.
+
+## Sources
+
+End the details (or a note) with a `## Sources` heading and a list, one source per item, starting with the link:
+
+```markdown
+## Sources
+
+- [Clever Hans on Wikipedia](https://en.wikipedia.org/wiki/Clever_Hans). For the commission and Pfungst's figures.
+- [Pfungst's own book](https://gutenberg.org/files/33936/33936-h/33936-h.htm)
+```
+
+Each source gets its own row with the website's name beside the title. The words after the link, if any, go on a quieter line below.
 
 ## Links between atoms
 

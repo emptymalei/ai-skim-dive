@@ -44,4 +44,7 @@ After von Osten died in 1909, Hans passed to other owners. He was drafted as a m
 
 ## Sources
 
-[Clever Hans on Wikipedia](https://en.wikipedia.org/wiki/Clever_Hans), for the commission, Pfungst's figures and what became of Hans. [Pfungst's own book](https://gutenberg.org/files/33936/33936-h/33936-h.htm). [The 2016 wolf and husky demonstration](https://arxiv.org/abs/1602.04938). [The 2023 study of AI agreeing with users](https://arxiv.org/abs/2310.13548). The last two are described from memory and still need checking.
+- [Clever Hans on Wikipedia](https://en.wikipedia.org/wiki/Clever_Hans). For the commission, Pfungst's figures and what became of Hans.
+- [Pfungst's own book](https://gutenberg.org/files/33936/33936-h/33936-h.htm)
+- [The 2016 wolf and husky demonstration](https://arxiv.org/abs/1602.04938). Described here from memory, still to be checked.
+- [The 2023 study of AI agreeing with users](https://arxiv.org/abs/2310.13548). Described here from memory, still to be checked.

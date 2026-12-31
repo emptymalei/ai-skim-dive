@@ -4,14 +4,14 @@ The whole plan, from the basics to the deep end. Every chapter carries one messa
 
 ## 1. The basics
 
-For everyone, with no prior knowledge. After this series a reader can explain what a chatbot is doing and why it can be fluent and wrong.
+For everyone, with no prior knowledge. After this series a reader can explain what an AI assistant is doing and why it can be fluent and wrong.
 
 ### 1.1 What AI is
 
-- **An old idea that finally worked** AI is 70 years old. Data and computing power made it work.
+- **An old idea that finally worked** AI is more than 70 years old. Data and computing power made it work.
 - **AI today: models and agents** One foundation model can do many jobs. An agent is a model that can also act.
 - **Learned, not programmed** Nobody wrote the rules. The machine found them in examples.
-- **The many things called AI** "AI" is a family. Chatbots are one branch: language models.
+- **The many things called AI** "AI" is a family. AI assistants are one branch: language models.
 - **What changed in 2022** One general tool you talk to replaced many narrow ones.
 - **Not only words** Images, voices and video are generated the same way, and can look real.
 
@@ -31,7 +31,7 @@ For everyone, with no prior knowledge. After this series a reader can explain wh
 
 ### 1.4 It can act: agents
 
-- **From talking to doing** An agent is a chatbot that takes actions for you, not only writes answers.
+- **From talking to doing** An agent is an AI assistant that takes actions for you, not only writes answers.
 - **Tools are its hands** It can only act through the tools it is given: search, files, email, code.
 - **Try, look, try again** An agent works in a loop: act, look at the result, decide the next step.
 - **Who is in charge** The more it does alone, the more you decide in advance what it may do.
@@ -81,7 +81,7 @@ For everyone who uses AI at work, still non-technical. After this series a reade
 ### 2.4 Data, rules and responsibility
 
 - **What you paste goes somewhere** Know where your input is stored and who can use it.
-- **Your chatbot speaks for you** A company answers for what its AI tells customers.
+- **Your AI assistant speaks for you** A company answers for what its AI tells customers.
 - **You sign it, you own it** "The AI wrote it" is not a defence.
 - **Unfair at scale** An automated judgment repeats its bias thousands of times.
 - **Whose work is it?** Who owns AI output, and what it was trained on, are live legal questions.

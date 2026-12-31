@@ -12,13 +12,13 @@ A model is like an engine. An agent is like a self‑driving car.
 
 # The engine and the self-driving car
 
-| In the car | In AI | What it does |
-|---|---|---|
-| Engine | Foundation model | Powers everything. The same one fits many machines |
-| Destination | Goal | You set it |
-| Wheels and steering | Tools | Turn a decision into an action: search, open a file, send an email |
-| Sensors | Results | Show what happened after each step |
-| Brakes and speed limits | Permissions and limits | Set what it may not do, and when it must stop |
+| In the car | In AI |
+|---|---|
+| Engine | The foundation model |
+| Destination | The goal you set |
+| Wheels and steering | Tools, such as search, files and email |
+| Sensors | The result of each step |
+| Brakes, speed limits | What it may not do, and when it must stop |
 
 **An engine alone goes nowhere.** A model on its own takes an input, such as your question, and returns an output, such as text. It can't open your calendar or send anything.
 

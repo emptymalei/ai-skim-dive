@@ -34,4 +34,4 @@ These are the results with only the contest's own photos for training. With extr
 ## Sources
 
 - [The organizers' report on the contest](https://arxiv.org/abs/1409.0575)
-- [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf)
+- [The AlexNet paper, 2012](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)

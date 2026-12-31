@@ -37,5 +37,5 @@ How the weights are adjusted: [[gradient-descent|gradient descent]]. How this wo
 
 ## Sources
 
-- [The AlexNet paper, 2012](https://courses.cs.duke.edu/fall16/compsci527/papers/Krizhevsky%20et%20al%20DNN%20ImageNet%202012.pdf)
+- [The AlexNet paper, 2012](https://papers.nips.cc/paper/2012/hash/c399862d3b9d6b76c8436e924a68c45b-Abstract.html)
 - [The GPT-3 paper, 2020](https://arxiv.org/abs/2005.14165)
